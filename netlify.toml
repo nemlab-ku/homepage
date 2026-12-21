@@ -1,0 +1,9 @@
+# Netlify: 저장할 때마다 content/ 를 모아 사이트를 다시 만듭니다.
+[build]
+  command = "node tools/build_site.mjs"
+  publish = "."
+
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "no-cache"

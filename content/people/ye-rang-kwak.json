@@ -1,0 +1,19 @@
+{
+  "name": "Ye Rang Kwak",
+  "status": "current",
+  "position": "M.S. candidate",
+  "photo": "/assets/photos/members/2744694835_w2kRVpTF_ECA69DEBAA85EC82ACECA784_EAB3BDEC9888EB9.jpg",
+  "research": "Nanostructured Materials for Electrochemical Applications",
+  "email": "dpfkd0303@naver.com",
+  "order": 150,
+  "education": [
+    {
+      "degree": "B.S.",
+      "detail": "Department of Materials Science and Engineering, Kyungnam University (2023. 08)"
+    },
+    {
+      "degree": "M.S. course",
+      "detail": "Department of Materials Science and Engineering, Korea University (Current)"
+    }
+  ]
+}

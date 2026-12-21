@@ -1,0 +1,19 @@
+{
+  "name": "Sunho Choi",
+  "status": "current",
+  "position": "M.S. candidate",
+  "photo": "/assets/photos/members/2744692148_UMuegwbz_ECA69DEBAA85EC82ACECA784_EAB980EC84A0ED9.jpg",
+  "research": "Nanostructured Materials for Electrochemical Applications",
+  "email": "bestisyetocomm@gmail.com",
+  "order": 210,
+  "education": [
+    {
+      "degree": "B.S.",
+      "detail": "Department of Materials Science and Engineering, Kookmin University (2023.02)"
+    },
+    {
+      "degree": "M.S. course",
+      "detail": "Department of Battery-Smart Factory, Korea University (Current)"
+    }
+  ]
+}

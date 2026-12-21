@@ -1,0 +1,23 @@
+{
+  "name": "Jong Chan Choi",
+  "status": "current",
+  "position": "Ph.D. candidate",
+  "photo": "/assets/photos/members/jong-chan-choi_white.jpg",
+  "research": "Nanostructured Materials for Electrochemical Applications",
+  "email": "jong176@naver.com",
+  "order": 20,
+  "education": [
+    {
+      "degree": "B.S.",
+      "detail": "Department of Materials Science and Engineering, Hongik University (2015. 08.)"
+    },
+    {
+      "degree": "M.S.",
+      "detail": "Department of Materials Science and Engineering, Hongik University (2017. 08.)"
+    },
+    {
+      "degree": "Ph.D. course",
+      "detail": "Department of Materials Science and Engineering, Korea University (Current, Academic Degree Program of Samsung Electro-Mechanics)"
+    }
+  ]
+}

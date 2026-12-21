@@ -1,0 +1,23 @@
+# Every Monday: refresh the paper list, fetch new Elsevier graphical abstracts,
+# and prepare blanks in the admin page (papers without a picture, journals without an IF).
+# Changes are committed back so they show up in the admin page; Netlify then rebuilds the site.
+name: prepare-admin-blanks
+on:
+  schedule: [{ cron: "0 0 * * 1" }]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node tools/build_site.mjs
+      - run: |
+          git config user.name "homepage-bot"
+          git config user.email "homepage-bot@users.noreply.github.com"
+          git add content data assets/ga/doi
+          git diff --cached --quiet || git commit -m "Weekly: new papers, admin blanks for pictures and IF"
+          git push

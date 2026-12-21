@@ -1,0 +1,23 @@
+{
+  "name": "Hyo Yeong Seo",
+  "status": "current",
+  "position": "Ph.D. candidate",
+  "photo": "/assets/photos/members/2744694835_JrXR3bI0_ECA69DEBAA85EC82ACECA784_EC849CED9AA8EC9.jpg",
+  "research": "Nanostructured Materials for Electrochemical Applications",
+  "email": "efmlhy99@naver.com",
+  "order": 110,
+  "education": [
+    {
+      "degree": "B.S.",
+      "detail": "Department of Advanced Materials Engineering, Chungbuk National University (2023. 02.)"
+    },
+    {
+      "degree": "M.S.",
+      "detail": "Department of Urban/Energy/Environment Convergence, Chungbuk National University (2025. 02.)"
+    },
+    {
+      "degree": "Ph.D. course",
+      "detail": "Department of Materials Science and Engineering, Korea University (Current)"
+    }
+  ]
+}

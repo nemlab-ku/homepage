@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEM Lab · Nano Energy Materials Laboratory · Korea University</title>
+<meta name="description" content="Nano Energy Materials Lab (NEM), Department of Materials Science and Engineering, Korea University — spray pyrolysis and nanostructured materials for batteries, catalysis and sensors.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nano Energy Materials Lab · Korea University">
+<meta property="og:description" content="Prof. Yun Chan Kang · Spray pyrolysis and nanostructured materials for batteries, catalysts and sensors">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='none' stroke='%23a6192e' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23a6192e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+:root{
+  --ink:#0d0f17; --ink2:#161927; --body:#3c4052; --muted:#848899;
+  --paper:#ffffff; --soft:#f5f5f8; --line:#e8e8ee;
+  --c1:#b3123b; --c2:#ff4d6d; --c3:#ff9e6b; --sky:#5aa9ff;
+  --grad:linear-gradient(100deg,#e0244f 0%,#ff7a59 100%);
+  --display:"Pretendard Variable",Pretendard,system-ui,sans-serif;
+  --sans:"Pretendard Variable",Pretendard,system-ui,sans-serif;
+  --ease:cubic-bezier(.65,0,.2,1);
+  --hh:84px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:min(1240px,92vw);margin:0 auto}
+.ko{font-family:"Pretendard Variable",sans-serif}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:.76rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--c1)}
+.kicker::before{content:"";width:22px;height:2px;border-radius:2px;background:var(--grad)}
+.h2{font-family:var(--display);font-weight:700;font-size:clamp(1.8rem,3.2vw,2.6rem);line-height:1.2;letter-spacing:-.02em;margin:14px 0 18px}
+.lead{color:var(--body);font-size:1.06rem;max-width:660px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-weight:700;font-size:.93rem;transition:.3s}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:var(--c1)}
+.btn-white{background:#fff;color:var(--ink)}
+.btn-white:hover{background:var(--c2);color:#fff}
+.btn-line{border:1.5px solid rgba(255,255,255,.35);color:#fff}
+.btn-line:hover{border-color:#fff}
+
+/* ================= HEADER + MEGA MENU ================= */
+header{position:fixed;inset:0 0 auto 0;z-index:70;background:rgba(255,255,255,.92);backdrop-filter:blur(14px) saturate(1.6);border-bottom:1px solid var(--line);transition:.3s}
+header.dark{background:transparent;border-color:rgba(255,255,255,.12);color:#fff;backdrop-filter:none}
+header.dark .logo span{color:rgba(255,255,255,.65);border-color:rgba(255,255,255,.2)}
+header.dark .logo .ring{stroke:#fff}
+header.dark .gnb>li>a{color:rgba(255,255,255,.88)}
+header.open{background:#fff;color:var(--ink);border-color:var(--line)}
+header.open .logo span{color:var(--muted);border-color:var(--line)}
+header.open .logo .ring{stroke:url(#lg)}
+header.open .gnb>li>a{color:var(--ink)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:var(--hh)}
+.logo{display:flex;align-items:center;gap:12px;flex:none}
+.logo svg{width:40px;height:40px}
+.logo b{font-family:var(--display);font-weight:800;font-size:1.4rem;letter-spacing:-.01em}
+.logo span{font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);line-height:1.25;border-left:1px solid var(--line);padding-left:12px}
+.gnb{display:flex;list-style:none;height:100%}
+.gnb>li{height:100%}
+.gnb>li>a{display:flex;align-items:center;height:100%;width:140px;justify-content:center;font-weight:500;font-size:.98rem;position:relative;transition:color .2s}
+.gnb>li>a::after{content:"";position:absolute;left:50%;right:50%;bottom:-1px;height:2px;background:var(--grad);transition:.3s var(--ease)}
+.gnb>li.hover>a::after,.gnb>li.cur>a::after{left:28%;right:28%}
+.gnb>li.cur>a{color:var(--c1)!important}
+.hd-right{display:flex;align-items:center;gap:10px;flex:none}
+.join{padding:9px 18px;border-radius:999px;background:var(--grad);color:#fff;font-weight:700;font-size:.82rem}
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:1px solid currentColor;opacity:.8;place-items:center}
+.mega{position:absolute;left:0;right:0;top:var(--hh);background:#fff;color:var(--ink);border-bottom:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(13,15,23,.25);
+  clip-path:inset(0 0 100% 0);transition:clip-path .45s var(--ease);pointer-events:none}
+header.open .mega{clip-path:inset(0 0 0 0);pointer-events:auto}
+.mega .in{position:relative}
+.mega-intro{position:absolute;left:0;top:0;width:190px;padding:34px 20px 0 0}
+.mega-intro b{font-family:var(--display);font-weight:600;font-size:1.3rem;letter-spacing:-.02em;line-height:1.1;display:block;margin-bottom:10px}
+.mega-intro p{font-size:.85rem;color:var(--muted)}
+.mega-cols{display:flex}
+.mega-col{width:140px;padding:30px 0 38px;border-left:1px solid var(--line);transition:background .3s}
+.mega-col:last-child{border-right:1px solid var(--line)}
+.mega-col.hover{background:var(--soft)}
+.mega-col a{display:block;padding:7px 20px;font-size:.88rem;color:var(--body);line-height:1.35;transition:.2s}
+.mega-col a:hover{color:var(--c1);transform:translateX(4px)}
+.mega-col a.cur{color:var(--c1);font-weight:700}
+.scrim{position:fixed;inset:0;z-index:60;background:rgba(13,15,23,.35);opacity:0;pointer-events:none;transition:.4s}
+.scrim.on{opacity:1}
+
+/* mobile drawer */
+.drawer{position:fixed;inset:0;z-index:90;background:var(--ink);color:#fff;transform:translateX(100%);transition:transform .5s var(--ease);overflow-y:auto;padding:24px 6vw 40px}
+.drawer.on{transform:none}
+.drawer .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.drawer .x{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);font-size:1.2rem}
+.drawer details{border-bottom:1px solid rgba(255,255,255,.12)}
+.drawer summary{list-style:none;display:flex;justify-content:space-between;padding:18px 0;font-family:var(--display);font-weight:600;font-size:1.6rem;cursor:pointer}
+.drawer summary::after{content:"+";font-weight:400;color:var(--c2)}
+.drawer details[open] summary::after{content:"–"}
+.drawer details a{display:block;padding:8px 0 8px 4px;color:rgba(255,255,255,.75)}
+.drawer details div{padding-bottom:16px}
+
+/* ================= PAGE SYSTEM ================= */
+main{min-height:100vh}
+.view{animation:fadeIn .6s var(--ease)}
+@keyframes fadeIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* sub-page hero */
+.sub-hero{position:relative;overflow:hidden;padding:calc(var(--hh) + 70px) 0 56px;color:#fff;
+  background:radial-gradient(900px 500px at 85% 0%,rgba(224,36,79,.55),transparent 60%),radial-gradient(700px 400px at 0% 100%,rgba(90,169,255,.18),transparent 60%),var(--ink)}
+.sub-hero::after{content:"";position:absolute;right:-120px;top:40px;width:420px;height:420px;border-radius:50%;border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 0 0 60px rgba(255,255,255,.02)}
+.crumb{font-size:.8rem;color:rgba(255,255,255,.55);letter-spacing:.06em}
+.crumb b{color:#fff;font-weight:500}
+.sub-hero h1{font-family:var(--display);font-weight:700;font-size:clamp(2.2rem,4.4vw,3.4rem);letter-spacing:-.02em;line-height:1.15;margin:16px 0 12px}
+.sub-hero p{color:rgba(255,255,255,.7);max-width:620px}
+.lnb{position:sticky;top:var(--hh);z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.lnb .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.lnb a{flex:none;padding:18px 18px;font-size:.92rem;font-weight:500;color:var(--muted);border-bottom:2px solid transparent;transition:.2s}
+.lnb a:hover{color:var(--ink)}
+.lnb a.cur{color:var(--ink);border-color:var(--c1)}
+.body{padding:80px 0 110px}
+.next{display:flex;justify-content:space-between;align-items:center;margin-top:90px;padding:30px 0;border-top:1px solid var(--line)}
+.next small{display:block;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.next b{font-family:var(--display);font-weight:700;font-size:clamp(1.4rem,2.6vw,2rem);letter-spacing:-.02em;transition:.4s var(--ease);display:inline-block}
+.next .arr{width:60px;height:60px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:1.3rem;transition:.4s var(--ease)}
+.next:hover b{transform:translateX(10px);color:var(--c1)}
+.next:hover .arr{background:var(--ink);color:#fff;transform:rotate(-45deg)}
+
+/* ================= HOME ================= */
+.hero{position:relative;height:min(100vh,900px);min-height:640px;overflow:hidden;color:#fff;background:var(--ink)}
+#spray{position:absolute;inset:0;width:100%;height:100%}
+.slide-bg{position:absolute;inset:0;background:radial-gradient(1000px 600px at 85% 20%,rgba(224,36,79,.45),transparent 60%),radial-gradient(800px 500px at 0% 100%,rgba(90,169,255,.16),transparent 60%);transition:1s}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(13,15,23,.7),rgba(13,15,23,.15) 60%,transparent)}
+.hero .wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;padding-top:var(--hh)}
+.slides{display:grid}
+.slide{grid-area:1/1;opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s var(--ease);pointer-events:none}
+.slide.on{opacity:1;transform:none;pointer-events:auto}
+.slide .tag{display:inline-block;font-size:.76rem;font-weight:700;letter-spacing:.2em;color:var(--c3);margin-bottom:18px}
+.slide h1{font-family:var(--display);font-weight:700;font-size:clamp(2.6rem,5.4vw,4.6rem);line-height:1.12;letter-spacing:-.025em}
+.slide p{margin-top:22px;max-width:520px;color:rgba(255,255,255,.75);font-size:1.08rem}
+.hero-ctrl{display:flex;align-items:center;gap:22px;margin-top:40px}
+.dots{display:flex;gap:10px}
+.dots button{width:30px;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden;position:relative}
+.dots button.on::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;animation:bar 6s linear forwards}
+@keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hero-ctrl .count{font-family:var(--display);font-size:.9rem;color:rgba(255,255,255,.6)}
+.quick{position:relative;z-index:3;margin-top:-62px}
+.quick .wrap{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:22px;box-shadow:0 30px 70px -30px rgba(13,15,23,.35);overflow:hidden}
+.q{display:flex;align-items:center;gap:16px;padding:26px 26px;transition:.3s;border-left:1px solid var(--line)}
+.q:first-child{border-left:0}
+.q:hover{background:var(--soft)}
+.q .ic{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--soft);transition:.3s}
+.q:hover .ic{background:var(--grad)}
+.q:hover .ic svg{stroke:#fff}
+.q svg{width:24px;height:24px;stroke:var(--c1);fill:none;stroke-width:1.7}
+.q small{display:block;font-size:.72rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+.q b{font-weight:700;font-size:1rem}
+.sec{padding:110px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:44px}
+.more{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.88rem;padding:10px 18px;border-radius:999px;border:1px solid var(--line);transition:.3s}
+.more:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.featured{display:grid;grid-template-columns:1.25fr 1fr;gap:28px}
+.fcard{position:relative;border-radius:26px;overflow:hidden;min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;padding:36px;color:#fff;
+  background:linear-gradient(180deg,rgba(13,15,23,0) 25%,rgba(13,15,23,.92)),url("assets/photos/site/002.jpg") center/cover;transition:.5s}
+.fcard:hover{transform:translateY(-6px)}
+.fcard.withga{background:#0d0f17;padding-top:0}
+.fcard.withga::before{content:"";display:block;margin:0 -36px 26px;flex:1 1 auto;min-height:230px;background:#fff var(--ga) center/contain no-repeat;border-bottom:1px solid rgba(255,255,255,.08)}
+.fcard .pill{align-self:flex-start;padding:5px 12px;border-radius:999px;background:var(--grad);font-weight:700;font-size:.7rem;letter-spacing:.1em;margin-bottom:16px}
+.fcard h3{font-family:var(--display);font-weight:600;font-size:1.9rem;line-height:1.08;letter-spacing:-.02em;margin-bottom:10px}
+.fcard p{font-size:.9rem;color:rgba(255,255,255,.75)}
+.nl{list-style:none}
+.nl li a{display:grid;grid-template-columns:86px 1fr 20px;gap:14px;align-items:center;padding:19px 0;border-bottom:1px solid var(--line);transition:.3s}
+.nl li:first-child a{border-top:1px solid var(--ink)}
+.nl li a:hover{padding-left:8px;color:var(--c1)}
+.nl .d{font-family:var(--display);font-weight:500;font-size:.88rem;color:var(--muted)}
+.nl .t{font-size:.95rem;font-weight:500}
+.nl .t em{font-style:normal;font-weight:700}
+.nl .go{color:var(--muted)}
+.nl .nb{display:block;color:var(--muted);font-weight:400;font-size:.86rem;margin-top:3px}
+.chip-n{display:inline-block;font-size:.66rem;font-weight:800;letter-spacing:.08em;padding:3px 8px;border-radius:6px;margin-right:8px;background:var(--soft);color:var(--ink);vertical-align:2px}
+.chip-a{display:inline-block;font-size:.64rem;font-weight:700;padding:2px 8px;border-radius:999px;background:#fff0e8;color:#d4602c;margin-right:6px;vertical-align:2px}
+.chip-j{display:inline-block;font-size:.64rem;font-weight:700;padding:2px 8px;border-radius:999px;background:#eef4ff;color:#2f6fd6;margin-right:6px;vertical-align:2px}
+.areas{background:var(--soft)}
+.area-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.area{background:#fff;border-radius:24px;padding:34px 30px;border:1px solid var(--line);transition:.4s;position:relative;overflow:hidden}
+.area::after{content:"";position:absolute;width:200px;height:200px;right:-70px;top:-70px;border-radius:50%;background:radial-gradient(circle,rgba(255,77,109,.18),transparent 70%);opacity:0;transition:.5s}
+.area:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(13,15,23,.25)}
+.area:hover::after{opacity:1}
+.area .no{font-family:var(--display);font-size:.9rem;color:var(--muted)}
+.area h3{font-family:var(--display);font-weight:600;font-size:1.6rem;letter-spacing:-.02em;margin:40px 0 14px}
+.area ul{list-style:none;font-size:.9rem;color:var(--body)}
+.area li{padding:6px 0;border-top:1px dashed var(--line)}
+.area .go{display:inline-flex;margin-top:20px;font-weight:700;font-size:.86rem;color:var(--c1)}
+.marquee{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);padding:10px 0}
+.track{display:flex;gap:16px;width:max-content;animation:mq 70s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.track img{height:200px;width:auto;border-radius:16px;border:1px solid var(--line)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.cta-band{margin:0 auto 110px;border-radius:30px;overflow:hidden;position:relative;color:#fff;padding:64px 60px;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;
+  background:radial-gradient(600px 400px at 90% 0%,rgba(255,158,107,.5),transparent 60%),linear-gradient(120deg,#2a0711,#b3123b)}
+.cta-band h3{font-family:var(--display);font-weight:700;font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.25;letter-spacing:-.02em}
+.cta-band p{color:rgba(255,255,255,.8);margin-top:10px}
+
+/* ================= CONTENT BLOCKS ================= */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);margin-top:60px}
+.stat{padding:26px 0}
+.stat+.stat{padding-left:26px;border-left:1px solid var(--line)}
+.stat b{font-family:var(--display);font-weight:700;font-size:2.6rem;line-height:1;letter-spacing:-.02em;display:block}
+.stat span{font-size:.85rem;color:var(--muted)}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:70px}
+.pillar{padding:32px 28px;border-radius:24px;background:var(--soft)}
+.pillar i{font-style:normal;font-family:var(--display);font-weight:600;font-size:3rem;line-height:1}
+.pillar h4{font-family:var(--display);font-weight:600;font-size:1.35rem;margin:18px 0 8px}
+.pillar p{font-size:.92rem;color:var(--body)}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:56px;position:relative}
+.flow::before{content:"";position:absolute;left:5%;right:5%;top:39px;height:2px;background:linear-gradient(90deg,var(--sky),var(--c2),var(--c3))}
+.step{text-align:center;padding:0 12px;position:relative}
+.step .dot{width:80px;height:80px;margin:0 auto 20px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;box-shadow:0 14px 30px -14px rgba(13,15,23,.3)}
+.step svg{width:42px;height:42px}
+.step h5{font-family:var(--display);font-weight:600;font-size:1.1rem}
+.step p{font-size:.84rem;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.card{padding:34px 32px;border-radius:24px;border:1px solid var(--line);transition:.4s;background:#fff}
+.card:hover{border-color:transparent;box-shadow:0 30px 60px -30px rgba(13,15,23,.28);transform:translateY(-4px)}
+.card svg{width:56px;height:56px}
+.card .no{float:right;font-family:var(--display);color:var(--muted)}
+.card h4{font-family:var(--display);font-weight:600;font-size:1.6rem;letter-spacing:-.02em;margin:22px 0 8px}
+.card p{color:var(--body);font-size:.95rem}
+.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.app{display:flex;gap:16px;padding:22px;border-radius:20px;background:var(--soft);transition:.3s}
+.app:hover{background:#fff;box-shadow:0 20px 40px -24px rgba(13,15,23,.3)}
+a.app{color:inherit;position:relative;padding-right:44px}
+a.app:hover{background:#fff;box-shadow:0 18px 36px -24px rgba(13,15,23,.35);transform:translateY(-3px)}
+.app .go{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--c1);font-weight:700;opacity:.5;transition:.3s}
+a.app:hover .go{opacity:1;right:14px}
+.topic{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:start}
+.tfig{display:grid;gap:14px}
+.tfig img{width:100%;border-radius:18px;border:1px solid var(--line);background:#fff;cursor:zoom-in}
+.ttext p{font-size:1.02rem;line-height:1.8;color:var(--body);margin-top:16px}
+@media (max-width:900px){.topic{grid-template-columns:1fr;gap:28px}}
+.app i{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-style:normal;font-family:var(--display);font-weight:600;background:#fff;color:var(--c1);box-shadow:0 6px 16px -8px rgba(13,15,23,.25)}
+.app b{display:block;font-weight:700}
+.app span{font-size:.86rem;color:var(--muted)}
+/* professor */
+.prof{display:grid;grid-template-columns:380px 1fr;gap:80px}
+.prof-card{position:sticky;top:calc(var(--hh) + 80px);align-self:start}
+.crop{position:relative;aspect-ratio:373/335;overflow:hidden;border-radius:26px;box-shadow:0 40px 70px -30px rgba(70,10,30,.45)}
+.crop img{position:absolute;width:223.6%;max-width:none;left:-.9%;top:-5.9%}
+.prof-card h3{font-family:var(--display);font-weight:600;font-size:2rem;letter-spacing:-.02em;margin-top:24px}
+.prof-card p{color:var(--muted);font-size:.93rem}
+.prof-card .btn{margin-top:18px}
+.cv h4{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--c1);margin-bottom:12px;font-weight:700}
+.cv+.cv{margin-top:50px}
+.row{display:grid;grid-template-columns:140px 1fr;gap:20px;padding:16px 0;border-top:1px solid var(--line)}
+.row b{font-family:var(--display);font-weight:600}
+/* papers */
+.papers{list-style:none;counter-reset:p}
+.papers li{counter-increment:p;display:grid;grid-template-columns:56px 1fr;padding:22px 0;border-top:1px solid var(--line);color:var(--body);font-size:.95rem}
+.papers li::before{content:counter(p,decimal-leading-zero);font-family:var(--display);font-weight:600;font-size:1.1rem;color:var(--c1)}
+.papers q{quotes:none;font-weight:700;color:var(--ink)}
+.papers em{font-style:normal;color:var(--c1);font-weight:700}
+.pubs{list-style:none}
+.pubs li{display:grid;grid-template-columns:120px 1fr auto;gap:24px;align-items:center;padding:24px 0;border-top:1px solid var(--line)}
+.pubs .j{font-family:var(--display);font-weight:600;font-size:1.25rem;letter-spacing:-.01em}
+.pubs .d{font-family:var(--display);color:var(--muted)}
+.pubs .who{color:var(--body)}
+.note{margin-top:30px;padding:18px 22px;border-radius:16px;background:var(--soft);font-size:.88rem;color:var(--muted)}
+/* members */
+.grid-m{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:24px}
+.m{border-radius:22px;overflow:hidden;background:#fff;border:1px solid var(--line);transition:.4s}
+.m:hover{transform:translateY(-6px);box-shadow:0 30px 50px -28px rgba(13,15,23,.35)}
+.m .ph{aspect-ratio:4/5;overflow:hidden;background:var(--soft)}
+.m .ph img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.m:hover .ph img{transform:scale(1.05)}
+.m .ini{width:100%;height:100%;display:grid;place-items:center;font-family:var(--display);font-size:2.4rem;color:#c5c7d2}
+.m .info{padding:16px 18px 20px}
+.m .info b{display:block;font-weight:700;font-size:1.02rem}
+.m .info small{color:var(--muted);font-size:.8rem}
+/* covers */
+.covers{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;perspective:1300px}
+.cover{border-radius:14px;overflow:hidden;transition:.6s var(--ease);box-shadow:0 30px 60px -28px rgba(13,15,23,.5);background:#fff}
+.cover:hover{transform:translateY(-10px) rotateX(4deg)}
+.cover img{aspect-ratio:3/4;object-fit:cover;width:100%}
+.cover figcaption{font-weight:700;padding:14px 18px;font-size:.92rem}
+/* contact / recruit */
+.info-card{border:1px solid var(--line);border-radius:26px;padding:34px}
+.info-card dl{display:grid;grid-template-columns:100px 1fr;gap:16px 20px}
+.info-card dt{color:var(--muted);font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;padding-top:4px;font-weight:700}
+.info-card a{color:var(--c1);font-weight:700}
+.map{border-radius:26px;overflow:hidden;height:100%;min-height:380px;border:1px solid var(--line)}
+.map iframe{width:100%;height:100%;min-height:380px;border:0}
+.recruit-card{border-radius:30px;padding:46px;color:#fff;background:radial-gradient(600px 400px at 100% 0%,rgba(255,158,107,.45),transparent 60%),linear-gradient(130deg,#24060f,#b3123b)}
+.recruit-card h3{font-size:1.9rem;font-weight:800;margin:12px 0 24px;letter-spacing:-.02em}
+.recruit-card dl{display:grid;grid-template-columns:90px 1fr;gap:12px 18px;font-size:1rem}
+.recruit-card dt{color:#ffc4cf}
+.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7dffb0;margin-right:8px;box-shadow:0 0 0 0 rgba(125,255,176,.7);animation:pl 1.8s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 10px rgba(125,255,176,0)}100%{box-shadow:0 0 0 0 rgba(125,255,176,0)}}
+
+/* popup */
+.pop{position:fixed;inset:0;z-index:95;display:none;place-items:center;background:rgba(13,15,23,.5);backdrop-filter:blur(6px);padding:20px}
+.pop.on{display:grid;animation:fadeIn .5s var(--ease)}
+.pop .box{width:min(460px,100%);border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 40px 80px rgba(0,0,0,.4)}
+.pop .top{padding:34px 32px 26px;color:#fff;background:radial-gradient(400px 260px at 100% 0%,rgba(255,158,107,.5),transparent 60%),linear-gradient(130deg,#24060f,#b3123b)}
+.pop .top h3{font-size:1.55rem;font-weight:800;line-height:1.3;margin-top:10px}
+.pop .mid{padding:24px 32px;font-size:.95rem;color:var(--body)}
+.pop .mid dl{display:grid;grid-template-columns:76px 1fr;gap:8px 14px}
+.pop .mid dt{color:var(--muted)}
+.pop .bot{display:flex;justify-content:space-between;align-items:center;padding:16px 32px 24px;font-size:.85rem}
+.pop .bot label{display:flex;gap:8px;align-items:center;color:var(--muted);cursor:pointer}
+.pop .pview{overflow:hidden;transition:height .45s var(--ease)}
+.pop .ptrack{display:flex;align-items:flex-start;transition:transform .45s var(--ease);touch-action:pan-y}
+.pop .ps{flex:0 0 100%;min-width:0}
+.pop .mid p{white-space:pre-line;margin:0}
+.pop .mid .pimg{display:block;width:100%;max-height:230px;object-fit:cover;border-radius:14px;margin-bottom:16px}
+.pop .pgo{padding:0 32px 4px}
+.pop .pnav{display:flex;justify-content:center;align-items:center;gap:12px;padding:14px 32px 0}
+.pop .pnav[hidden]{display:none}
+.pop .pa{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:1.1rem;line-height:1;cursor:pointer;color:var(--ink)}
+.pop #popDots{display:flex;gap:6px}
+.pop #popDots i{width:7px;height:7px;border-radius:50%;background:var(--line);cursor:pointer;transition:.3s}
+.pop #popDots i.on{background:var(--c1);width:20px;border-radius:4px}
+
+footer{background:var(--ink);color:rgba(255,255,255,.6);padding:60px 0 40px;font-size:.86rem}
+footer .top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.1)}
+footer .logo{color:#fff}
+footer .logo span{border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.5)}
+footer .links{display:flex;gap:56px;flex-wrap:wrap}
+footer .links b{display:block;color:#fff;font-weight:700;margin-bottom:10px}
+footer .links a{display:block;padding:3px 0}
+footer .links a:hover{color:#fff}
+footer .bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:24px;font-size:.8rem}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width:1180px){ .gnb>li>a{width:112px} .mega-col{width:112px} .mega-intro{display:none} }
+@media (max-width:980px){
+  .gnb,.mega,.join{display:none}
+  .burger{display:grid}
+  .quick .wrap{grid-template-columns:1fr 1fr}
+  .q:nth-child(3){border-left:0}
+  .q:nth-child(n+3){border-top:1px solid var(--line)}
+  .featured,.two,.prof{grid-template-columns:1fr;gap:40px}
+  .prof-card{position:static;max-width:380px}
+  .area-grid,.pillars{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:nth-child(3){padding-left:0;border-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .flow{grid-template-columns:1fr;gap:26px}
+  .flow::before{display:none}
+  .covers{grid-template-columns:1fr 1fr}
+  .cta-band{grid-template-columns:1fr;padding:44px 30px}
+}
+@media (max-width:560px){
+  .logo span{display:none}
+  .quick .wrap{grid-template-columns:1fr}
+  .q{border-left:0!important;border-top:1px solid var(--line)}
+  .q:first-child{border-top:0}
+  .sec{padding:80px 0}
+  .pubs li{grid-template-columns:1fr;gap:4px}
+  .row,.info-card dl,.recruit-card dl{grid-template-columns:1fr;gap:2px}
+  .nl li a{grid-template-columns:1fr;gap:2px}
+  .nl .go{display:none}
+  .covers{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.track{animation:none}.rv{opacity:1;transform:none}}
+
+/* ================= THEMES (calm, solid colours — no neon gradients) ================= */
+.slide h1{font-size:clamp(3.2rem,6.6vw,6.2rem);line-height:1.06;letter-spacing:-.03em;font-weight:700}
+.slide p{font-size:1.22rem;max-width:580px;margin-top:26px}
+.slide .tag{font-size:.8rem;letter-spacing:.24em}
+.hero .wrap{max-width:1240px}
+:is([data-theme=a],[data-theme=b],[data-theme=c],[data-theme=w]) #lg stop{stop-color:var(--c1)}
+:is([data-theme=a],[data-theme=b],[data-theme=c],[data-theme=w]) .logo svg circle:nth-of-type(3){fill:currentColor;opacity:.35}
+:is([data-theme=a],[data-theme=b],[data-theme=c],[data-theme=w]) .join{background:var(--c1)}
+:is([data-theme=a],[data-theme=b],[data-theme=c],[data-theme=w]) :is(.cta-band,.recruit-card,.pop .top){background:var(--ink)}
+:is([data-theme=a],[data-theme=b],[data-theme=c],[data-theme=w]) .kicker::before{background:var(--c1)}
+.hero-art{display:none}
+/* D · Original (dark crimson, the earlier draft) */
+[data-theme=d]{--sphere:255,140,120;--core:255,77,109}
+
+/* ---------- archive pages: alumni, honors, gallery, all papers ---------- */
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px}
+.seg button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:600 .86rem var(--sans);color:var(--body);cursor:pointer}
+.seg button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.alum{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.alum>div{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:#fff}
+a.m{display:block;color:inherit}
+.alum b{display:block;font-size:1.02rem}
+.alum small{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.06em;color:var(--c1);margin:4px 0 8px}
+.alum p{font-size:.86rem;color:var(--body);line-height:1.5}
+.alum p.now{color:var(--ink);font-weight:600}
+.alum p.now::before{content:"Now · ";color:var(--muted);font-weight:500}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:26px}
+.gal figure{cursor:zoom-in}
+.gal .im{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:var(--soft)}
+.gal .im img{width:100%;height:100%;object-fit:cover;transition:.6s var(--ease)}
+.gal figure:hover img{transform:scale(1.04)}
+.gal .im i{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font:600 .72rem var(--sans);font-style:normal;padding:4px 9px;border-radius:999px}
+.gal figcaption{padding:12px 2px 0;font-weight:600;font-size:.95rem;line-height:1.4}
+.gal figcaption small{display:block;color:var(--muted);font-weight:500;font-size:.8rem;margin-bottom:3px}
+.gal.contain .im{background:#fff;border:1px solid var(--line)}
+.gal.contain .im img{object-fit:contain}
+.rec{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
+.rec div{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;cursor:zoom-in}
+.rec img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.rec b{display:block;padding:16px 20px 4px;font-size:1rem}
+.rec p{padding:0 20px 20px;font-size:.88rem;color:var(--body)}
+#lb{position:fixed;inset:0;z-index:200;background:rgba(8,9,14,.92);display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px}
+#lb.on{display:flex}
+#lb img{max-width:92vw;max-height:80vh;border-radius:6px}
+#lb p{color:#fff;font-weight:600;text-align:center;max-width:80vw}
+#lb button{position:absolute;background:none;border:0;color:#fff;font-size:2.2rem;cursor:pointer;padding:16px}
+#lb .x{top:10px;right:16px}#lb .pv{left:10px;top:50%}#lb .nx{right:10px;top:50%}
+.ptools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}
+.ptools input{flex:1;min-width:220px;border:1px solid var(--line);border-radius:999px;padding:12px 18px;font:500 .95rem var(--sans)}
+.ptools select{border:1px solid var(--line);border-radius:999px;padding:11px 16px;font:600 .9rem var(--sans);background:#fff}
+.psum{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;font-size:.88rem;color:var(--muted);margin-bottom:26px}
+.psum b{color:var(--ink);font-size:1.05rem}
+.psum .live{width:8px;height:8px;border-radius:50%;background:#1fa463;display:inline-block;margin-right:6px;box-shadow:0 0 0 4px rgba(31,164,99,.15)}
+.psum a{color:var(--c1);font-weight:700}
+.plist{list-style:none;counter-reset:none}
+.plist li{display:grid;grid-template-columns:64px 1fr;gap:20px;padding:20px 0;border-top:1px solid var(--line)}
+.plist .y{font-weight:700;color:var(--muted);font-size:.92rem;padding-top:2px}
+.plist .t{font-weight:700;font-size:1.02rem;line-height:1.45;color:var(--ink)}
+.plist .t a:hover{color:var(--c1)}
+.plist .a{font-size:.86rem;color:var(--body);margin-top:6px;line-height:1.5}
+.plist .a b{color:var(--ink)}
+.plist .j{font-size:.86rem;margin-top:4px;color:var(--muted)}
+.plist .j em{font-style:normal;font-weight:700;color:var(--c1)}
+.ybar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.ybar button{display:flex;flex-direction:column;align-items:center;min-width:64px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font-family:var(--sans);color:var(--ink);transition:.2s}
+.ybar button b{font-size:.95rem}
+.ybar button small{font-size:.72rem;color:var(--muted)}
+.ybar button:hover{border-color:var(--c1)}
+.ybar button.on{background:var(--c1);border-color:var(--c1);color:#fff}
+.ybar button.on small{color:rgba(255,255,255,.8)}
+.plist li.yhead{display:flex;align-items:baseline;gap:14px;border-top:2px solid var(--ink);padding:34px 0 8px}
+.plist li.yhead:first-child{padding-top:6px}
+.plist li.yhead h3{font-size:1.7rem;font-weight:800;letter-spacing:-.02em}
+.plist li.yhead span{color:var(--muted);font-size:.88rem}
+.prof2{display:grid;grid-template-columns:320px minmax(0,1fr);gap:48px;align-items:start}
+.pcard{position:sticky;top:calc(var(--hh) + 80px);border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#fff}
+.pcard .ph{aspect-ratio:4/5;background:var(--soft);display:grid;place-items:center;font-size:3rem;color:#c5c7d2;font-weight:700}
+.pcard .ph img{width:100%;height:100%;object-fit:cover}
+.pcard dl{padding:20px 22px 24px;display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px 12px;font-size:.9rem}
+.pcard dt{color:var(--muted)}
+.pcard dd{font-weight:600;overflow-wrap:anywhere}
+.pcard dd a{color:var(--c1)}
+.pcard .full{grid-column:1/-1}
+.pcard dt.full{margin-top:8px;padding-top:14px;border-top:1px solid var(--line)}
+.pcard dd.edu{font-weight:500;font-size:.84rem;line-height:1.5;color:var(--body)}
+.pcard dd.edu b{display:block;font-weight:700;color:var(--ink)}
+.pnums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:26px}
+.pnums div{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:#fff}
+.pnums b{display:block;font-size:1.9rem;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.pnums span{font-size:.8rem;color:var(--muted)}
+.plist .role{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.06em;padding:2px 7px;border-radius:5px;margin-left:8px;background:var(--soft);color:var(--ink);vertical-align:2px}
+.plist .role.f{background:var(--c1);color:#fff}
+.if{font-weight:700;color:var(--c1)}
+.jcr{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.04em;padding:2px 7px;border-radius:5px;background:var(--grad);color:#fff;vertical-align:1px}
+.plist li.hasga{grid-template-columns:64px minmax(0,1fr) 168px}
+.gath{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;padding:0;cursor:zoom-in;align-self:start;aspect-ratio:16/10}
+.gath img{width:100%;height:100%;object-fit:contain;display:block;transition:.3s}
+.gath:hover img{transform:scale(1.04)}
+@media (max-width:700px){.plist li.hasga{grid-template-columns:52px minmax(0,1fr)}.plist li.hasga .gath{grid-column:2;max-width:280px}}
+.pnote{font-size:.8rem;color:var(--muted);margin-top:24px;line-height:1.55}
+@media (max-width:900px){.prof2{grid-template-columns:1fr}.pcard{position:static;max-width:420px}.pnums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pinfo{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-top:18px;font-size:.88rem;text-align:left}.pinfo dt{color:var(--muted);font-weight:600}.pinfo dd{color:var(--body)}
+.pmore{display:block;margin:30px auto 0;border:1px solid var(--ink);background:#fff;border-radius:999px;padding:13px 28px;font:700 .92rem var(--sans);cursor:pointer}
+@media (max-width:700px){.plist li{grid-template-columns:1fr;gap:4px}}
+
+/* A · Ivory & Crimson */
+[data-theme=a]{--c1:#8a1538;--c2:#8a1538;--c3:#8a1538;--grad:linear-gradient(#8a1538,#8a1538);--heroBg:#f6f3ee;--soft:#f6f3ee;--sphere:138,21,56;--core:40,40,48}
+[data-theme=a] .cta-band,[data-theme=a] .recruit-card,[data-theme=a] .pop .top{background:#8a1538}
+
+/* B · Midnight Navy */
+[data-theme=b]{--ink:#0b1424;--c1:#9c7a3c;--c2:#c8a35e;--c3:#c8a35e;--grad:linear-gradient(#9c7a3c,#9c7a3c);--sphere:214,224,240;--core:200,163,94}
+[data-theme=b] .slide-bg{background:radial-gradient(900px 600px at 75% 45%,rgba(110,140,200,.16),transparent 62%)}
+[data-theme=b] .hero::after{background:linear-gradient(90deg,rgba(11,20,36,.55),transparent 55%)}
+[data-theme=b] .sub-hero{background:radial-gradient(700px 420px at 85% 0%,rgba(110,140,200,.18),transparent 62%),var(--ink)}
+[data-theme=b] .slide .tag{color:var(--c2)}
+[data-theme=b] .hero .btn-white:hover{background:var(--c2);color:var(--ink)}
+
+/* C · Editorial White */
+[data-theme=c]{--c1:#a6192e;--c2:#a6192e;--c3:#a6192e;--grad:linear-gradient(#a6192e,#a6192e);--heroBg:#ffffff;--soft:#f5f5f5}
+[data-theme=c] #spray{display:none}
+@media (min-width:981px){ .slides{max-width:min(760px,58%)} }
+:is([data-theme=c],[data-theme=w]) .slide h1{font-size:clamp(3.2rem,6.2vw,6.2rem);letter-spacing:-.035em}
+[data-theme=c] .hero-art{display:block;position:absolute;z-index:1;right:4vw;top:54%;transform:translateY(-50%);width:min(36vw,540px);aspect-ratio:1/0.82}
+[data-theme=c] .hero-art img{position:absolute;width:40%;aspect-ratio:3/4;object-fit:cover;border-radius:4px;box-shadow:0 40px 70px -30px rgba(0,0,0,.45);animation:float 9s ease-in-out infinite}
+[data-theme=c] .hero-art img:nth-child(1){left:0;top:14%;animation-delay:-3s}
+[data-theme=c] .hero-art img:nth-child(2){left:29%;top:0;width:44%;z-index:2}
+[data-theme=c] .hero-art img:nth-child(3){right:0;top:20%;animation-delay:-6s}
+@keyframes float{50%{transform:translateY(-12px)}}
+:is([data-theme=c],[data-theme=w]) .hero{border-bottom:1px solid var(--line)}
+[data-theme=c] .cta-band,[data-theme=c] .recruit-card,[data-theme=c] .pop .top{background:#111}
+
+/* W · Pure White + particles (final): C's white editorial look with the spray-particle graphic */
+[data-theme=w]{--c1:#a6192e;--c2:#a6192e;--c3:#a6192e;--grad:linear-gradient(#a6192e,#a6192e);--heroBg:#ffffff;--soft:#f6f6f6;--sphere:166,25,46;--core:34,34,40}
+[data-theme=w] .cta-band,[data-theme=w] .recruit-card,[data-theme=w] .pop .top{background:#111}
+
+/* light heroes (A, C) */
+[data-hero=light] .hero{background:var(--heroBg);color:var(--ink)}
+[data-hero=light] .hero::after,[data-hero=light] .slide-bg{display:none}
+[data-hero=light] .slide p{color:var(--body)}
+[data-hero=light] .slide .tag{color:var(--c1)}
+[data-hero=light] .dots button{background:rgba(0,0,0,.14)}
+[data-hero=light] .dots button.on::after{background:var(--ink)}
+[data-hero=light] .hero-ctrl .count{color:var(--muted)}
+[data-hero=light] .hero .btn-white{background:var(--ink);color:#fff}
+[data-hero=light] .hero .btn-white:hover{background:var(--c1)}
+[data-hero=light] .sub-hero{background:var(--heroBg);color:var(--ink);border-bottom:1px solid var(--line)}
+[data-hero=light] .crumb{color:var(--muted)}
+[data-hero=light] .crumb b{color:var(--ink)}
+[data-hero=light] .sub-hero p{color:var(--body)}
+[data-hero=light] .sub-hero::after{border-color:rgba(0,0,0,.06);box-shadow:none}
+@media (max-width:980px){[data-theme=c] .hero-art{display:none}}
+
+/* ---- phones: two member cards per row, year buttons in one swipeable row, light menu on white designs ---- */
+@media (max-width:600px){
+  .grid-m{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .m{border-radius:16px}
+  .m .info{padding:10px 12px 14px}
+  .m .info b{font-size:.9rem;line-height:1.3}
+  .m .info small{font-size:.72rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .ybar{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px;margin-right:-6vw;padding-right:6vw}
+  .ybar::-webkit-scrollbar{display:none}
+  .ybar button{flex:0 0 auto;min-width:58px;padding:8px 10px}
+}
+[data-hero=light] .drawer{background:#fff;color:var(--ink)}
+[data-hero=light] .drawer .x{border-color:var(--line)}
+[data-hero=light] .drawer details{border-bottom-color:var(--line)}
+[data-hero=light] .drawer details a{color:var(--body)}
+[data-hero=light] .drawer summary::after{color:var(--c1)}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0244f"/><stop offset="1" stop-color="#ff7a59"/></linearGradient></defs></svg>
+
+<header id="hd">
+  <div class="wrap hd">
+    <a href="#/" class="logo" aria-label="NEM Lab home">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <circle class="ring" cx="20" cy="20" r="17" stroke="url(#lg)" stroke-width="2.6"/>
+        <circle cx="23.5" cy="17" r="7.5" fill="url(#lg)"/>
+        <circle cx="11" cy="28.5" r="2.3" fill="#5aa9ff"/>
+      </svg>
+      <b>NEM</b>
+      <span>Nano Energy<br>Materials Lab</span>
+    </a>
+    <ul class="gnb" id="gnb"></ul>
+    <div class="hd-right">
+      <a class="join" href="#/community/recruit">Join us</a>
+      <button class="burger" id="burger" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+  <div class="mega" id="mega">
+    <div class="wrap in">
+      <div class="mega-intro"><b>Nano Energy<br>Materials Lab</b><p>Dept. of Materials Science<br>and Engineering, Korea University</p></div>
+      <div class="mega-cols" id="megaCols"></div>
+    </div>
+  </div>
+</header>
+<div class="scrim" id="scrim"></div>
+
+<nav class="drawer" id="drawer" aria-label="Mobile menu">
+  <div class="top"><a href="#/" class="logo"><b>NEM</b></a><button class="x" id="dx" aria-label="Close menu">✕</button></div>
+  <div id="drawerList"></div>
+</nav>
+
+<main id="app"></main>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <a href="#/" class="logo">
+          <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="17" stroke="url(#lg)" stroke-width="2.6"/><circle cx="23.5" cy="17" r="7.5" fill="url(#lg)"/><circle cx="11" cy="28.5" r="2.3" fill="#5aa9ff"/></svg>
+          <b>NEM</b><span>Nano Energy<br>Materials Lab</span>
+        </a>
+        <p style="margin-top:18px;max-width:340px">Department of Materials Science and Engineering, Korea University<br>145 Anam-ro, Seongbuk-gu, Seoul 02841, Republic of Korea<br>New Engineering Hall 616 (Prof.) · 803 (Students)</p>
+      </div>
+      <div class="links" id="footLinks"></div>
+    </div>
+    <div class="bottom"><span>© 2026 Nano Energy Materials Lab. All rights reserved.</span><a href="mailto:yckang@korea.ac.kr">yckang@korea.ac.kr</a></div>
+  </div>
+</footer>
+
+<div class="pop" id="pop" role="dialog" aria-label="Notice">
+  <div class="box ko">
+    <div class="pview"><div class="ptrack" id="popTrack"></div></div>
+    <div class="pnav" id="popNav" hidden><button class="pa" id="popPrev" aria-label="Previous">‹</button><span id="popDots"></span><button class="pa" id="popNext" aria-label="Next">›</button></div>
+    <div class="bot"><label><input type="checkbox" id="popToday"> 오늘 하루 보지 않기</label><button class="btn" style="padding:10px 14px;border:1px solid var(--line)" id="popClose">닫기</button></div>
+  </div>
+</div>
+
+<div id="lb" onclick="if(event.target===this)this.classList.remove('on')"><button class="x" onclick="$('#lb').classList.remove('on')" aria-label="Close">×</button><button class="pv" onclick="stepLB(-1)" aria-label="Previous">‹</button><img alt=""><p></p><button class="nx" onclick="stepLB(1)" aria-label="Next">›</button></div>
+<script src="data/site_data.js"></script>
+<script src="data/papers_openalex.js"></script>
+<script src="data/papers_archive.js"></script>
+<script src="data/ga_map.js"></script>
+<script src="data/ga_doi.js"></script>
+<script>
+/* =================== THEME =================== */
+// w = Pure White + particles (final), a = Ivory & Crimson (light), b = Midnight Navy (dark), c = Editorial White (light, cover art)
+(() => {
+  const html = document.documentElement;
+  const t = new URLSearchParams(location.search).get("theme") || html.dataset.theme || ((window.SITE||{}).settings||{}).theme || "a";
+  html.dataset.theme = t;
+  html.dataset.hero = (t === "b" || t === "d") ? "dark" : "light";
+})();
+
+/* =================== SITE MAP =================== */
+const MENU = [
+  {k:"about", t:"About", d:"Lab introduction and contact.", items:[["intro","Introduction"],["contact","Contact"]]},
+  {k:"professor", t:"Professor", d:"Principal investigator.", items:[["profile","Prof. Yun Chan Kang"]]},
+  {k:"people", t:"People", d:"Current members and alumni.", items:[["postdoc","Post-doc"],["phd","Ph.D. Candidates"],["ms","M.S. Candidates"],["alumni","Alumni"]]},
+  {k:"research", t:"Research", d:"Research topics.", items:[["overview","Overview"],["process","Synthetic Process"],["energy","Energy Storage"],["beyond","Catalysis · Sensors · More"]]},
+  {k:"publications", t:"Publications", d:"Journal publications.", items:[["all","All Papers"],["selected","Selected Papers"],["covers","Cover Art"]]},
+  {k:"community", t:"Community", d:"News, honors, lab life and recruitment.", items:[["news","News"],["awards","Honors & Awards"],["records","Lab Records"],["gallery","Gallery"],["recruit","Join Us"]]}
+];
+
+/* =================== DATA (from the current lab website) =================== */
+const OLD = "http://spray.korea.ac.kr/data/file/";
+const RAW = Object.assign({people:[],honors:[],records:[],events:[],covers:[],news:[],settings:{}}, window.SITE || {});
+const SET = Object.assign({recruit:{}, contact:{}}, RAW.settings);
+const REC = SET.recruit, CON = SET.contact, MAIL = CON.email || "yckang@korea.ac.kr";
+const GROUP = {"Post-doc":"postdoc","Researcher":"postdoc","Ph.D. candidate":"phd","Integrated M.S.–Ph.D. candidate":"phd","M.S. candidate":"ms","Undergraduate researcher":"ms"};
+const CUR = RAW.people.filter(p => p.status !== "alumni");
+const MEMBERS = {postdoc:[], phd:[], ms:[]};
+CUR.forEach(p => (MEMBERS[GROUP[p.position] || "ms"]).push(p));
+const SITE = {
+  alumni: RAW.people.filter(p => p.status === "alumni").map(p => [p.name, p.position, p.career, p.now]),
+  honors: RAW.honors.map(h => [h.date, h.title, h.photos, h.news]),
+  records: RAW.records.map(r => [r.title, r.text, r.photo ? [r.photo] : []]),
+  events: RAW.events.map(e => [e.date, e.title, e.photos]),
+  covers: RAW.covers.map(c => [c.date, c.title, c.image]),
+  papers: window.ARCHIVE || []
+};
+const SELECTED = [
+  `Y. C. Kang, H. S. Roh, S. B. Park*, <q>Preparation of Y<sub>2</sub>O<sub>3</sub>:Eu phosphor particles of filled morphology at high precursor concentrations by spray pyrolysis</q>, <em>Adv. Mater.</em> 12 (2000) 451–453.`,
+  `Y. J. Hong, M. Y. Son, Y. C. Kang*, <q>One-pot facile synthesis of double-shelled SnO<sub>2</sub> yolk-shell-structured powders by continuous process as anode materials for Li-ion batteries</q>, <em>Adv. Mater.</em> 25 (2013) 2279–2283.`,
+  `Y. N. Ko, S. B. Park, K. Y. Jung, Y. C. Kang*, <q>One-pot facile synthesis of ant-cave-structured metal oxide–carbon microballs by continuous process for use as anode materials in Li-ion batteries</q>, <em>Nano Lett.</em> 13 (2013) 5462–5466.`,
+  `J. S. Cho, Y. J. Hong, Y. C. Kang*, <q>Design and synthesis of bubble-nanorod-structured Fe<sub>2</sub>O<sub>3</sub>–carbon nanofibers as advanced anode material for Li-ion batteries</q>, <em>ACS Nano</em> 9 (2015) 4026–4035.`,
+  `S. H. Choi, J.-H. Lee, Y. C. Kang*, <q>Perforated metal oxide–CNT composite microspheres with enhanced lithium-ion storage properties</q>, <em>ACS Nano</em> 9 (2015) 10173–10185.`,
+  `S. H. Choi, Y. N. Ko, J.-K. Lee*, Y. C. Kang*, <q>3D MoS<sub>2</sub>–graphene microspheres consisting of multiple nanospheres with superior sodium ion storage properties</q>, <em>Adv. Funct. Mater.</em> 25 (2015) 1780–1788.`,
+  `G. D. Park, J. S. Cho, Y. C. Kang*, <q>Novel cobalt oxide-nanobubble-decorated reduced graphene oxide sphere with superior electrochemical properties prepared by nanoscale Kirkendall diffusion process</q>, <em>Nano Energy</em> 17 (2015) 17–26.`,
+  `Y. J. Hong, M. Y. Son, B. K. Park, Y. C. Kang*, <q>One-pot synthesis of yolk-shell materials with single, binary, ternary, quaternary, and quinary systems</q>, <em>Small</em> 9 (2013) 2224–2227.`,
+  `Y. N. Ko, S. B. Park, Y. C. Kang*, <q>Design and fabrication of new nanostructured SnO<sub>2</sub>–carbon composite microspheres for fast and stable lithium storage performance</q>, <em>Small</em> 10 (2014) 3240–3245.`,
+  `S. H. Choi, Y. C. Kang*, <q>Synthesis for yolk-shell-structure metal sulfide powders with excellent electrochemical performances for lithium-ion batteries</q>, <em>Small</em> 10 (2014) 474–478.`,
+  `Y. J. Hong, Y. C. Kang*, <q>General formation of tin nanoparticles encapsulated in hollow carbon sphere for enhanced lithium storage capability</q>, <em>Small</em> 11 (2015) 2157–2163.`,
+  `J. S. Cho, Y. C. Kang*, <q>Nanofibers comprising yolk-shell Sn@void@SnO/SnO<sub>2</sub> and hollow SnO/SnO<sub>2</sub> and SnO<sub>2</sub> nanospheres via the Kirkendall diffusion effect and their electrochemical properties</q>, <em>Small</em> 11 (2015) 4673–4681.`,
+];
+const ICON = {
+  spray:`<svg viewBox="0 0 54 54" fill="none" stroke="url(#lg)" stroke-width="1.8"><path d="M21 4h12v8H21z"/><path d="M27 12v6"/><circle cx="20" cy="27" r="3"/><circle cx="33" cy="30" r="4"/><circle cx="24" cy="40" r="5"/><circle cx="36" cy="44" r="3.5"/></svg>`,
+  dry:`<svg viewBox="0 0 54 54" fill="none" stroke="#5aa9ff" stroke-width="1.8"><circle cx="27" cy="27" r="16"/><circle cx="27" cy="27" r="9" stroke-dasharray="3 3"/><circle cx="27" cy="27" r="3"/></svg>`,
+  flame:`<svg viewBox="0 0 54 54" fill="none" stroke="#ff7a59" stroke-width="1.8"><path d="M27 48c-9 0-14-7-14-14 0-9 8-12 9-22 5 4 6 9 5 13 3-2 4-5 4-8 6 5 10 11 10 17 0 7-5 14-14 14z"/><path d="M27 48c-4 0-6-3-6-6 0-4 4-6 6-10 2 4 6 6 6 10 0 3-2 6-6 6z"/></svg>`,
+  fiber:`<svg viewBox="0 0 54 54" fill="none" stroke="#8b7bff" stroke-width="1.8"><path d="M27 4v10"/><path d="M22 14h10l-5 7z"/><path d="M27 21c0 6-14 8-14 15s14 5 14 12"/><path d="M27 21c0 6 14 8 14 15s-14 5-14 12" opacity=".5"/></svg>`
+};
+const STEPS = [
+  ["Atomization","Precursor solution is broken into micron-sized droplets.",`<svg viewBox="0 0 42 42" fill="none" stroke="#5aa9ff" stroke-width="1.8"><circle cx="14" cy="16" r="6"/><circle cx="28" cy="26" r="8"/></svg>`],
+  ["Evaporation","Solvent leaves; the droplet shrinks in flight.",`<svg viewBox="0 0 42 42" fill="none" stroke="#7a93ff" stroke-width="1.8"><circle cx="21" cy="21" r="10"/><path d="M21 5v4M21 33v4M5 21h4M33 21h4"/></svg>`],
+  ["Precipitation","Solutes nucleate and build a shell.",`<svg viewBox="0 0 42 42" fill="none" stroke="#c14bd0" stroke-width="1.8"><circle cx="21" cy="21" r="12" stroke-dasharray="2 3"/><circle cx="21" cy="21" r="5"/></svg>`],
+  ["Decomposition","Heat converts salts into functional phases.",`<svg viewBox="0 0 42 42" fill="none" stroke="#ff4d6d" stroke-width="1.8"><circle cx="21" cy="21" r="12"/><path d="M15 21h12M21 15v12"/></svg>`],
+  ["Architecture","Hollow, yolk–shell and porous particles emerge.",`<svg viewBox="0 0 42 42" fill="none" stroke="#ff7a59" stroke-width="2"><circle cx="21" cy="21" r="13"/><circle cx="23" cy="19" r="6" fill="#ff7a59"/></svg>`]
+];
+
+/* =================== HELPERS =================== */
+const $ = s => document.querySelector(s);
+const section = k => MENU.find(m => m.k===k);
+const href = (k,i) => `#/${k}/${i}`;
+const member = m => {
+  const ini = esc(m.name.split(/[\s,]+/).filter(Boolean).map(s=>s[0]).join("").slice(0,2));
+  const ph = m.photo ? `<img loading="lazy" src="${esc(m.photo)}" alt="${esc(m.name)}" onerror="this.outerHTML='<div class=ini>${ini}</div>'">` : `<div class="ini">${ini}</div>`;
+  return `<a class="m rv" href="#/people/m/${encodeURIComponent(m.id)}"><div class="ph">${ph}</div><div class="info"><b>${esc(m.name)}</b><small>${esc(m.research || m.position)}</small></div></a>`;
+};
+function nextOf(k,i){
+  const flat = MENU.flatMap(m => m.items.map(([id,t]) => ({k:m.k,id,t})));
+  const at = flat.findIndex(x => x.k===k && x.id===i);
+  return flat[(at+1) % flat.length];
+}
+function subPage(k, i, title, desc, body){
+  const s = section(k), cur = s.items.find(x=>x[0]===i);
+  const nx = nextOf(k,i);
+  return `
+  <section class="sub-hero"><div class="wrap">
+    <div class="crumb">Home &nbsp;/&nbsp; ${s.t} &nbsp;/&nbsp; <b>${cur[1]}</b></div>
+    <h1>${title}</h1><p>${desc}</p>
+  </div></section>
+  <nav class="lnb"><div class="wrap">${s.items.map(([id,t])=>`<a href="${href(k,id)}" class="${id===i?'cur':''}">${t}</a>`).join("")}</div></nav>
+  <section class="body"><div class="wrap">${body}
+    <a class="next" href="${href(nx.k,nx.id)}"><div><small>Next page</small><b>${nx.t}</b></div><span class="arr">→</span></a>
+  </div></section>`;
+}
+
+/* =================== PAGES =================== */
+const PAGES = {
+  "about/intro": () => subPage("about","intro","Introduction","Nano Energy Materials Lab, Department of Materials Science and Engineering, Korea University.",`
+    <div class="two">
+      <div class="rv"><span class="kicker">Introduction</span><h2 class="h2">About the lab</h2></div>
+      <p class="lead rv">Led by Prof. Yun Chan Kang, our team develops yolk–shell, hollow, porous and composite architectures using spray pyrolysis, spray drying, flame spray pyrolysis and electrospinning — and studies how that architecture governs performance in batteries, catalysts and sensors.</p>
+    </div>
+    <div class="stats rv">
+      <div class="stat"><b data-count="4">0</b><span>Synthesis platforms</span></div>
+      <div class="stat"><b data-count="11">0</b><span>Application fields</span></div>
+      <div class="stat"><b data-count="${CUR.length}">0</b><span>Researchers today</span></div>
+      <div class="stat"><b>2014</b><span>Home at Korea University</span></div>
+    </div>
+    <div class="pillars">
+      <div class="pillar rv"><i class="grad">01</i><h4>Process</h4><p>Spray pyrolysis, spray drying, flame spray pyrolysis and electrospinning.</p></div>
+      <div class="pillar rv"><i class="grad">02</i><h4>Structure</h4><p>Hollow, yolk–shell, porous and composite micro/nanostructures.</p></div>
+      <div class="pillar rv"><i class="grad">03</i><h4>Function</h4><p>Battery electrodes, electrocatalysts and gas-sensing materials.</p></div>
+    </div>`),
+  "about/contact": () => subPage("about","contact","Contact","Offices, phone and e-mail of the lab.",`
+    <div class="two">
+      <div class="info-card rv"><dl>
+        <dt>Lab</dt><dd>Nano Energy Materials Lab (NEM)</dd>
+        <dt>Dept.</dt><dd>Department of Materials Science and Engineering, Korea University</dd>
+        ${CON.prof_office ? `<dt>Professor</dt><dd>${esc(CON.prof_office)}</dd>` : ""}
+        ${CON.lab_office ? `<dt>Students</dt><dd>${esc(CON.lab_office)}</dd>` : ""}
+        ${CON.phone ? `<dt>Tel.</dt><dd><a href="tel:${esc(CON.phone.replace(/[^+\d]/g,""))}">${esc(CON.phone)}</a></dd>` : ""}
+        <dt>E-mail</dt><dd><a href="mailto:${esc(MAIL)}">${esc(MAIL)}</a></dd>
+        <dt>Address</dt><dd>${esc(CON.address || "145 Anam-ro, Seongbuk-gu, Seoul 02841, Republic of Korea")}</dd>
+        <dt>Map</dt><dd><a href="https://map.naver.com/p/search/%EA%B3%A0%EB%A0%A4%EB%8C%80%ED%95%99%EA%B5%90%20%EC%8B%A0%EA%B3%B5%ED%95%99%EA%B4%80" target="_blank" rel="noopener">고려대학교 신공학관 · Naver Map ↗</a></dd>
+      </dl></div>
+      <div class="map rv"><iframe loading="lazy" title="Korea University map" src="https://www.openstreetmap.org/export/embed.html?bbox=127.0215%2C37.5830%2C127.0365%2C37.5925&amp;layer=mapnik"></iframe></div>
+    </div>`),
+  "professor/profile": () => subPage("professor","profile","Prof. Yun Chan Kang","Principal Investigator · Department of Materials Science and Engineering, Korea University",`
+    <div class="prof">
+      <div class="prof-card rv">
+        <div class="crop"><img src="assets/photos/site/new_001.jpg" alt="Prof. Yun Chan Kang"></div>
+        <h3>Yun Chan Kang</h3><p>Professor, Department of Materials Science and Engineering, Korea University</p>
+        <a class="btn btn-dark" href="mailto:${esc(MAIL)}">✉ ${esc(MAIL)}</a>
+        <dl class="pinfo">${CON.prof_office ? `<dt>Office</dt><dd>${esc(CON.prof_office)}</dd>` : ""}${CON.phone ? `<dt>Tel.</dt><dd>${esc(CON.phone)}</dd>` : ""}</dl>
+      </div>
+      <div>
+        <div class="cv rv"><h4>Research interests</h4>
+          <div class="row"><b>Process</b><span>Design and synthesis of nanostructured materials by aerosol spray processes — spray pyrolysis, spray drying and flame spray pyrolysis</span></div>
+          <div class="row"><b>Batteries</b><span>Li-, Na- and K-ion battery materials; next-generation batteries (all-solid-state, Li metal)</span></div>
+          <div class="row"><b>Sensors</b><span>Gas sensor materials for indoor air-pollution monitoring and exhaled-breath biomarkers</span></div>
+        </div>
+        <div class="cv rv"><h4>Career</h4>
+          <div class="row"><b>2014 — now</b><span>Professor, Dept. of Materials Science and Engineering, Korea University</span></div>
+          <div class="row"><b>2004 — 2014</b><span>Professor, Dept. of Chemical Engineering, Konkuk University</span></div>
+          <div class="row"><b>2000 — 2003</b><span>Senior Researcher, Phosphor Research Group, KRICT</span></div>
+          <div class="row"><b>1998 — 2000</b><span>Post-doc, Applied Chemistry Institute, KAIST</span></div>
+          <div class="row"><b>1997 — 1998</b><span>Post-doc, Dept. of Chemical Engineering, Hiroshima University, Japan</span></div>
+        </div>
+        <div class="cv rv"><h4>Education</h4>
+          <div class="row"><b>Ph.D. · 1997</b><span>Chemical Engineering, KAIST</span></div>
+          <div class="row"><b>M.S. · 1995</b><span>Chemical Engineering, KAIST</span></div>
+          <div class="row"><b>B.S. · 1993</b><span>Chemical Engineering, Ajou University</span></div>
+        </div>
+        <div class="cv rv"><h4>Highlights</h4>
+          <div class="row"><b>Papers</b><span><a href="#/publications/all" style="color:var(--c1);font-weight:700">All papers →</a> &nbsp; <a href="#/publications/selected" style="color:var(--c1);font-weight:700">Selected →</a></span></div>
+          <div class="row"><b>Profiles</b><span><a href="${SCHOLAR}" target="_blank" rel="noopener" style="color:var(--c1);font-weight:700">Google Scholar ↗</a> &nbsp; <a href="https://orcid.org/${esc(SET.orcid || "0000-0001-5769-5761")}" target="_blank" rel="noopener" style="color:var(--c1);font-weight:700">ORCID ↗</a></span></div>
+        </div>
+      </div>
+    </div>`),
+  "people/postdoc": () => subPage("people","postdoc","Post-doc","Post-doctoral researchers.",`<div class="grid-m">${MEMBERS.postdoc.map(member).join("")}</div>`),
+  "people/phd": () => subPage("people","phd","Ph.D. Candidates",`${MEMBERS.phd.length} Ph.D. candidates.`,`<div class="grid-m">${MEMBERS.phd.map(member).join("")}</div>`),
+  "people/ms": () => subPage("people","ms","M.S. Candidates",`${MEMBERS.ms.length} M.S. candidates.`,`<div class="grid-m">${MEMBERS.ms.map(member).join("")}</div>`),
+  "research/overview": () => subPage("research","overview","Research Overview","Synthesis of nanostructured materials by spray pyrolysis and related aerosol processes.",`
+    <span class="kicker rv">Process</span><h2 class="h2 rv">Particle formation in spray pyrolysis</h2>
+    <div class="flow">${STEPS.map(([h,p,s])=>`<div class="step rv"><div class="dot">${s}</div><h5>${h}</h5><p>${p}</p></div>`).join("")}</div>
+    <div style="margin-top:100px"><span class="kicker rv">Highlights</span><h2 class="h2 rv">Research highlights</h2></div>
+    <div class="marquee rv"><div class="track">${highlights()}</div></div>`),
+  "research/process": () => subPage("research","process","Synthetic Process","Aerosol and fiber processes used in the lab.",`
+    ${topicCards("process")}`),
+  "research/energy": () => subPage("research","energy","Energy Storage","Electrode materials for rechargeable batteries and supercapacitors.",`
+    ${topicCards("energy")}`),
+  "research/beyond": () => subPage("research","beyond","Catalysis · Sensors · More","Electrocatalysts, gas sensors and electronic ceramics.",`
+    ${topicCards("beyond")}`),
+  "publications/selected": () => subPage("publications","selected","Selected Papers","Selected publications of Prof. Yun Chan Kang.",`<ol class="papers">${SELECTED.map(p=>`<li class="rv"><span>${p}</span></li>`).join("")}</ol>`),
+  "publications/covers": () => subPage("publications","covers","Cover Art",`${SITE.covers.length} journal covers featuring the lab's work.`,
+    `<div class="covers">${SITE.covers.map(([d,t,p])=>`<figure class="cover rv" data-lb="${p}" data-cap="${esc(t)}"><img loading="lazy" src="${p}" alt="${esc(t)}"><figcaption>${t}<br><small style="color:var(--muted);font-weight:500">${d.slice(0,4)}</small></figcaption></figure>`).join("")}</div>`),
+  "publications/all": () => subPage("publications","all","All Papers","Every journal paper of Prof. Yun Chan Kang.",`
+    <div class="psum" id="psum"><span>Loading…</span></div>
+    <div class="ybar" id="pyears"></div>
+    <div class="ptools"><input id="pq" type="search" placeholder="Search title, author or journal"></div>
+    <ol class="plist" id="plist"></ol><button class="pmore" id="pmore" hidden>Show more</button>`),
+  "people/alumni": () => { const AL = RAW.people.filter(p => p.status === "alumni"), n = d => AL.filter(a => a.position === d).length;
+    return subPage("people","alumni","Alumni",`${AL.length} graduates of the lab and where they are now.`,`
+    <div class="seg" id="aseg"><button class="on" data-f="">All · ${AL.length}</button><button data-f="Ph.D.">Ph.D. · ${n("Ph.D.")}</button><button data-f="M.S.">M.S. · ${n("M.S.")}</button><button data-f="Post-doc">Post-doc · ${n("Post-doc")}</button></div>
+    <div class="alum" id="alum">${AL.map(a=>`<div data-d="${esc(a.position)}"><b>${esc(a.name)}</b><small>${esc(a.position)}${a.graduated?` · ${a.graduated.replace("-",".")}`:""}</small>${a.career && a.career!==a.position?`<p>${esc(a.career)}</p>`:""}${a.now?`<p class="now">${esc(a.now)}</p>`:""}</div>`).join("")}</div>`); },
+  "community/records": () => subPage("community","records","Lab Records","GuiNEMss Lab Records — the lab's own record book.",`
+    <div class="rec">${SITE.records.map(([t,x,ph])=>`<div class="rv" data-lb="${ph[0]||""}" data-cap="${esc(t)}">${ph[0]?`<img loading="lazy" src="${ph[0]}" alt="">`:""}<b>${esc(t)}</b><p>${esc(x)}</p></div>`).join("")}</div>`),
+  "community/gallery": () => subPage("community","gallery","Gallery",`Workshops, conferences and lab events — ${SITE.events.reduce((n,e)=>n+e[2].length,0)} photos.`,`
+    <div class="seg" id="gseg"><button class="on" data-f="">All</button>${[...new Set(SITE.events.map(e=>e[0].slice(0,4)))].map(y=>`<button data-f="${y}">${y}</button>`).join("")}</div>
+    <div class="gal" id="gal">${SITE.events.map(([d,t,ph])=>`<figure data-y="${d.slice(0,4)}" data-lb="${ph.join("|")}" data-cap="${esc(t)}"><div class="im"><img loading="lazy" src="${ph[0]}" alt="">${ph.length>1?`<i>+${ph.length-1}</i>`:""}</div><figcaption><small>${d}</small>${esc(t)}</figcaption></figure>`).join("")}</div>`),
+  "community/news": () => subPage("community","news","News","Publications, awards and new members.",`
+    <ul class="nl">${newsAll().map(newsLi).join("")}</ul>`),
+  "community/awards": () => subPage("community","awards","Honors & Awards",`${SITE.honors.length} honors received by the professor and lab members.`,`
+    <div class="gal contain">${SITE.honors.map(([d,t,ph])=>`<figure class="rv" data-lb="${ph.join("|")}" data-cap="${esc(t)}"><div class="im">${ph[0]?`<img loading="lazy" src="${ph[0]}" alt="">`:""}</div><figcaption><small>${d}</small>${esc(t)}</figcaption></figure>`).join("")}</div>`),
+  "community/recruit": () => subPage("community","recruit","Join Us","Graduate student recruitment.",`
+    <div class="two">
+      <div class="recruit-card rv ko">
+        <small style="letter-spacing:.18em;font-size:.74rem">${REC.open===false ? "RECRUITING · CLOSED" : '<span class="live"></span>NOW RECRUITING'}</small>
+        <h3>${esc(REC.title || "대학원생 모집")}</h3>
+        <dl><dt>모집분야</dt><dd>${esc(REC.program||"")}</dd><dt>연구내용</dt><dd>${esc(REC.topic||"")}</dd><dt>입학시기</dt><dd>${esc(REC.start||"")}</dd><dt>지원방법</dt><dd>${esc(REC.how||"")}</dd></dl>
+        <a class="btn btn-white" style="margin-top:30px" href="mailto:yckang@korea.ac.kr?subject=%5BNEM%20Lab%5D%20Graduate%20application">CV 보내기 →</a>
+      </div>
+      <div class="rv"><span class="kicker">Contact</span><h2 class="h2">How to apply</h2>
+        <p class="lead">Please send your CV to Prof. Yun Chan Kang by e-mail.</p>
+        <div class="info-card" style="margin-top:30px"><dl><dt>E-mail</dt><dd><a href="mailto:yckang@korea.ac.kr">yckang@korea.ac.kr</a></dd><dt>Address</dt><dd>Dept. of MSE, Korea University, 145 Anam-ro, Seongbuk-gu, Seoul</dd>${CON.lab_office ? `<dt>Visit</dt><dd>${esc(CON.lab_office)}</dd>` : ""}</dl></div>
+      </div>
+    </div>`)
+};
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]); }
+function highlights(){ const h=[1,2,3,4,5,6,7].map(i=>`<img src="assets/photos/site/00${i}.jpg" alt="Research highlight ${i}">`).join(""); return h+h; }
+function latestPapers(){
+  let c = null; try { c = JSON.parse(store("nemPapers") || "null"); } catch(e) {}
+  const l = (c && c.list) || (window.PAPERS_SNAPSHOT && PAPERS_SNAPSHOT.list) || [];
+  return mine(l).filter(p => p.d).slice().sort((a,b) => b.d.localeCompare(a.d));
+}
+const TODAY = (d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`)(new Date());
+const pdot = d => String(d).slice(0,10) > TODAY ? "NEW" : String(d).slice(0,10).replace(/-/g,".");
+function homeNews(){   // latest 3 papers + latest 3 other items (honors, notices)
+  const all = newsAll(), pap = all.filter(n => n[1].includes("chip-j") && n[1] !== FEAT_T), oth = all.filter(n => !n[1].includes("chip-j"));
+  return [...pap.slice(0,3), ...oth.slice(0,3)].sort((a,b) => (b[0]==="NEW") - (a[0]==="NEW") || b[0].localeCompare(a[0]));
+}
+/* welcome news is made automatically from each member's admission month (joined), unless a news item already names that person */
+function welcomeNews(){
+  const said = (RAW.news || []).map(n => nk(n.title));
+  // only members who joined from Dec 2026 on (earlier arrivals already have their own news); filling in old members' months adds nothing
+  return (RAW.people || []).filter(p => p.status !== "alumni" && /^\d{4}-\d{2}/.test(p.joined || "") && p.joined.slice(0,7) >= "2026-12").filter(p => { const ks = [...nameKeys(p)]; return !said.some(t => ks.some(k => k && t.includes(k))); })
+    .map(p => ({ d: p.joined.slice(0,7) + "-01", n: p.name.includes(",") ? p.name.split(",").map(x => x.trim()).reverse().join(" ") : p.name, id: p.status === "alumni" ? "" : p.id }));
+}
+function newsAll(){
+  const dot = pdot;
+  return [...latestPapers().slice(0,10).map(p => [dot(p.d), `<span class="chip-j">PAPER</span>New publication in <em>${esc(p.j)}</em> — ${clean(p.t)}`, p.doi || "#/publications/all"]),
+          ...RAW.honors.filter(h => h.news).map(h => [dot(h.date), `<span class="chip-a">HONOR</span>${esc(h.title)}`, "#/community/awards"]),
+          ...RAW.news.map(n => [dot(n.date), `<span class="chip-n">${esc(n.category).toUpperCase()}</span>${esc(n.title)}${n.body?`<small class="nb">${esc(n.body)}</small>`:""}`, n.link || ""]),
+          ...welcomeNews().map(w => [dot(w.d), `<span class="chip-n">MEMBERS</span>${esc(w.n)} joins our lab. Welcome!`, w.id ? `#/people/m/${w.id}` : ""])]
+    .sort((a,b) => (b[0]==="NEW") - (a[0]==="NEW") || b[0].localeCompare(a[0]));
+}
+const newsLi = ([d,t,l]) => `<li><a ${l ? `href="${esc(l)}"${/^https?:/.test(l)?' target="_blank" rel="noopener"':''}` : ""}><span class="d">${d}</span><span class="t">${t}</span><span class="go">${l?"→":""}</span></a></li>`;
+
+/* ---------- HOME ---------- */
+let FEAT_T = "";
+function featured(){
+  const p = latestPapers()[0]; if (!p) return "";
+  FEAT_T = `<span class="chip-j">PAPER</span>New publication in <em>${esc(p.j)}</em> — ${clean(p.t)}`;
+  const g = gaOf(p, true);
+  return `<a class="fcard rv${g ? " withga" : ""}" ${g ? `style="--ga:url('${esc(g)}')"` : ""} href="${p.doi ? esc(p.doi) : "#/publications/all"}" ${p.doi ? 'target="_blank" rel="noopener"' : ""}><span class="pill">LATEST · ${pdot(p.d)}</span><h3>New publication in ${esc(p.j)}</h3><p>${p.a.map(esc).join(", ")} — “${clean(p.t)}”.</p></a>`;
+}
+const SLIDES = [
+  ["KOREA UNIVERSITY","Nano Energy<br>Materials Lab","Nanostructured materials for batteries, catalysts and sensors, synthesized by spray pyrolysis.","#/about/intro"],
+  ["SYNTHETIC PROCESS","Spray Pyrolysis","Continuous synthesis of yolk–shell, hollow and porous particles.","#/research/process"],
+  ["APPLICATIONS","Energy Storage<br>and Beyond","Li-, Na- and K-ion batteries, hydrogen evolution and gas sensors.","#/research/energy"]
+];
+PAGES[""] = () => `
+  <section class="hero" id="hero">
+    <div class="slide-bg"></div><canvas id="spray" aria-hidden="true"></canvas>
+    <div class="hero-art" aria-hidden="true">${[1,0,2].map(i=>SITE.covers[i]).filter(Boolean).map(c=>`<img src="${c[2]}" alt="">`).join("")}</div>
+    <div class="wrap">
+      <div class="slides">${SLIDES.map(([tag,h,p,l],i)=>`<div class="slide ${i?'':'on'}"><span class="tag">${tag}</span><h1>${h}</h1><p>${p}</p><div style="margin-top:30px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-white" href="${l}">Learn more →</a></div></div>`).join("")}</div>
+      <div class="hero-ctrl"><div class="dots" id="dots">${SLIDES.map((_,i)=>`<button aria-label="Slide ${i+1}" class="${i?'':'on'}"></button>`).join("")}</div><span class="count" id="count">01 / 0${SLIDES.length}</span></div>
+    </div>
+  </section>
+  <section class="quick"><div class="wrap">
+    <a class="q" href="#/research/overview"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="13" cy="11" r="3"/></svg></span><div><small>Explore</small><b>Research</b></div></a>
+    <a class="q" href="#/people/phd"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c3 .2 5.5 2.6 5.5 5.8"/></svg></span><div><small>Meet</small><b>People</b></div></a>
+    <a class="q" href="#/publications/all"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></svg></span><div><small>Read</small><b>Publications</b></div></a>
+    <a class="q" href="#/community/recruit"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h16v12H4z"/><path d="M9 7V5h6v2M4 12h16"/></svg></span><div><small>Apply</small><b>Join Us</b></div></a>
+  </div></section>
+  <section class="sec"><div class="wrap">
+    <div class="sec-head"><div><span class="kicker rv">Latest</span><h2 class="h2 rv">News &amp; publications</h2></div><a class="more rv" href="#/community/news">View all →</a></div>
+    <div class="featured">
+      ${featured()}
+      <ul class="nl rv">${homeNews().map(newsLi).join("")}</ul>
+    </div>
+  </div></section>
+  <section class="sec areas"><div class="wrap">
+    <div class="sec-head"><div><span class="kicker rv">Research areas</span><h2 class="h2 rv">Research areas</h2></div><a class="more rv" href="#/research/overview">Overview →</a></div>
+    <div class="area-grid">
+      <a class="area rv" href="#/research/process"><span class="no">01</span><h3>Synthetic Process</h3><ul><li>Spray pyrolysis</li><li>Spray drying</li><li>Flame spray pyrolysis</li><li>Electrospinning</li></ul><span class="go">Learn more →</span></a>
+      <a class="area rv" href="#/research/energy"><span class="no">02</span><h3>Energy Storage</h3><ul><li>Li-, Na-, K-ion batteries</li><li>Metal–S / Se / air batteries</li><li>Supercapacitors</li></ul><span class="go">Learn more →</span></a>
+      <a class="area rv" href="#/research/beyond"><span class="no">03</span><h3>Catalysis · Sensors</h3><ul><li>Hydrogen evolution reaction</li><li>Gas sensors · MLCCs</li><li>Enzyme immobilization</li></ul><span class="go">Learn more →</span></a>
+    </div>
+  </div></section>
+  <section class="sec" style="padding-bottom:60px"><div class="wrap"><div class="sec-head"><div><span class="kicker rv">Gallery</span><h2 class="h2 rv">Cover art</h2></div><a class="more rv" href="#/publications/covers">All covers →</a></div></div>
+    <div class="marquee rv"><div class="track">${[...SITE.covers,...SITE.covers].map(([d,t,p])=>`<img src="${p}" alt="${esc(t)}" style="height:300px">`).join("")}</div></div>
+  </section>
+  <section class="sec" style="padding-top:40px"><div class="wrap">
+    <div class="sec-head"><div><span class="kicker rv">Lab life</span><h2 class="h2 rv">Gallery</h2></div><a class="more rv" href="#/community/gallery">All photos →</a></div>
+    <div class="gal">${SITE.events.slice(0,6).map(([d,t,ph])=>`<figure class="rv" data-lb="${ph.join("|")}" data-cap="${esc(t)}"><div class="im"><img loading="lazy" src="${ph[0]}" alt=""></div><figcaption><small>${d}</small>${esc(t)}</figcaption></figure>`).join("")}</div>
+  </div></section>
+  <div class="wrap" ${REC.open===false?"hidden":""}><div class="cta-band rv"><div><h3 class="ko">대학원생 모집</h3><p class="ko">${esc(REC.start||"")} 입학 · ${esc(REC.topic||"")}</p></div><a class="btn btn-white" href="#/community/recruit">자세히 보기 →</a></div></div>`;
+
+/* =================== BUILD MENUS =================== */
+$("#gnb").innerHTML = MENU.map(m => `<li data-k="${m.k}"><a href="${href(m.k,m.items[0][0])}">${m.t}</a></li>`).join("");
+$("#megaCols").innerHTML = MENU.map(m => `<div class="mega-col" data-k="${m.k}">${m.items.map(([id,t])=>`<a href="${href(m.k,id)}" data-r="${m.k}/${id}">${t}</a>`).join("")}</div>`).join("");
+$("#drawerList").innerHTML = MENU.map(m => `<details><summary>${m.t}</summary><div>${m.items.map(([id,t])=>`<a href="${href(m.k,id)}">${t}</a>`).join("")}</div></details>`).join("");
+$("#footLinks").innerHTML = MENU.slice(1).map(m => `<div><b>${m.t}</b>${m.items.map(([id,t])=>`<a href="${href(m.k,id)}">${t}</a>`).join("")}</div>`).join("");
+
+const hd = $("#hd"), scrim = $("#scrim");
+let closeT;
+function alignMega(){
+  const g = $("#gnb").getBoundingClientRect(), w = $("#mega .in").getBoundingClientRect();
+  $("#megaCols").style.marginLeft = (g.left - w.left) + "px";
+}
+addEventListener("resize", alignMega);
+function openMega(k){
+  clearTimeout(closeT); alignMega();
+  hd.classList.add("open"); scrim.classList.add("on");
+  document.querySelectorAll(".gnb>li,.mega-col").forEach(e => e.classList.toggle("hover", e.dataset.k===k));
+}
+function closeMega(){
+  closeT = setTimeout(() => { hd.classList.remove("open"); scrim.classList.remove("on");
+    document.querySelectorAll(".gnb>li,.mega-col").forEach(e => e.classList.remove("hover")); }, 120);
+}
+document.querySelectorAll(".gnb>li").forEach(li => li.addEventListener("mouseenter", () => openMega(li.dataset.k)));
+document.querySelectorAll(".mega-col").forEach(c => c.addEventListener("mouseenter", () => openMega(c.dataset.k)));
+hd.addEventListener("mouseleave", closeMega);
+scrim.addEventListener("mouseover", closeMega);
+scrim.addEventListener("click", closeMega);
+addEventListener("scroll", () => { if (hd.classList.contains("open")) closeMega(); }, {passive:true});
+$("#mega").addEventListener("click", e => { if (e.target.closest("a")) { hd.classList.remove("open"); scrim.classList.remove("on"); } });
+$("#burger").onclick = () => $("#drawer").classList.add("on");
+$("#dx").onclick = () => $("#drawer").classList.remove("on");
+$("#drawer").addEventListener("click", e => { if (e.target.closest("a")) $("#drawer").classList.remove("on"); });
+
+/* =================== INTERACTIVE PAGES =================== */
+function segFilter(seg, box, attr){
+  $(seg).addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+    $(seg).querySelectorAll("button").forEach(x => x.classList.toggle("on", x===b));
+    $(box).querySelectorAll(`[${attr}]`).forEach(el => el.style.display = (!b.dataset.f || el.getAttribute(attr)===b.dataset.f) ? "" : "none"); });
+}
+const AFTER = {
+  "people/alumni": () => segFilter("#aseg", "#alum", "data-d"),
+  "community/gallery": () => segFilter("#gseg", "#gal", "data-y"),
+  "publications/all": () => loadPapers()
+};
+
+/* ---- all papers: OpenAlex (live, by ORCID) with the lab's own archive as fallback ---- */
+const ORCID = "0000-0001-5769-5761";            // Prof. Yun Chan Kang
+const OA = `https://api.openalex.org/works?filter=author.orcid:${ORCID},type:article|review|letter&sort=publication_date:desc&per-page=200&select=doi,title,publication_year,publication_date,primary_location,authorships,cited_by_count`;
+const SCHOLAR = "https://scholar.google.com/citations?user=oGBDBgMAAAAJ";
+let PAPERS = null, PSRC = "", PWHEN = "", shown = 60, PY = "";
+function clean(t){ return esc(t||"").replace(/&lt;(\/?)(sub|sup|i|b)&gt;/gi, "<$1$2>"); }
+async function fetchOpenAlex(){
+  const hit = JSON.parse(store("nemPapers") || "null");
+  if (hit && Date.now() - hit.t < 6*3600e3) return hit;   // cache 6 h
+  let out = [];
+  for (let k = 1; k <= 10; k++){                       // page=N works without an API key
+    const r = await fetch(`${OA}&page=${k}`); if (!r.ok) throw new Error(r.status);
+    const j = await r.json();
+    out.push(...j.results.map(w => ({ y:w.publication_year, d:w.publication_date, t:w.title, doi:w.doi,
+      j:(w.primary_location && w.primary_location.source || {}).display_name || "",
+      a:w.authorships.map(a => a.author.display_name), c:w.cited_by_count })));
+    if (j.results.length < 200) break;
+  }
+  const seen = new Set(); out = out.filter(p => { const k = (p.t||"").toLowerCase().replace(/\W/g,""); if (!k || seen.has(k)) return false; seen.add(k); return true; });
+  const pack = {t: Date.now(), list: out};
+  try { store("nemPapers", JSON.stringify(pack)); } catch(e) {}
+  return pack;
+}
+function archivePapers(){
+  return SITE.papers.map(([c]) => { const ym = c.match(/\((\d{4})\)/) || c.match(/\b((?:19|20)\d\d)\b/), y = ym ? +ym[1] : null;
+    const m = c.match(/[“"](.+?)[”"]/); const ttl = m ? m[1] : c;
+    return { y, t: ttl, a: m ? c.slice(0, m.index).replace(/,\s*$/,"").split(/,\s*(?:and\s+)?/).map(x => x.replace(/[+*]/g,"").trim()) : [],
+      j: m ? c.slice(m.index + m[0].length).replace(/^[,\s]+/,"").replace(/\s*<IF.*$|\s*\(\+:.*$/,"").replace(/\s*\(\d{4}\).*$/,"") : "", doi:"", c:null }; });
+}
+const isKang = n => /yun[\s-]*chan\s+kang|kang,?\s*yun[\s-]*chan|y\.?\s*-?\s*c\.?\s+kang/i.test(n);
+const mine = l => (l || []).filter(p => (p.a || []).some(isKang));     // OpenAlex sometimes attaches other people's papers to an ORCID
+let OAP = null;
+async function getPapers(){
+  if (PAPERS) return;
+  try { const pk = await fetchOpenAlex(); OAP = mine(pk.list); PSRC = "oa"; PWHEN = new Date(pk.t).toLocaleString(); }
+  catch(e){
+    if (window.PAPERS_SNAPSHOT){ OAP = mine(PAPERS_SNAPSHOT.list); PSRC = "snap"; PWHEN = new Date(PAPERS_SNAPSHOT.t).toLocaleDateString(); }
+    else { OAP = []; PSRC = "arc"; } }
+  PAPERS = mergedPapers();
+}
+/* match an OpenAlex paper to the same paper on the lab board: exact title key, else word overlap (Dice >= 0.8, year ±1)
+   — catches typos, Greek letters and sub/superscripts written differently */
+const words = t => new Set(String(t||"").replace(/<[^>]+>/g," ").toLowerCase().normalize("NFKD").replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(w => w.length > 2));
+let ARK = null; const AKC = new Map();
+function akOf(p){
+  if (!p || !p.t) return "";
+  if (!ARK) { ARK = new Map(); (window.ARCHIVE || []).forEach(([c]) => { const m = c.match(/[“"](.+?)[”"]/); if (!m) return;
+    const y = (c.slice(m.index).match(/\((\d{4})\)/) || [])[1]; ARK.set(tk(m[1]), { w: words(m[1]), y: y ? +y : null }); }); }
+  const k = tk(p.t); if (ARK.has(k)) return k;
+  if (AKC.has(k)) return AKC.get(k);
+  const w = words(p.t); let best = "", bs = 0;
+  ARK.forEach((v, key) => { if (p.y && v.y && Math.abs(p.y - v.y) > 1) return;
+    let n = 0; w.forEach(x => { if (v.w.has(x)) n++; }); const d = 2 * n / (w.size + v.w.size || 1);
+    if (d > bs) { bs = d; best = key; } });
+  const r = bs >= 0.8 ? best : ""; AKC.set(k, r); return r;
+}
+async function loadPapers(){
+  await getPapers(); const when = PWHEN;
+  if (!$("#plist")) return;
+  if (PQ) $("#pq").value = PQ;
+  const years = [...new Set(PAPERS.map(p => p.y).filter(Boolean))].sort((a,b) => b-a);
+  const cnt = y => PAPERS.filter(p => p.y === y).length;
+  $("#pyears").innerHTML = `<button data-y="" class="${PY?'':'on'}"><b>All</b><small>${PAPERS.length}</small></button>` +
+    years.map(y => `<button data-y="${y}" class="${String(y)===PY?'on':''}"><b>${y}</b><small>${cnt(y)}</small></button>`).join("");
+  { const yb = $("#pyears"), on = yb.querySelector(".on"); if (on) yb.scrollLeft = on.offsetLeft - yb.offsetLeft - 12; }   // phones: keep the chosen year in view
+  $("#pyears").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; setYear(b.dataset.y); });
+  const cites = PAPERS.reduce((n,p) => n + (p.c||0), 0);
+  $("#psum").innerHTML = PSRC === "oa"
+    ? `<span><b>${PAPERS.length}</b> papers</span><span><b>${cites.toLocaleString()}</b> citations</span><a href="${SCHOLAR}" target="_blank" rel="noopener">Google Scholar ↗</a>`
+    : PSRC === "snap"
+    ? `<span><b>${PAPERS.length}</b> papers</span><span><b>${cites.toLocaleString()}</b> citations</span><a href="${SCHOLAR}" target="_blank" rel="noopener">Google Scholar ↗</a>`
+    : `<span><b>${PAPERS.length}</b> papers</span><a href="${SCHOLAR}" target="_blank" rel="noopener">Google Scholar ↗</a>`;
+  $("#pq").addEventListener("input", () => { shown = 60; drawPapers(); });
+  $("#pmore").addEventListener("click", () => { shown += 100; drawPapers(); });
+  drawPapers();
+}
+function setYear(y){
+  PY = y; shown = 60;
+  $("#pyears").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.y === y));
+  history.replaceState(null, "", "#/publications/all" + (y ? "/" + y : ""));
+  drawPapers();
+  const top = $("#pyears").getBoundingClientRect().top + scrollY - 150; if (scrollY > top) scrollTo({top, behavior:"smooth"});
+}
+function drawPapers(){
+  const q = $("#pq").value.trim().toLowerCase(), y = PY;
+  const list = PAPERS.filter(p => (!y || String(p.y) === y) && (!q || (p.t + " " + p.a.join(" ") + " " + p.j).toLowerCase().includes(q)));
+  let last = null;
+  $("#plist").innerHTML = (y ? `<li class="yhead"><h3>${y}</h3><span>${list.length} paper${list.length>1?"s":""}</span></li>` : "") + list.slice(0, shown).map(p => {
+    const head = (!y && p.y !== last) ? `<li class="yhead"><h3>${last = p.y}</h3><span>${(n => n + " paper" + (n>1?"s":""))(PAPERS.filter(x => x.y === p.y).length)}</span></li>` : "";
+    const au = p.a.map(n => /yun\s*chan\s*kang|kang,?\s*y/i.test(n) ? `<b>${esc(n)}</b>` : esc(n)).join(", ");
+    const t = p.doi ? `<a href="${p.doi}" target="_blank" rel="noopener">${clean(p.t)}</a>` : clean(p.t);
+    return head + `<li class="${gaOf(p) ? "hasga" : ""}"><span class="y">${p.y||""}</span><div><div class="t">${t}</div><div class="a">${au}</div><div class="j"><em>${esc(p.j)}</em>${ifTag(p)}${p.c!=null?` · cited ${p.c}`:""}</div></div>${gaThumb(p)}</li>`; }).join("") || `<li><span></span><div>No papers match.</div></li>`;
+  $("#pmore").hidden = list.length <= shown;
+}
+
+/* ---- Impact Factor: 1) value the lab recorded on its publication board for that paper,
+        2) the admin "IF" table (journal + year), entered by the lab each year. No value -> nothing shown. */
+let IFT = null, IFJ = null;
+function impact(p){ return (jcr(p).if) || ""; }
+function jcr(p){
+  if (!IFT) {
+    IFT = new Map(); IFJ = new Map();
+    (window.ARCHIVE || []).forEach(([c]) => { const m = c.match(/[“"](.+?)[”"]/), f = c.match(/<\s*IF\s*:?\s*([\d.]+)\s*>/i); if (!m || !f) return;
+      IFT.set(tk(m[1]), f[1]);
+      const rest = c.slice(m.index + m[0].length), y = rest.match(/\((\d{4})\)/);
+      if (y) IFJ.set(nk(rest.replace(/^[,\s]+/,"").replace(/[,\s]*\d*\s*\(\d{4}\).*$/,"")) + "|" + y[1], {if: f[1]}); });   // same journal + year as recorded by the lab
+    (RAW.ifs || []).forEach(r => { if (!r.journal || !r.year) return; const k = nk(r.journal) + "|" + r.year, o = IFJ.get(k) || {};
+      IFJ.set(k, {if: String(r.if || o.if || ""), rank: String(r.rank || "")}); });   // admin table wins
+  }
+  const j = IFJ.get(nk(p.j) + "|" + p.y) || {};
+  return { if: IFT.get(p.ak || akOf(p) || tk(p.t)) || j.if || "", rank: j.rank || "" };
+}
+const ifTag = p => { const v = jcr(p); return (v.if ? ` · <span class="if">IF ${esc(v.if)}</span>` : "") + (v.rank && +v.rank <= 10 ? ` <span class="jcr">JCR Top ${esc(v.rank)}%</span>` : ""); };
+/* graphical abstract: admin upload (DOI or title) > old lab board image. big = large copy for the home card */
+let GAD = null, GALG = null;
+function gaOf(p, big){
+  if (!GAD) { GAD = new Map(); (RAW.ga || []).forEach(g => { if (g.image) { if (g.doi) GAD.set("doi:" + g.doi, g.image); if (g.title) GAD.set(tk(g.title), g.image); } });
+    GALG = new Set((window.ARCHIVE || []).slice(0, 40).map(([c]) => { const m = c.match(/[“"](.+?)[”"]/); return m ? tk(m[1]) : ""; })); }
+  const doi = String(p.doi || "").toLowerCase().replace(/^https?:\/\/(dx\.)?doi\.org\//, "");
+  const up = (doi && GAD.get("doi:" + doi)) || GAD.get(tk(p.t)); if (up) return up;
+  const ak = p.ak || akOf(p) || tk(p.t), g = (window.GA || {})[ak];
+  if (!g) return (window.GADOI || {})[doi] || "";
+  return big && GALG.has(ak) ? g.replace("assets/ga/", "assets/ga/lg/") : g;
+}
+const gaThumb = p => { const g = gaOf(p); return g ? `<button class="gath" data-lb="${esc(g)}" data-cap="${esc(clean(p.t).replace(/<[^>]+>/g,""))}" aria-label="Graphical abstract"><img loading="lazy" src="${esc(g)}" alt=""></button>` : ""; };
+
+/* ---- research topics: own page each (figure + short text from the old site + key papers found by title keywords) ---- */
+const TOPICS = {
+  sp:   {p:"process", i:"SP", t:"Spray pyrolysis", s:"Aerosol synthesis", img:["sp","sp2"], q:"spray pyrolysis",
+         k:/spray pyrolysis/i,
+         d:["Droplets of a precursor solution are carried through a tubular furnace, where drying, decomposition and crystallization take place within seconds to give one powder particle per droplet.",
+            "By tuning the solution (polymers, templates, gas-evolving additives) and the reactor conditions, the lab prepares core–shell, yolk–shell, hollow, macroporous and multicomponent microspheres continuously."]},
+  sd:   {p:"process", i:"SD", t:"Spray drying", s:"Aerosol synthesis", img:["sd","sd2"], q:"spray drying",
+         k:/spray[- ]dr(y|ied)/i,
+         d:["A spray dryer turns precursor droplets into composite microspheres at low temperature; the structure is then completed by post-treatment such as calcination, sulfidation or selenization.",
+            "The process is easily scaled up and is used for yolk–shell, multi-shell and carbon-composite powders."]},
+  fsp:  {p:"process", i:"FSP", t:"Flame spray pyrolysis", s:"Aerosol synthesis", img:["fsp","fsp2"], q:"flame spray",
+         k:/flame spray/i,
+         d:["Precursor droplets are burned in a high-temperature flame; evaporation, nucleation and growth from the vapor give ultrafine, nanometer-sized powders.",
+            "Rapid quenching allows nanocomposites and metastable phases that are hard to obtain by other routes."]},
+  es:   {p:"process", i:"ES", t:"Electrospinning", s:"Fiber synthesis", img:["es"], q:"electrospun",
+         k:/electrospin|electrospun|nanofib/i,
+         d:["An electric field draws a polymer–precursor solution into continuous one-dimensional nanofibers, which are converted into oxide, sulfide or carbon composite fibers by heat treatment.",
+            "Fiber-in-tube and tube-in-tube structures are used as electrode materials for rechargeable batteries."]},
+  lib:  {p:"energy", i:"Li", t:"Lithium-ion batteries", s:"Anode and cathode materials", img:["lib"], q:"lithium",
+         k:/lithium[- ]ion|\bli[- ]ion|\blibs?\b|lithium storage|li\+? storage/i,
+         d:["Nanostructured electrode materials shorten Li-ion diffusion paths and enlarge the electrode/electrolyte interface, improving capacity, rate capability and cycle life.",
+            "The lab designs yolk–shell, 3D ordered macroporous (3DOM), hollow and Janus structures of oxides, sulfides, selenides and their carbon or graphene composites as anode and cathode materials."]},
+  nib:  {p:"energy", i:"Na", t:"Sodium-ion batteries", s:"Anode and cathode materials", img:[], q:"sodium",
+         k:/sodium|\bna[- ]ion|\bsibs?\b|\bnibs?\b/i,
+         d:["Sodium-ion batteries are attractive for large-scale energy storage because sodium is abundant. The larger Na⁺ ion, however, causes large volume changes and slow kinetics.",
+            "The lab develops nanostructured oxide, sulfide and selenide composites with carbon and graphene that tolerate these changes and give high rate performance and long cycle life."]},
+  kib:  {p:"energy", i:"K", t:"Potassium-ion batteries", s:"Anode materials", img:["kib"], q:"potassium",
+         k:/potassium|\bk[- ]ion|\bkibs?\b/i,
+         d:["Potassium-ion batteries offer a low redox potential and abundant resources, but the large K⁺ ion (1.38 Å) causes severe volume expansion and mechanical stress during cycling.",
+            "Porous and hollow electrode structures that provide room for potassium storage while keeping their integrity are a main focus."]},
+  lis:  {p:"energy", i:"S", t:"Metal–sulfur batteries", s:"Sulfur hosts", img:["lis"], q:"sulfur",
+         k:/sulfur batter|li[- ]s batter|lithium[- ]sulfur|polysulfide|\bli[- ]s\b/i,
+         d:["Sulfur is cheap, abundant and offers high capacity, but its low conductivity and the dissolution of polysulfides limit cycling and rate performance.",
+            "Conductive carbon hosts such as CNTs, graphene and heteroatom-doped carbons, combined with catalytic sites, are designed to trap polysulfides and speed up their conversion."]},
+  lise: {p:"energy", i:"Se", t:"Metal–selenium batteries", s:"Selenium hosts", img:["lise"], q:"selenium",
+         k:/selenium batter|li[- ]se\b|lithium[- ]selenium|\bse\b.*batter|selenium cathode/i,
+         d:["Selenium offers a volumetric capacity comparable to sulfur and a much higher electronic conductivity, but bulk Se is poorly utilized.",
+            "Porous carbon hosts that confine Se and support fast electron and ion transport are developed for high-performance metal–Se batteries."]},
+  air:  {p:"energy", i:"O₂", t:"Metal–air batteries", s:"Oxygen electrodes", img:["metalair"], q:"oxygen",
+         k:/li[- ]o2|lithium[- ]oxygen|lithium[- ]air|metal[- ]air|zinc[- ]air|zn[- ]air/i,
+         d:["Li–O₂ batteries promise energy densities several times higher than Li-ion batteries, but suffer from slow oxygen reduction and evolution kinetics and from the limited space for Li₂O₂ discharge products.",
+            "Multiroom-structured carbon composites with embedded catalytic nanoparticles are designed as oxygen electrodes that combine catalytic activity, conductivity and storage space."]},
+  sc:   {p:"energy", i:"SC", t:"Supercapacitors", s:"Porous carbon electrodes", img:["supercap"], q:"supercapacitor",
+         k:/supercapacitor|electrochemical capacitor|\bedlc|pseudocapacit/i,
+         d:["Electrical double-layer capacitors offer high power and long life but low energy density. Their capacitance depends on the accessible surface area of the carbon electrode.",
+            "Hierarchically porous carbon microspheres with both micropores and mesopores are prepared to raise capacitance while keeping fast ion transport."]},
+  oer:  {p:"beyond", i:"O", t:"Oxygen electrocatalysts (OER · ORR)", s:"Electrocatalysis", img:[], q:"oxygen evolution",
+         k:/oxygen evolution|oxygen reduction|\boer\b|\borr\b|bifunctional (oxygen|electrocatal)|zinc[- ]air|zn[- ]air|water oxidation/i,
+         d:["The oxygen evolution (OER) and oxygen reduction (ORR) reactions control the efficiency of water electrolyzers, fuel cells and metal–air batteries, and both suffer from sluggish multi-electron kinetics.",
+            "The lab designs nanostructured metal oxide, alloy and carbon composite microspheres with many accessible active sites as efficient and durable oxygen electrocatalysts."]},
+  her:  {p:"beyond", i:"H₂", t:"Hydrogen evolution reaction", s:"Electrocatalysis", img:["her"], q:"hydrogen evolution",
+         k:/hydrogen evolution|\bher\b|water splitting/i,
+         d:["Layered transition metal dichalcogenides (MX₂, M = Mo, W; X = S, Se) are promising noble-metal-free catalysts for the hydrogen evolution reaction.",
+            "Composites with carbon nanotubes and graphene increase the number of active edge sites and the conductivity, improving HER activity."]},
+  gas:  {p:"beyond", i:"G", t:"Gas sensors", s:"Chemiresistive sensing", img:["gas"], q:"sensor",
+         k:/gas sens|sensor|sensing|detection of/i,
+         d:["Hierarchical and hollow oxide nanostructures combine a high surface area with easy gas diffusion, giving high response and fast response speed in chemiresistive gas sensors.",
+            "This work is carried out together with Prof. Jong-Heun Lee's group."]},
+  mlcc: {p:"beyond", i:"C", t:"MLCCs", s:"Electronic ceramics", img:["mlcc"], q:"glass",
+         k:/mlcc|multilayer ceramic|glass[- ]coated|glass frit|batio3|dielectric/i,
+         d:["Spray pyrolysis and flame spray pyrolysis produce oxide, metal (Ag, Pd, Ni, Cu), glass and glass-coated metal nanopowders for multilayer ceramic capacitors (MLCCs).",
+            "Glass-coated copper and silver particles and glass nanopowders for BaTiO₃ dielectrics are examples."]},
+  enz:  {p:"beyond", i:"E", t:"Enzyme immobilization", s:"Bio-applications", img:["enzyme"], q:"enzyme",
+         k:/enzyme|immobiliz/i,
+         d:["Porous and hollow microspheres prepared by spray processes are used as supports for enzyme immobilization."]}
+};
+let PQ = "";
+function topicCards(part){
+  return `<div class="apps">${Object.entries(TOPICS).filter(([,x]) => x.p === part).map(([id,x]) =>
+    `<a class="app rv" href="#/research/t/${id}"><i>${x.i}</i><div><b>${x.t}</b><span>${x.s}</span></div><em class="go">→</em></a>`).join("")}</div>`;
+}
+function topicPage(id){
+  const x = TOPICS[id]; if (!x) return PAGES[""]();
+  const pt = section("research").items.find(i => i[0] === x.p)[1];
+  const fig = x.img.length ? `<div class="tfig">${x.img.map(f => `<img src="assets/research/${f}.jpg" alt="${esc(x.t)}" data-lb="assets/research/${f}.jpg" data-cap="${esc(x.t)}">`).join("")}</div>` : `<div class="tfig" id="tfig"></div>`;
+  const body = `
+    <div class="topic">${fig}<div class="ttext"><span class="kicker">${pt}</span><h2 class="h2">${x.t}</h2>${x.d.map(t => `<p>${t}</p>`).join("")}</div></div>
+    <div style="margin-top:70px"><span class="kicker">Publications</span><h2 class="h2">Key papers</h2></div>
+    <ol class="plist" id="tlist"><li><span></span><div>Loading papers…</div></li></ol>
+    <a class="pmore" id="tall" href="#/publications/all?q=${encodeURIComponent(x.q)}">All papers on this topic →</a>`;
+  return subPage("research", x.p, x.t, x.s, body);
+}
+async function loadTopic(id){
+  const x = TOPICS[id]; await getPapers(); if (!$("#tlist")) return;
+  const hits = mergedPapers().filter(p => x.k.test(p.t || ""));
+  const top = [...hits].sort((a,b) => (b.c||0) - (a.c||0)).slice(0, 6);
+  $("#tlist").innerHTML = top.map(p => {
+    const t = p.doi ? `<a href="${esc(p.doi)}" target="_blank" rel="noopener">${clean(p.t)}</a>` : clean(p.t);
+    const au = (p.la || p.a).map(n => /yun\s*chan\s*kang|kang,?\s*y/i.test(n) ? `<b>${esc(n)}</b>` : esc(n)).join(", ");
+    return `<li class="${gaOf(p) ? "hasga" : ""}"><span class="y">${p.y||""}</span><div><div class="t">${t}</div><div class="a">${au}</div><div class="j"><em>${esc(p.j)}</em>${ifTag(p)}${p.c!=null?` · cited ${p.c}`:""}</div></div>${gaThumb(p)}</li>`;
+  }).join("") || `<li><span></span><div>No papers found yet.</div></li>`;
+  $("#tall").textContent = `All ${hits.length} papers on this topic →`;
+  $("#tall").href = "#/publications/all?q=" + encodeURIComponent(x.q);
+  const f = $("#tfig"); if (f) { const g = top.map(p => gaOf(p, true)).find(Boolean); if (g) f.innerHTML = `<img src="${esc(g)}" alt="" data-lb="${esc(g)}" data-cap="${esc(x.t)}">`; else f.remove(); }
+}
+
+/* ---- member profile: details + first-author / co-author papers ----
+   Papers = OpenAlex list merged with the lab's own publication board (author names as the lab wrote them,
+   "+" = equal-contribution first authors). Matching is by author name, so same-name authors may be included. */
+function nk(s){ return String(s||"").toLowerCase().normalize("NFKD").replace(/[^a-z]/g, ""); }
+function tk(s){ return nk(s).slice(0, 60); }
+function nameKeys(p){
+  const out = new Set();
+  [p.name, ...String(p.aliases||"").split(/[;,](?![^()]*\))/)].map(x => x.trim()).filter(Boolean).forEach((n, i) => {
+    if (i === 0 && n.includes(",")) { const [l, f] = n.split(",").map(x => x.trim()); n = `${f} ${l}`; }
+    out.add(nk(n));
+    const w = n.split(/\s+/); if (w.length > 1) out.add(nk(w[w.length-1] + " " + w.slice(0,-1).join(" ")));
+  });
+  out.delete(""); return out;
+}
+let MERGED = null;
+function mergedPapers(){
+  if (MERGED) return MERGED;
+  if (!OAP) OAP = mine((window.PAPERS_SNAPSHOT || {}).list);
+  const map = new Map();
+  (OAP || []).forEach(p => { if (p.t) { const ak = akOf(p); map.set(ak || "oa:" + tk(p.t), {...p, ak, la: null, cf: new Set()}); } });
+  (window.ARCHIVE || []).forEach(([c]) => {
+    const m = c.match(/[“"](.+?)[”"]/); if (!m) return;
+    const names = c.slice(0, m.index).split(/,\s*(?:and\s+)?/).map(x => x.trim()).filter(Boolean);
+    const la = names.map(x => x.replace(/[+*†\s]+$/,"").replace(/[+*]/g,"").trim()), cf = new Set(names.filter(x => /\+/.test(x)).map(x => nk(x.replace(/[+*]/g,""))));
+    const key = tk(m[1]), hit = map.get(key);
+    if (hit) { hit.la = la; hit.cf = cf; }
+    else { const ym = c.match(/\((\d{4})\)/) || c.match(/\b((?:19|20)\d\d)\b/);
+      map.set(key, { t: m[1], ak: key, a: la, la, cf, y: ym ? +ym[1] : null, d: "", doi: "", c: null,
+        j: c.slice(m.index + m[0].length).replace(/^[,\s]+/, "").replace(/\s*<IF.*$|\s*\(\+:.*$/,"").replace(/\s*\(\d{4}\).*$/,"") }); }
+  });
+  return MERGED = [...map.values()].sort((a,b) => (b.y||0) - (a.y||0) || (b.d||"").localeCompare(a.d||""));
+}
+function memberPage(id){
+  const p = RAW.people.find(x => x.id === id && x.status !== "alumni");
+  if (!p) return `<section class="sub-hero"><div class="wrap"><h1>Not found</h1><p><a href="#/people/phd">Back to People</a></p></div></section>`;
+  const s = section("people"), alum = p.status === "alumni", ini = esc(p.name.split(/[\s,]+/).filter(Boolean).map(x=>x[0]).join("").slice(0,2));
+  const rows = [["Position", alum ? `${p.position} (alumni)` : p.position], ["Research", p.research], ["E-mail", p.email ? `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : ""], ["Scholar", p.scholar ? `<a href="${esc(p.scholar)}" target="_blank" rel="noopener">Google Scholar ↗</a>` : ""],
+    ["Joined", p.joined && p.joined.replace("-",".")], ["Graduated", p.graduated && p.graduated.replace("-",".")], ["In NEM", p.career], ["Now", p.now]]
+    .filter(r => r[1]).map(([k,v]) => `<dt>${k}</dt><dd>${k==="E-mail" || k==="Scholar" ? v : esc(v)}</dd>`).join("")
+    + ((p.education||[]).length ? `<dt class="full">Education</dt>${p.education.map(e => `<dd class="full edu"><b>${esc(e.degree)}</b>${esc(e.detail)}</dd>`).join("")}` : "");
+  const back = alum ? "alumni" : (GROUP[p.position] || "ms");
+  return `
+  <section class="sub-hero"><div class="wrap">
+    <div class="crumb">Home &nbsp;/&nbsp; People &nbsp;/&nbsp; <b>${esc(p.name)}</b></div>
+    <h1>${esc(p.name)}</h1><p>${esc([p.position, p.research].filter(Boolean).join(" · "))}</p>
+  </div></section>
+  <nav class="lnb"><div class="wrap">${s.items.map(([i,t])=>`<a href="${href("people",i)}" class="${i===back?'cur':''}">${t}</a>`).join("")}</div></nav>
+  <section class="body"><div class="wrap"><div class="prof2">
+    <aside class="pcard"><div class="ph">${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}">` : ini}</div><dl>${rows}</dl></aside>
+    <div>
+      <div class="pnums" id="pnums"><div><b>…</b><span>First author</span></div><div><b>…</b><span>Co-author</span></div><div><b>…</b><span>Papers</span></div><div><b>…</b><span>Citations</span></div></div>
+      <div class="seg" id="mseg"><button class="on" data-f="f">First author</button><button data-f="c">Co-author</button><button data-f="">All</button></div>
+      <ol class="plist" id="mlist"><li><span></span><div>Loading papers…</div></li></ol>
+      <a class="next" href="${href("people", back)}"><div><small>Back to</small><b>${alum ? "Alumni" : s.items.find(x=>x[0]===back)[1]}</b></div><span class="arr">→</span></a>
+    </div>
+  </div></div></section>`;
+}
+async function loadMember(id){
+  const p = RAW.people.find(x => x.id === id); if (!p) return;
+  await getPapers(); if (!$("#mlist")) return;
+  const keys = nameKeys(p), mine = [];
+  mergedPapers().forEach(x => {
+    const lists = [x.la, x.a].filter(Boolean);
+    const idx = lists.map(l => l.findIndex(n => keys.has(nk(n)))).find(i => i >= 0);
+    if (idx === undefined) return;
+    const cofirst = [...keys].some(k => x.cf.has(k));
+    mine.push({...x, role: idx === 0 ? "first" : cofirst ? "cofirst" : "co"});
+  });
+  const F = mine.filter(x => x.role !== "co"), C = mine.filter(x => x.role === "co");
+  const cites = mine.reduce((n,x) => n + (x.c||0), 0);
+  $("#pnums").innerHTML = [[F.length,"First author"],[C.length,"Co-author"],[mine.length,"Papers"],[cites.toLocaleString(),"Citations"]].map(([b,t])=>`<div><b>${b}</b><span>${t}</span></div>`).join("");
+  $("#mseg").querySelector('[data-f="f"]').textContent = `First author · ${F.length}`;
+  $("#mseg").querySelector('[data-f="c"]').textContent = `Co-author · ${C.length}`;
+  $("#mseg").querySelector('[data-f=""]').textContent = `All · ${mine.length}`;
+  const draw = f => {
+    const L = f === "f" ? F : f === "c" ? C : mine;
+    $("#mlist").innerHTML = L.map(x => {
+      const au = (x.la || x.a).map(n => keys.has(nk(n)) ? `<b>${esc(n)}</b>` : esc(n)).join(", ");
+      const t = x.doi ? `<a href="${esc(x.doi)}" target="_blank" rel="noopener">${clean(x.t)}</a>` : clean(x.t);
+      const role = x.role === "first" ? `<span class="role f">FIRST</span>` : x.role === "cofirst" ? `<span class="role f">CO-FIRST</span>` : "";
+      return `<li class="${gaOf(x) ? "hasga" : ""}"><span class="y">${x.y||""}</span><div><div class="t">${t}${role}</div><div class="a">${au}</div><div class="j"><em>${esc(x.j)}</em>${ifTag(x)}${x.c!=null?` · cited ${x.c}`:""}</div></div>${gaThumb(x)}</li>`;
+    }).join("") || `<li><span></span><div>No papers found under this name yet.</div></li>`;
+  };
+  $("#mseg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+    $("#mseg").querySelectorAll("button").forEach(x => x.classList.toggle("on", x===b)); draw(b.dataset.f); });
+  if (!F.length && C.length) { $("#mseg").querySelectorAll("button").forEach(x => x.classList.toggle("on", x.dataset.f==="c")); draw("c"); } else draw("f");
+}
+
+/* ---- lightbox for photos ---- */
+let LB = [], LBi = 0, LBcap = "";
+document.addEventListener("click", e => {
+  const f = e.target.closest("[data-lb]"); if (!f || !f.dataset.lb) return;
+  LB = f.dataset.lb.split("|"); LBi = 0; LBcap = f.dataset.cap || ""; showLB();
+});
+function showLB(){ $("#lb img").src = LB[LBi]; $("#lb p").textContent = LBcap + (LB.length>1 ? `  (${LBi+1}/${LB.length})` : "");
+  $("#lb .pv").hidden = $("#lb .nx").hidden = LB.length < 2; $("#lb").classList.add("on"); }
+function stepLB(d){ LBi = (LBi + d + LB.length) % LB.length; showLB(); }
+addEventListener("keydown", e => { if (!$("#lb").classList.contains("on")) return;
+  if (e.key==="Escape") $("#lb").classList.remove("on"); if (e.key==="ArrowRight") stepLB(1); if (e.key==="ArrowLeft") stepLB(-1); });
+
+/* =================== ROUTER =================== */
+let slideT;
+function route(){
+  let r = location.hash.replace(/^#\/?/, "");
+  const ym = r.match(/^publications\/all\/(\d{4})$/); PY = ym ? ym[1] : ""; if (ym) r = "publications/all";
+  const tq = r.match(/^publications\/all\?q=(.*)$/); PQ = tq ? decodeURIComponent(tq[1]) : ""; if (tq) r = "publications/all";
+  const tm = r.match(/^research\/t\/(\w+)$/);
+  if (tm && TOPICS[tm[1]]) { const id = tm[1]; PAGES["research/t"] = () => topicPage(id); AFTER["research/t"] = () => loadTopic(id); r = "research/t"; }
+  const pm = r.match(/^people\/m\/(.+)$/);
+  if (pm) { const id = decodeURIComponent(pm[1]); PAGES["people/m"] = () => memberPage(id); AFTER["people/m"] = () => loadMember(id); r = "people/m"; }
+  const page = PAGES[r] || PAGES[""];
+  const key = PAGES[r] ? r : "";
+  clearInterval(slideT); running = false;
+  $("#app").innerHTML = `<div class="view">${page()}</div>`;
+  window.scrollTo({top:0, behavior:"instant"});
+  const [k] = key.split("/");
+  document.querySelectorAll(".gnb>li").forEach(li => li.classList.toggle("cur", li.dataset.k===k));
+  document.querySelectorAll(".mega-col a").forEach(a => a.classList.toggle("cur", a.dataset.r===key));
+  hd.classList.remove("open"); scrim.classList.remove("on");
+  document.title = (tm && TOPICS[tm[1]] ? TOPICS[tm[1]].t + " · " : pm ? (RAW.people.find(x => x.id === decodeURIComponent(pm[1]))||{name:"People"}).name + " · " : key ? (section(k).items.find(x=>x[0]===key.split("/")[1])||[,""])[1] + " · " : "") + "NEM Lab · Korea University";
+  onScroll();
+  observe();
+  if (AFTER[key]) AFTER[key]();
+  if (!key) { initHome(); if (!store("nemPapers")) fetchOpenAlex().catch(()=>{}); } else $("#pop").classList.remove("on");
+}
+addEventListener("hashchange", route);
+
+/* header tone over dark heroes */
+function onScroll(){
+  const dark = scrollY < 60 && document.documentElement.dataset.hero !== "light";
+  hd.classList.toggle("dark", dark);
+}
+addEventListener("scroll", onScroll, {passive:true});
+
+/* reveal + counters */
+let io;
+function observe(){
+  io && io.disconnect();
+  io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("in"); io.unobserve(e.target);
+    e.target.querySelectorAll("[data-count]").forEach(el => {
+      const end=+el.dataset.count, t0=performance.now();
+      const st = t => { const q=Math.min(1,(t-t0)/1300); el.textContent=Math.round(end*(1-Math.pow(1-q,3))); if(q<1) requestAnimationFrame(st); };
+      requestAnimationFrame(st);
+    });
+  }), {threshold:.12});
+  document.querySelectorAll(".rv").forEach((el,i) => { el.style.transitionDelay = (i%4)*70+"ms"; io.observe(el); });
+}
+
+/* =================== HOME: slider + spray animation =================== */
+let running = false, ctx, cv, W, H, P = [];
+function initHome(){
+  const slides = [...document.querySelectorAll(".slide")], dots = [...document.querySelectorAll("#dots button")];
+  let i = 0;
+  const set = n => { i=(n+slides.length)%slides.length; slides.forEach((s,j)=>s.classList.toggle("on",j===i));
+    dots.forEach((d,j)=>{ d.classList.remove("on"); if(j===i){ void d.offsetWidth; d.classList.add("on"); } });
+    $("#count").textContent = `0${i+1} / 0${slides.length}`; };
+  dots.forEach((d,j)=>d.onclick=()=>{ set(j); clearInterval(slideT); slideT=setInterval(()=>set(i+1),6000); });
+  slideT = setInterval(() => set(i+1), 6000);
+  cv = $("#spray");
+  if (!cv || getComputedStyle(cv).display === "none") return;
+  ctx = cv.getContext("2d"); size(); build();
+  const cs = getComputedStyle(document.documentElement);
+  SHELL = cs.getPropertyValue("--sphere").trim() || "138,21,56";
+  CORE = cs.getPropertyValue("--core").trim() || "26,26,26";
+  running = true; requestAnimationFrame(draw);
+}
+/* Hero visual: a slowly rotating yolk–shell particle drawn as a point cloud
+   (outer shell + off-centre core). Purely illustrative. */
+let SHELL, CORE, rot = 0, mx = 0, my = 0;
+const dpr = Math.min(devicePixelRatio||1, 2);
+function size(){ if(!cv) return; W=cv.clientWidth; H=cv.clientHeight; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+addEventListener("resize", () => running && size());
+addEventListener("pointermove", e => { mx = e.clientX/innerWidth - .5; my = e.clientY/innerHeight - .5; }, {passive:true});
+function fib(n, s, ox){ const out=[], g=Math.PI*(3-Math.sqrt(5));
+  for (let i=0;i<n;i++){ const y=1-2*(i+.5)/n, r=Math.sqrt(1-y*y), t=g*i; out.push([Math.cos(t)*r*s+ox, y*s, Math.sin(t)*r*s]); } return out; }
+function build(){ P = [...fib(1400,1,0).map(p=>[...p,0]), ...fib(420,.44,.12).map(p=>[...p,1])]; }
+function draw(){
+  if (!running || !document.body.contains(cv)) return;
+  ctx.clearRect(0,0,W,H);
+  rot += .0022;
+  const wide = W > 980, ay = rot + mx*.5, ax = -.32 + my*.3;
+  const cx = wide ? W*.72 : W*.5, cy = H*.53, R = Math.min(wide ? W*.2 : W*.42, H*.33);
+  const fade = wide ? 1 : .28;
+  const sa=Math.sin(ay), ca=Math.cos(ay), sb=Math.sin(ax), cb=Math.cos(ax);
+  // orbit ring
+  ctx.strokeStyle = `rgba(${SHELL},${.18*fade})`; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.ellipse(cx, cy, R*1.42, R*.34, -.28, 0, Math.PI*2); ctx.stroke();
+  for (const [x,y,z,k] of P){
+    const x1=x*ca+z*sa, z1=-x*sa+z*ca, y1=y*cb-z1*sb, z2=y*sb+z1*cb;
+    const p = 3/(3+z2), d = (1-z2)/2;               // d: 1 = front, 0 = back
+    const a = (k ? .45+.55*d : .06+.7*d*d) * fade;
+    const s = (k ? 2.1 : 1.5) * p * (.55+.8*d);
+    ctx.fillStyle = `rgba(${k?CORE:SHELL},${a})`;
+    ctx.beginPath(); ctx.arc(cx+x1*R*p, cy+y1*R*p, s/2, 0, 6.283); ctx.fill();
+  }
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(draw);
+}
+
+/* =================== RECRUIT POPUP =================== */
+function store(k,v){ try{ return v===undefined ? localStorage.getItem(k) : localStorage.setItem(k,v); }catch(e){ return null; } }
+const today = new Date().toISOString().slice(0,10);
+function closePop(){ if ($("#popToday").checked) store("nemPopHide", today); $("#pop").classList.remove("on"); clearInterval(PT); }
+$("#popClose").onclick = closePop;
+$("#pop").addEventListener("click", e => { if (e.target.id==="pop") closePop(); });
+
+/* first-screen popup: up to 5 slides chosen in the admin page ("첫 화면 팝업"); slide kind "recruit" uses the recruitment settings */
+const recSlide = () => ({ kind: "recruit", label: "NOW RECRUITING", title: REC.title || "대학원생 모집",
+  rows: [["모집분야",REC.program],["입학시기",REC.start],["지원방법",REC.how]].filter(x=>x[1]), link: "#/community/recruit", link_text: "자세히 →" });
+const POPS = (Array.isArray(RAW.popups) ? RAW.popups : (REC.popup === false ? [] : [{kind:"recruit"}]))
+  .map(x => x.kind === "recruit" ? (REC.open === false ? null : recSlide()) : (x.title || x.body || x.image ? x : null)).filter(Boolean).slice(0, 5);
+let PI = 0, PT = null;
+function popGo(i){ PI = (i + POPS.length) % POPS.length; $("#popTrack").style.transform = `translateX(${-100*PI}%)`;
+  $("#popDots").querySelectorAll("i").forEach((d,k) => d.classList.toggle("on", k===PI));
+  const sl = $("#popTrack").children[PI]; if (sl && sl.offsetHeight) $("#pop .pview").style.height = sl.offsetHeight + "px"; }   // box follows the slide's height
+function popAuto(){ clearInterval(PT); if (POPS.length > 1) PT = setInterval(() => popGo(PI+1), 6000); }
+if (POPS.length) {
+  $("#popTrack").innerHTML = POPS.map(x => `<section class="ps"><div class="top"><small style="letter-spacing:.18em;font-size:.72rem">${x.kind==="recruit" ? '<span class="live"></span>' : ""}${esc(x.label || "NOTICE")}</small><h3>${esc(x.title || "")}</h3></div>
+    <div class="mid">${x.image ? `<img class="pimg" src="${esc(x.image)}" alt="">` : ""}${x.rows ? `<dl>${x.rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : x.body ? `<p>${esc(x.body)}</p>` : ""}</div>
+    ${x.link ? `<div class="pgo"><a class="btn btn-dark pgl" style="padding:10px 18px" href="${esc(x.link)}" ${/^https?:/.test(x.link) ? 'target="_blank" rel="noopener"' : ""}>${esc(x.link_text || "자세히 →")}</a></div>` : ""}</section>`).join("");
+  if (POPS.length > 1) { $("#popNav").hidden = false; $("#popDots").innerHTML = POPS.map((_,k) => `<i data-k="${k}"></i>`).join("");
+    $("#popDots").onclick = e => { if (e.target.dataset.k) { popGo(+e.target.dataset.k); popAuto(); } };
+    $("#popPrev").onclick = () => { popGo(PI-1); popAuto(); }; $("#popNext").onclick = () => { popGo(PI+1); popAuto(); };
+    let sx = null; $("#popTrack").addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, {passive:true});
+    $("#popTrack").addEventListener("touchend", e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null;
+      if (Math.abs(dx) > 40) { popGo(PI + (dx < 0 ? 1 : -1)); popAuto(); } }); }
+  popGo(0); $("#popTrack").querySelectorAll("img").forEach(im => im.addEventListener("load", () => popGo(PI)));
+  $("#popTrack").addEventListener("click", e => { if (e.target.closest(".pgl")) closePop(); });
+}
+route();
+if (POPS.length && !location.hash.replace(/^#\/?/,"") && !/nopop/.test(location.search) && store("nemPopHide")!==today) setTimeout(() => { $("#pop").classList.add("on"); popGo(0); popAuto(); }, 1400);
+</script>
+</body>
+</html>

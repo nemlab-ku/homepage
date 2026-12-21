@@ -1,0 +1,13 @@
+{
+  "name": "nem-lab-homepage",
+  "private": true,
+  "description": "NEM Lab homepage. Content is edited at /admin (Decap CMS) and bundled by tools/build_site.mjs.",
+  "scripts": {
+    "build": "node tools/build_site.mjs",
+    "cms": "npx decap-server"
+  },
+  "optionalDependencies": {
+    "sharp": "^0.34.0"
+  },
+  "engines": { "node": ">=20" }
+}

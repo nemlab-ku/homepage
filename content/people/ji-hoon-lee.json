@@ -1,0 +1,19 @@
+{
+  "name": "Ji Hoon Lee",
+  "status": "current",
+  "position": "M.S. candidate",
+  "photo": "/assets/photos/members/2744694835_PMOoUxvS_ECA69DEBAA85EC82ACECA784_EC9DB4ECA780ED9.jpg",
+  "research": "Nanostructured Materials for Electrochemical Applications",
+  "email": "jihun7448@naver.com",
+  "order": 180,
+  "education": [
+    {
+      "degree": "B.S.",
+      "detail": "Department of Materials Science and Engineering, Pusan National University (2025. 02)"
+    },
+    {
+      "degree": "M.S. course",
+      "detail": "Department of Battery-Smart Factory, Korea University (Current)"
+    }
+  ]
+}

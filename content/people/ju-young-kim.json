@@ -1,0 +1,19 @@
+{
+  "name": "Ju Young Kim",
+  "status": "current",
+  "position": "Ph.D. candidate",
+  "photo": "/assets/photos/members/2744694835_NMYBzWhe_ECA69DEBAA85EC82ACECA784_EAB980ECA3BCEC9.jpg",
+  "research": "Nanostructured Materials for Electrochemical Applications",
+  "email": "kimjy4436@naver.com",
+  "order": 100,
+  "education": [
+    {
+      "degree": "B.S.",
+      "detail": "Department of Materials Science and Engineering, Seoul National University of Science and Technology (2022. 08)"
+    },
+    {
+      "degree": "Integrated M.S.–Ph.D. course",
+      "detail": "Department of Materials Science and Engineering, Korea University (Current)"
+    }
+  ]
+}

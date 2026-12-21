@@ -1,0 +1,23 @@
+{
+  "name": "Hae Jong Jung",
+  "status": "current",
+  "position": "Ph.D. candidate",
+  "photo": "/assets/photos/members/2744694835_7t0KnuBW_ECA69DEBAA85EC82ACECA784_ECA095ED95B4ECA.jpg",
+  "research": "Nanostructured Materials for Electrochemical Applications",
+  "email": "haejong@korea.ac.kr",
+  "order": 60,
+  "education": [
+    {
+      "degree": "B.S.",
+      "detail": "Department of Materials Science and Engineering, Yonsei University (2013. 02.)"
+    },
+    {
+      "degree": "M.S.",
+      "detail": "Department of Materials Science and Engineering, Yonsei University (2015. 02.)"
+    },
+    {
+      "degree": "Ph.D. course",
+      "detail": "Department of Materials Science and Engineering, Korea University (Current, Academic Degree Program of LG Chem)"
+    }
+  ]
+}

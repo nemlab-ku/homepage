@@ -1,0 +1,20 @@
+{
+  "theme": "w",
+  "recruit": {
+    "open": true,
+    "popup": true,
+    "title": "배터리 소재 · 가스 센서 분야 대학원생 모집",
+    "program": "석·박 통합 및 박사 과정",
+    "topic": "배터리 소재 / 가스 센서",
+    "start": "2027년 9월",
+    "how": "강윤찬 교수님께 CV 송부"
+  },
+  "contact": {
+    "email": "yckang@korea.ac.kr",
+    "address": "Department of Materials Science and Engineering, Korea University, 145 Anam-ro, Seongbuk-gu, Seoul 02841, Republic of Korea",
+    "prof_office": "Room 616, New Engineering Hall (신공학관 616호)",
+    "lab_office": "Room 803, New Engineering Hall (신공학관 803호)",
+    "phone": "+82-2-3290-3852"
+  },
+  "orcid": "0000-0001-5769-5761"
+}

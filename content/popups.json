@@ -1,0 +1,54 @@
+{
+  "slides": [
+    {
+      "show": true,
+      "kind": "recruit",
+      "label": "",
+      "title": "",
+      "body": "",
+      "image": "",
+      "link": "",
+      "link_text": ""
+    },
+    {
+      "show": false,
+      "kind": "custom",
+      "label": "NOTICE",
+      "title": "",
+      "body": "",
+      "image": "",
+      "link": "",
+      "link_text": "자세히 →"
+    },
+    {
+      "show": false,
+      "kind": "custom",
+      "label": "NOTICE",
+      "title": "",
+      "body": "",
+      "image": "",
+      "link": "",
+      "link_text": "자세히 →"
+    },
+    {
+      "show": false,
+      "kind": "custom",
+      "label": "NOTICE",
+      "title": "",
+      "body": "",
+      "image": "",
+      "link": "",
+      "link_text": "자세히 →"
+    },
+    {
+      "show": false,
+      "kind": "custom",
+      "label": "NOTICE",
+      "title": "",
+      "body": "",
+      "image": "",
+      "link": "",
+      "link_text": "자세히 →"
+    }
+  ]
+}

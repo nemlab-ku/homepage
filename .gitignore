@@ -1,0 +1,4 @@
+publish/
+node_modules/
+*.zip
+NEM_Homepage_Drafts*/

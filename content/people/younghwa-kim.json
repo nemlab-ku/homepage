@@ -1,0 +1,19 @@
+{
+  "name": "Younghwa Kim",
+  "status": "current",
+  "position": "M.S. candidate",
+  "photo": "/assets/photos/members/2744692148_KOawjsyA_ECA69DEBAA85EC82ACECA784_EAB980EC9881ED9.jpg",
+  "research": "Nanostructured materials for gas sensor",
+  "email": "movie785@korea.ac.kr",
+  "order": 190,
+  "education": [
+    {
+      "degree": "B.S.",
+      "detail": "Department of Chemical Engineering, Kyungpook National University (2025. 02)"
+    },
+    {
+      "degree": "M.S. course",
+      "detail": "Department of Materials Science and Engineering, Korea University (Current)"
+    }
+  ]
+}

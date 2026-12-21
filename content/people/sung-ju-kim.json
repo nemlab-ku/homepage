@@ -1,0 +1,19 @@
+{
+  "name": "Sung Ju Kim",
+  "status": "current",
+  "position": "M.S. candidate",
+  "photo": "/assets/photos/members/2744694835_utZygOnN_ECA69DEBAA85EC82ACECA784_EAB980EC84B1ECA.jpg",
+  "research": "Nanostructured Materials for Electrochemical Applications",
+  "email": "rlatjdwns0626@naver.com",
+  "order": 160,
+  "education": [
+    {
+      "degree": "B.S.",
+      "detail": "Department of Materials Science and Engineering, Korea University (2025. 02)"
+    },
+    {
+      "degree": "Integrated M.S.–Ph.D. course",
+      "detail": "Department of Materials Science and Engineering, Korea University (Current)"
+    }
+  ]
+}
