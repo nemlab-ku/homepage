@@ -703,14 +703,8 @@ const member = m => {
   const ph = m.photo ? `<img loading="lazy" src="${esc(m.photo)}" alt="${esc(m.name)}" onerror="this.outerHTML='<div class=ini>${ini}</div>'">` : `<div class="ini">${ini}</div>`;
   return `<a class="m rv" href="#/people/m/${encodeURIComponent(m.id)}"><div class="ph">${ph}</div><div class="info"><b>${esc(m.name)}</b><small>${esc(m.research || m.position)}</small></div></a>`;
 };
-function nextOf(k,i){
-  const flat = MENU.flatMap(m => m.items.map(([id,t]) => ({k:m.k,id,t})));
-  const at = flat.findIndex(x => x.k===k && x.id===i);
-  return flat[(at+1) % flat.length];
-}
 function subPage(k, i, title, desc, body){
   const s = section(k), cur = s.items.find(x=>x[0]===i);
-  const nx = nextOf(k,i);
   return `
   <section class="sub-hero"><div class="wrap">
     <div class="crumb">Home &nbsp;/&nbsp; ${s.t} &nbsp;/&nbsp; <b>${cur[1]}</b></div>
@@ -718,7 +712,6 @@ function subPage(k, i, title, desc, body){
   </div></section>
   <nav class="lnb"><div class="wrap">${s.items.map(([id,t])=>`<a href="${href(k,id)}" class="${id===i?'cur':''}">${t}</a>`).join("")}</div></nav>
   <section class="body"><div class="wrap">${body}
-    <a class="next" href="${href(nx.k,nx.id)}"><div><small>Next page</small><b>${nx.t}</b></div><span class="arr">→</span></a>
   </div></section>`;
 }
 
