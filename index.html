@@ -711,7 +711,7 @@ const MENU = [
   {k:"about", t:"About", d:"Lab introduction and contact.", items:[["intro","Introduction"],["contact","Contact"]]},
   {k:"professor", t:"Professor", d:"Principal investigator.", items:[["profile","Prof. Yun Chan Kang"]]},
   {k:"people", t:"People", d:"Current members and alumni.", items:[["postdoc","Post-doc"],["phd","Ph.D. Candidates"],["ms","M.S. Candidates"],["alumni","Alumni"]]},
-  {k:"research", t:"Research", d:"Research topics.", items:[["overview","Overview"],["process","Synthetic Process"],["energy","Energy Storage"],["beyond","Catalysis · Sensors · More"]]},
+  {k:"research", t:"Research", d:"Research topics.", items:[["overview","Overview"],["process","Synthesis Processes"],["energy","Energy Storage"],["beyond","Catalysis, Sensors & Others"]]},
   {k:"publications", t:"Publications", d:"Journal publications.", items:[["all","All Papers"],["selected","Selected Papers"],["covers","Cover Art"]]},
   {k:"community", t:"Community", d:"News, honors, lab life and recruitment.", items:[["news","News"],["awards","Honors & Awards"],["records","Lab Records"],["gallery","Gallery"],["recruit","Join Us"]]}
 ];
@@ -812,30 +812,30 @@ const PAGES = {
         </div>
       </div>
       <p class="refs">A lithium-ion cell while it powers a bulb: lithium ions (gold) cross the separator to the cathode as electrons flow through the wire. Simplified and not to scale; the electrolyte is not drawn. How structure helps: Jo et al., <a href="https://doi.org/10.1007/s40820-018-0234-0" target="_blank" rel="noopener">Nano-Micro Lett. 11, 3 (2019)</a>. ZnFe<sub>2</sub>O<sub>4</sub> example: Won et al., <a href="https://doi.org/10.1038/srep05857" target="_blank" rel="noopener">Sci. Rep. 4, 5857 (2014)</a>, measured at 500 mA g<sup>−1</sup> with both powders post-treated at 450 °C.</p>
-      <h3 class="sys-h rv">Batteries we work on</h3>
+      <h3 class="sys-h rv">Battery systems</h3>
       <div class="sys rv">${["lib","nib","lim","air","zib","lis","sse","kib"].map(k=>`<a href="#/research/t/${k}"><i>${TOPICS[k].i}</i><span><b>${TOPICS[k].t}</b><small>${TOPICS[k].s}</small></span></a>`).join("")}</div>
     </div>
     <div class="isec mix">
-      <div class="two rv"><h2 class="h2">Mixed at the molecular level</h2>
+      <div class="two rv"><h2 class="h2">Molecular-level mixing</h2>
         <div><p>Metal salts dissolve as ions, so the elements are already mixed at the molecular level in the solution. Each droplet carries that mixture and works as an individual micro-reactor, which favors a uniform distribution of the elements in the particle.<sup>1,2</sup></p>
         <p>How the droplet dries matters too. Solutes that precipitate early at the surface can form a shell, and additives such as polymers or templates can create pores and voids. We use these steps to design the structure.<sup>1,3</sup></p></div></div>
       <div class="mix-g rv">${[["droplet","Droplet","Different metal ions share one solution, mixed at the molecular level."],["drying","Drying","The solvent evaporates, and solutes can precipitate first at the surface."],["yolk_shell","Particle","Heating decomposes the salts and gives the final structure, here a yolk–shell."]].map(([f,t,d])=>`<figure><img loading="lazy" src="${R3(f)}" width="480" height="480" alt="${t}"><figcaption><b>${t}</b><span>${d}</span></figcaption></figure>`).join("")}</div>
       <p class="refs">Illustrations are not to scale; ions are drawn far larger than they are. References: 1. Messing et al., <a href="https://doi.org/10.1111/j.1151-2916.1993.tb04007.x" target="_blank" rel="noopener">J. Am. Ceram. Soc. 76, 2707 (1993)</a>. 2. Kim et al., <a href="https://doi.org/10.1002/smsc.70397" target="_blank" rel="noopener">Small Sci. 6, e70397 (2026)</a>. 3. Okuyama and Lenggoro, <a href="https://doi.org/10.1016/S0009-2509(02)00578-X" target="_blank" rel="noopener">Chem. Eng. Sci. 58, 537 (2003)</a>.</p>
     </div>
     <div class="arch rv">
-      <h3>Architectures we build</h3>
+      <h3>Particle architectures</h3>
       <div class="arch-g">${ARCH.map(([t,d,g])=>`<figure><img loading="lazy" src="${R3(g)}" width="480" height="480" alt="${t} particle, cut open"><figcaption><b>${t}</b><span>${d}</span></figcaption></figure>`).join("")}</div>
       <small class="cap">3D illustrations with one corner cut away, not to scale.</small>
     </div>
-    <div class="isec"><h2 class="h2 rv">How we make them</h2>
+    <div class="isec"><h2 class="h2 rv">Synthesis methods</h2>
       <div class="equip rv">${[["spray_pyrolysis","Spray pyrolysis","Droplets turn into particles in a tube furnace.","sp"],["spray_dryer","Spray drying","Hot air dries droplets into composite powders.","sd"],["flame_spray","Flame spray pyrolysis","A flame typically gives nanometer-sized powders.","fsp"],["electrodeposition","Electrodeposition","A current grows a layer on metal foil.","ed"],["electrospinning","Electrospinning","An electric field draws nanofibers.","es"]].map(([f,t,d,k])=>`<a href="#/research/t/${k}"><span class="im"><img loading="lazy" src="${R3(f)}" alt="3D illustration of ${t.toLowerCase()}"></span><b>${t}</b><small>${d}</small></a>`).join("")}</div>
       <p class="refs">Simplified 3D illustrations. Photos of our spray and electrospinning equipment are on their process pages.</p>
     </div>
-    <div class="isec"><h2 class="h2 rv">Put to work in devices</h2>
+    <div class="isec"><h2 class="h2 rv">Applications</h2>
       <div class="uses">${[["assets/photos/intro/yolk_shell_li_s.jpg","Batteries","Yolk–shell microspheres designed to hold sulfur and trap polysulfides in Li–S cells.","#/research/energy","fit"],["assets/research/her.jpg","Catalysts","Macroporous MoSe<sub>2</sub>–rGO microspheres for the hydrogen evolution reaction.","#/research/t/her",""],["assets/ga/2744694835_7HlIvP4o_2023-EAB980EAB8B0EBB2942C_EBACB8EC9881EAB5AD-Sensors_and_Act.webp","Sensors","Oxide gas sensors for the selective detection of benzene.","#/research/t/gas",""]].map(([f,t,d,h,c])=>`<a class="use rv" href="${h}"><div class="im ${c}"><img loading="lazy" src="${f}" alt=""></div><h4>${t}</h4><p>${d}</p></a>`).join("")}</div>
     </div>
     <div class="isec team rv"><img loading="lazy" src="assets/photos/gallery3/2744692148_Z2kQK0B1_1.jpg" alt="Lab members at the 2026 spring meeting of the Korean Electrochemical Society">
-      <div><h2 class="h2">The people behind the particles</h2><p class="lead">Lab members at the 2026 spring meeting of the Korean Electrochemical Society.</p><p class="tl"><a class="more" href="#/people/phd">Meet the members →</a><a class="more" href="#/community/gallery">Gallery →</a></p></div>
+      <div><h2 class="h2">Our team</h2><p class="lead">Lab members at the 2026 spring meeting of the Korean Electrochemical Society.</p><p class="tl"><a class="more" href="#/people/phd">Meet the members →</a><a class="more" href="#/community/gallery">Gallery →</a></p></div>
     </div>`),
   "about/contact": () => subPage("about","contact","Contact","Offices, phone and e-mail of the lab.",`
     <div class="two">
@@ -891,11 +891,11 @@ const PAGES = {
     <div class="flow">${STEPS.map(([h,p,s])=>`<div class="step rv"><div class="dot">${s}</div><h5>${h}</h5><p>${p}</p></div>`).join("")}</div>
     <div style="margin-top:100px"><span class="kicker rv">Highlights</span><h2 class="h2 rv">Research highlights</h2></div>
     <div class="marquee rv"><div class="track">${highlights()}</div></div>`),
-  "research/process": () => subPage("research","process","Synthetic Process","Aerosol, fiber and electrochemical processes used in the lab.",`
+  "research/process": () => subPage("research","process","Synthesis Processes","Aerosol, fiber and electrochemical processes used in the lab.",`
     ${topicCards("process")}`),
   "research/energy": () => subPage("research","energy","Energy Storage","Electrode materials for rechargeable batteries, lithium metal anodes and solid-state batteries.",`
     ${topicCards("energy")}`),
-  "research/beyond": () => subPage("research","beyond","Catalysis · Sensors · More","Gas sensors, electrocatalysts and electronic ceramics.",`
+  "research/beyond": () => subPage("research","beyond","Catalysis, Sensors & Others","Gas sensors, electrocatalysts and electronic ceramics.",`
     ${topicCards("beyond")}`),
   "publications/selected": () => subPage("publications","selected","Selected Papers","Selected publications of Prof. Yun Chan Kang.",`<ol class="papers">${SELECTED.map(p=>`<li class="rv"><span>${p}</span></li>`).join("")}</ol>`),
   "publications/covers": () => subPage("publications","covers","Cover Art",`${SITE.covers.length} journal covers featuring the lab's work.`,
@@ -972,7 +972,7 @@ function featured(){
 }
 const SLIDES = [
   ["KOREA UNIVERSITY","Nano Energy<br>Materials Lab","Nanostructured materials for batteries, catalysts and sensors, made by spray pyrolysis and related processes.","#/about/intro"],
-  ["SYNTHETIC PROCESS","Spray Pyrolysis","Continuous synthesis of yolk–shell, hollow and porous particles.","#/research/process"],
+  ["SYNTHESIS PROCESSES","Spray Pyrolysis","Continuous synthesis of yolk–shell, hollow and porous particles.","#/research/process"],
   ["APPLICATIONS","Energy Storage<br>and Beyond","Rechargeable batteries, lithium metal anodes, gas sensors and electrocatalysts.","#/research/energy"]
 ];
 PAGES[""] = () => `
@@ -998,9 +998,9 @@ PAGES[""] = () => `
     </div>
   </div></section>
   <section class="sec areas"><div class="wrap">
-    <div class="sec-head"><div><span class="kicker rv">Research areas</span><h2 class="h2 rv">Research areas</h2></div><a class="more rv" href="#/research/overview">Overview →</a></div>
+    <div class="sec-head"><div><span class="kicker rv">What we do</span><h2 class="h2 rv">Research areas</h2></div><a class="more rv" href="#/research/overview">Overview →</a></div>
     <div class="area-grid">
-      <a class="area rv" href="#/research/process"><span class="no">01</span><h3>Synthetic Process</h3><ul><li>Spray pyrolysis</li><li>Spray drying</li><li>Flame spray pyrolysis</li><li>Electrodeposition · Electrospinning</li></ul><span class="go">Learn more →</span></a>
+      <a class="area rv" href="#/research/process"><span class="no">01</span><h3>Synthesis Processes</h3><ul><li>Spray pyrolysis</li><li>Spray drying</li><li>Flame spray pyrolysis</li><li>Electrodeposition · Electrospinning</li></ul><span class="go">Learn more →</span></a>
       <a class="area rv" href="#/research/energy"><span class="no">02</span><h3>Energy Storage</h3><ul><li>Li- and Na-ion batteries</li><li>Lithium metal anodes</li><li>Metal–air · Zinc batteries</li><li>Metal–sulfur · Solid-state batteries</li></ul><span class="go">Learn more →</span></a>
       <a class="area rv" href="#/research/beyond"><span class="no">03</span><h3>Catalysis · Sensors</h3><ul><li>Gas sensors</li><li>OER · ORR · HER electrocatalysts</li><li>MLCCs · Enzyme immobilization</li></ul><span class="go">Learn more →</span></a>
     </div>
