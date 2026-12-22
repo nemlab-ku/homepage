@@ -16,4 +16,5 @@
 | `tools/build_site.mjs` | 저장할 때마다 content를 모아 `data/site_data.js`를 만들고 논문 목록을 새로 받음 |
 | `tools/prepare_todo.mjs` | 관리 페이지에 논문 그림·IF 빈칸을 미리 만들어 둠 |
 | `.github/workflows/prepare.yml` | 매주 월요일 논문 갱신과 빈칸 준비 |
-| `netlify.toml` | 호스팅(Netlify) 설정 |
+| `.github/workflows/pages.yml` | 저장할 때마다 홈페이지를 다시 만들어 GitHub Pages에 올림 |
+| `netlify.toml` | 관리 페이지(`/admin`)만 Netlify에 두는 설정 |

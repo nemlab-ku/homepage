@@ -19,7 +19,10 @@ jobs:
         with: { node-version: 22 }
       - run: npm install --no-audit --no-fund     # sharp: shrinks large uploaded photos
       - run: node tools/build_site.mjs
-      - run: mkdir _site && cp -r index.html assets data admin _site/
+      # The admin page itself stays on Netlify (its login only works there); /admin here just forwards to it.
+      - run: |
+          mkdir -p _site/admin && cp -r index.html assets data _site/
+          echo '<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>NEM Lab 홈페이지 관리</title><meta http-equiv="refresh" content="0;url=https://nemlab-ku.netlify.app/admin/"><a href="https://nemlab-ku.netlify.app/admin/">관리 페이지로 이동</a>' > _site/admin/index.html
       - uses: actions/upload-pages-artifact@v5
         with: { path: _site }
       - id: deploy

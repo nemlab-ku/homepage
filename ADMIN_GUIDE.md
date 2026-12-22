@@ -8,13 +8,13 @@
 ## 1. 전체 구조 (한눈에)
 
 ```
-관리 화면 (홈페이지주소/admin)
+관리 화면 (nemlab-ku.netlify.app/admin, 로그인 때문에 이것만 Netlify에 있음)
    │  ① 로그인 → 입력 칸 채우고 [게시]
    ▼
 GitHub 저장소 (연구실 공용 계정)   ← 모든 내용·사진이 여기 보관, 고친 기록도 전부 남음
    │  ② 저장되면 자동으로 알림
    ▼
-Netlify (무료 호스팅)             ← 1~2분 안에 사이트를 다시 만듦 + 논문 목록 자동 갱신
+GitHub Pages (무료)               ← 1~2분 안에 사이트를 다시 만듦 + 논문 목록 자동 갱신
    │
    ▼
 홈페이지 (방문자가 보는 화면)
@@ -50,10 +50,14 @@ Netlify (무료 호스팅)             ← 1~2분 안에 사이트를 다시 만
    - 또는 AI(Claude Code)에게 "홈페이지 폴더를 GitHub 저장소에 올려줘"라고 부탁합니다.
 3. `admin/config.yml`의 `repo: OWNER/REPO` 줄을 `repo: nemlab-ku/homepage`처럼 바꿔 저장합니다.
 
-### 2-3. Netlify에 연결 (무료 호스팅)
+### 2-3. 홈페이지 화면: GitHub Pages
+1. 저장소 → **Settings → Pages → Source**를 **GitHub Actions**로 바꿉니다. 저장할 때마다 자동으로 반영되고 횟수 제한 걱정이 없습니다.
+2. 지금 주소: https://nemlab-ku.github.io/homepage/
+
+### 2-3-1. 관리 페이지: Netlify (로그인 때문에 필요)
 1. https://app.netlify.com 에서 **GitHub로 가입**합니다.
 2. **Add new site → Import an existing project → GitHub** → `nemlab-ku/homepage` 선택.
-3. 빌드 설정은 `netlify.toml`이 자동으로 채웁니다 (Build command `node tools/build_site.mjs`, Publish directory `.`). **Deploy**를 누릅니다.
+3. 빌드 설정은 `netlify.toml`이 자동으로 채웁니다. 내용을 저장할 때는 Netlify가 새로 반영하지 않으므로 무료 크레딧(월 300)을 쓰지 않습니다. **Deploy**를 누릅니다.
 4. 1~2분 뒤 `https://이름.netlify.app` 주소가 생깁니다. **Site configuration → Change site name**에서 `nemlab` 등으로 바꿀 수 있습니다.
 
 ### 2-4. 관리 화면 로그인 연결 (GitHub 로그인)
@@ -66,18 +70,16 @@ Netlify (무료 호스팅)             ← 1~2분 안에 사이트를 다시 만
 4. `https://이름.netlify.app/admin` 에 들어가 **GitHub로 로그인**이 되면 완료입니다.
 
 ### 2-5. (선택) 학교 주소 연결
-- 기존 주소 `spray.korea.ac.kr`를 새 사이트로 연결하려면 학교 전산팀에 **DNS를 Netlify로 바꿔 달라고** 요청해야 합니다.
-- Netlify → **Domain management → Add a domain**에 주소를 넣으면 전산팀에 전달할 값(CNAME)이 나옵니다.
+- 아래의 '기존 주소(spray.korea.ac.kr)를 새 홈페이지로 연결하기'를 따라 합니다.
 
-### 2-6. (선택) 논문 목록 매일 새로 만들기
-- 방문자 화면은 볼 때마다 최신 논문을 불러오므로 꼭 필요하지는 않습니다.
-- 매일 한 번 미리 만들어 두려면: Netlify **Build hooks**에서 주소를 만들고, GitHub Actions 예약 작업(하루 1회)이 그 주소를 부르게 합니다 (AI에게 부탁 가능).
+### 2-6. 논문 목록 자동 갱신
+- 방문자 화면은 볼 때마다 최신 논문을 불러오고, 매주 월요일에 목록과 빈칸도 자동으로 새로 만듭니다. 따로 할 일은 없습니다.
 
 ---
 
 ## 3. 자주 하는 일
 
-관리 화면: `https://홈페이지주소/admin` → **GitHub로 로그인**
+관리 화면: `https://nemlab-ku.netlify.app/admin` → **GitHub로 로그인**
 
 | 하고 싶은 일 | 방법 |
 |---|---|
@@ -126,7 +128,7 @@ Netlify (무료 호스팅)             ← 1~2분 안에 사이트를 다시 만
 
 - 모든 저장은 GitHub에 기록됩니다. GitHub 저장소 → **Commits**에서 언제 누가 무엇을 바꿨는지 볼 수 있습니다.
 - 되돌리기가 필요하면 AI에게 "홈페이지 저장소에서 ○월 ○일 변경을 되돌려줘"라고 부탁하거나, GitHub에서 그 파일의 이전 내용을 복사해 다시 저장합니다.
-- 사이트가 아예 안 열리면 Netlify → **Deploys**에서 이전 성공 버전을 골라 **Publish deploy**를 누르면 즉시 복구됩니다.
+- 저장했는데 반영이 안 되면 GitHub 저장소 → **Actions → publish-homepage**에 빨간 표시가 있는지 봅니다. 실패한 줄을 열어 **Re-run all jobs**를 누르거나, 화면을 찍어 AI에게 보여 줍니다. 실패해도 홈페이지는 이전 상태로 계속 열립니다.
 
 ---
 
@@ -140,10 +142,10 @@ Netlify (무료 호스팅)             ← 1~2분 안에 사이트를 다시 만
 5. 후배가 혼자 로그인·게시에 성공하면, 본인은 조직에서 **Member로 낮추거나 나갑니다** (최소 1명의 Owner는 항상 남겨 둡니다).
 
 **받는 사람 체크리스트**
-- [ ] `홈페이지주소/admin` 로그인 성공
+- [ ] `nemlab-ku.netlify.app/admin` 로그인 성공
 - [ ] 테스트 소식 하나 올렸다가 삭제
 - [ ] GitHub 조직 Owner 권한 확인
-- [ ] Netlify 접속 확인 (Deploys 화면이 보이는지)
+- [ ] Netlify 접속 확인 (관리 페이지 로그인을 맡고 있으므로 계정을 없애면 안 됨)
 
 > 비밀번호·Client secret 등은 이 문서에 적지 말고, 각자 계정으로 관리합니다.
 
@@ -186,19 +188,16 @@ Netlify (무료 호스팅)             ← 1~2분 안에 사이트를 다시 만
 5. **게시**. 하나도 켜지 않으면 팝업이 뜨지 않습니다.
 
 ## 기존 주소(spray.korea.ac.kr)를 새 홈페이지로 연결하기
-지금 확인한 상태 (2026-12-21):
-- `spray.korea.ac.kr` → 183.111.161.106 (KT망 웹호스팅 서버, 옛 홈페이지)
-- 이 주소의 관리(DNS)는 카페24가 아니라 **고려대 정보통신처**(korea.ac.kr 네임서버 kucc.korea.ac.kr)가 합니다.
+확인한 상태 (2026-12-22):
+- `spray.korea.ac.kr` → 183.111.161.106 (카페24, 옛 홈페이지. `nemkorea.cafe24.com`과 같은 서버)
+- 이 주소의 관리(DNS)는 카페24가 아니라 **고려대 정보통신처**(네임서버 kucc.korea.ac.kr)가 합니다.
 
-권장 방법 (주소 그대로, 가장 깔끔함):
-1. 위의 '처음 한 번만' 순서대로 Netlify에 배포합니다 (예: `nemlab-ku.netlify.app`).
-2. Netlify → Domain management → **Add a domain** → `spray.korea.ac.kr` 입력
-3. 고려대 정보통신처에 DNS 변경을 요청합니다: `spray.korea.ac.kr`을 A 183.111.161.106 대신 **CNAME `nemlab-ku.netlify.app`** 으로 바꿔 달라고 하면 됩니다.
-4. 바뀌면 (보통 하루 안) Netlify가 HTTPS 인증서를 자동으로 붙입니다 → `https://spray.korea.ac.kr`
-5. 새 주소로 잘 열리는 것을 며칠 확인한 뒤 카페24 호스팅을 해지합니다. 해지 전에 옛 사이트 자료를 백업해 두세요.
-
-학교 요청이 어려울 때 (임시):
-- 카페24 옛 사이트 첫 화면을 새 주소로 자동 이동시키는 방법도 있습니다. 다만 주소창이 netlify.app 주소로 바뀌므로 깔끔하지는 않습니다.
+순서:
+1. 정보통신처에 변경이 가능한지, 언제 할지 먼저 확인합니다. 요청 내용: `spray.korea.ac.kr`의 A 183.111.161.106을 지우고 **CNAME `nemlab-ku.github.io`** 로 변경.
+2. 변경 직전에 GitHub 저장소 → **Settings → Pages → Custom domain**에 `spray.korea.ac.kr`을 넣고 저장합니다. (학교 변경보다 먼저 넣어야 안전합니다. 넣은 뒤에는 github.io 주소가 학교 주소로 넘어가므로 너무 일찍 넣지 않습니다.)
+3. 바뀌면 (최대 24시간) 같은 화면에서 **Enforce HTTPS**를 켭니다.
+4. AI에게 "netlify.toml과 admin/config.yml의 홈페이지 주소를 spray.korea.ac.kr로 바꿔줘"라고 부탁합니다.
+5. 며칠 잘 열리는 것을 확인하고 옛 자료를 백업한 뒤 카페24를 해지합니다.
 
 ### 배포 전, 내 PC에서 관리 페이지 열기 (가장 쉬운 방법)
 1. 이 폴더의 **`관리페이지_열기.bat`**를 더블클릭합니다. 검은 창은 닫지 마세요.

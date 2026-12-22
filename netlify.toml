@@ -1,9 +1,20 @@
-# Netlify: 저장할 때마다 content/ 를 모아 사이트를 다시 만듭니다.
+# Netlify에는 관리 페이지(/admin)만 둡니다. 로그인에 Netlify가 필요하기 때문입니다.
+# 홈페이지 화면은 GitHub Pages가 만듭니다 (.github/workflows/pages.yml).
 [build]
-  command = "node tools/build_site.mjs"
   publish = "."
+  command = "echo admin page only"
+  # 관리 페이지 설정이 바뀐 때만 새로 반영합니다. 내용을 저장할 때는 건너뛰어 크레딧을 쓰지 않습니다.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- admin netlify.toml"
 
-[[headers]]
-  for = "/data/*"
-  [headers.values]
-    Cache-Control = "no-cache"
+# 예전 주소로 온 방문자는 새 홈페이지로 보냅니다. 학교 주소가 연결되면 두 곳의 to를 바꿉니다.
+[[redirects]]
+  from = "/"
+  to = "https://nemlab-ku.github.io/homepage/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/index.html"
+  to = "https://nemlab-ku.github.io/homepage/"
+  status = 302
+  force = true
