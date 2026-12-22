@@ -3,12 +3,12 @@
   "journals": [
     {
       "journal": "Advanced Functional Materials",
-      "if": "",
+      "if": "19.9",
       "rank": ""
     },
     {
       "journal": "Small Methods",
-      "if": "",
+      "if": "8.7",
       "rank": ""
     }
   ]
