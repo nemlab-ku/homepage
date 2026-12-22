@@ -265,14 +265,14 @@ a.app:hover .go{opacity:1;right:14px}
 .pubs .who{color:var(--body)}
 .note{margin-top:30px;padding:18px 22px;border-radius:16px;background:var(--soft);font-size:.88rem;color:var(--muted)}
 /* members */
-.grid-m{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:24px}
+.grid-m{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
 .m{border-radius:22px;overflow:hidden;background:#fff;border:1px solid var(--line);transition:.4s}
 .m:hover{transform:translateY(-6px);box-shadow:0 30px 50px -28px rgba(13,15,23,.35)}
-.m .ph{aspect-ratio:4/5;overflow:hidden;background:var(--soft)}
+.m .ph{flex:none;width:92px;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:var(--soft)}
 .m .ph img{width:100%;height:100%;object-fit:cover;transition:.6s}
 .m:hover .ph img{transform:scale(1.05)}
-.m .ini{width:100%;height:100%;display:grid;place-items:center;font-family:var(--display);font-size:2.4rem;color:#c5c7d2}
-.m .info{padding:16px 18px 20px}
+.m .ini{width:100%;height:100%;display:grid;place-items:center;font-family:var(--display);font-size:1.5rem;color:#c5c7d2}
+.m .info{min-width:0}
 .m .info b{display:block;font-weight:700;font-size:1.02rem}
 .m .info small{color:var(--muted);font-size:.8rem}
 /* covers */
@@ -383,7 +383,7 @@ footer .bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wra
 .seg button.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .alum{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
 .alum>div{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:#fff}
-a.m{display:block;color:inherit}
+a.m{display:flex;align-items:center;gap:18px;padding:14px;color:inherit}
 .alum b{display:block;font-size:1.02rem}
 .alum small{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.06em;color:var(--c1);margin:4px 0 8px}
 .alum p{font-size:.86rem;color:var(--body);line-height:1.5}
@@ -439,7 +439,7 @@ a.m{display:block;color:inherit}
 .plist li.yhead span{color:var(--muted);font-size:.88rem}
 .prof2{display:grid;grid-template-columns:320px minmax(0,1fr);gap:48px;align-items:start}
 .pcard{position:sticky;top:calc(var(--hh) + 80px);border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#fff}
-.pcard .ph{aspect-ratio:4/5;background:var(--soft);display:grid;place-items:center;font-size:3rem;color:#c5c7d2;font-weight:700}
+.pcard .ph{width:136px;margin:24px 0 0 22px;border-radius:14px;overflow:hidden;aspect-ratio:4/5;background:var(--soft);display:grid;place-items:center;font-size:3rem;color:#c5c7d2;font-weight:700}
 .pcard .ph img{width:100%;height:100%;object-fit:cover}
 .pcard dl{padding:20px 22px 24px;display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px 12px;font-size:.9rem}
 .pcard dt{color:var(--muted)}
@@ -496,7 +496,35 @@ a.m{display:block;color:inherit}
 
 /* W · Pure White + particles (final): C's white editorial look with the spray-particle graphic */
 [data-theme=w]{--c1:#a6192e;--c2:#a6192e;--c3:#a6192e;--grad:linear-gradient(#a6192e,#a6192e);--heroBg:#ffffff;--soft:#f6f6f6;--sphere:166,25,46;--core:34,34,40}
-[data-theme=w] .cta-band,[data-theme=w] .recruit-card,[data-theme=w] .pop .top{background:#111}
+/* crimson accents on white: solid blocks (--deep) for the few big moments, a faint tint (--tint) for large areas */
+html[data-theme=w]{--deep:#8a1230;--tint:#fbf3f4;--core:138,18,48}
+html[data-theme=w] :is(.cta-band,.recruit-card,.pop .top){background:var(--deep)}
+html[data-theme=w] :is(.cta-band,.recruit-card,.pop .top) .kicker{color:#ffd3da}
+html[data-theme=w] :is(.cta-band,.recruit-card,.pop .top) .kicker::before{background:#ffd3da}
+html[data-theme=w] header::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--deep)}
+html[data-theme=w] .pop .top h3{word-break:keep-all}
+html[data-theme=w] :is(.hero .btn-white,.join){background:var(--deep)}
+html[data-theme=w] .hero .btn-white:hover{background:var(--ink)}
+html[data-theme=w] .dots button.on::after{background:var(--c1)}
+html[data-theme=w] .sub-hero{background:var(--tint);border-bottom-color:#f0dfe2}
+html[data-theme=w] .sub-hero::after{border-color:rgba(138,18,48,.16)}
+html[data-theme=w] .areas{background:var(--tint)}
+html[data-theme=w] .quick .wrap{background:#f3f1f1;box-shadow:0 26px 50px -30px rgba(60,10,25,.4)}
+html[data-theme=w] .q{border-color:#e2dddd}
+html[data-theme=w] .q small{color:#6f6a70}
+html[data-theme=w] .q .ic{background:var(--deep)}
+html[data-theme=w] .q .ic svg{stroke:#fff}
+html[data-theme=w] .q:hover{background:#e9e4e5}
+html[data-theme=w] .q:last-child{background:var(--deep);color:#fff;border-color:var(--deep)}
+html[data-theme=w] .q:last-child small{color:#f3c9d1}
+html[data-theme=w] .q:last-child .ic{background:rgba(255,255,255,.16)}
+html[data-theme=w] .q:last-child:hover{background:#6f0d26}
+html[data-theme=w] :is(.area,.card) .no{color:var(--deep);font-weight:700}
+html[data-theme=w] .app i{background:var(--deep);color:#fff}
+html[data-theme=w] :is(.stat,.pnums) b{color:var(--deep)}
+html[data-theme=w] .seg button.on{background:var(--deep);border-color:var(--deep)}
+html[data-theme=w] .plist li.yhead{border-top-color:var(--deep)}
+html[data-theme=w] footer{border-top:4px solid var(--deep)}
 
 /* light heroes (A, C) */
 [data-hero=light] .hero{background:var(--heroBg);color:var(--ink)}
@@ -515,11 +543,12 @@ a.m{display:block;color:inherit}
 [data-hero=light] .sub-hero::after{border-color:rgba(0,0,0,.06);box-shadow:none}
 @media (max-width:980px){[data-theme=c] .hero-art{display:none}}
 
-/* ---- phones: two member cards per row, year buttons in one swipeable row, light menu on white designs ---- */
+/* ---- phones: one compact member card per row, year buttons in one swipeable row, light menu on white designs ---- */
 @media (max-width:600px){
-  .grid-m{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .grid-m{grid-template-columns:1fr;gap:10px}
+  a.m{gap:14px;padding:10px}
+  .m .ph{width:68px;border-radius:10px}
   .m{border-radius:16px}
-  .m .info{padding:10px 12px 14px}
   .m .info b{font-size:.9rem;line-height:1.3}
   .m .info small{font-size:.72rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   .ybar{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px;margin-right:-6vw;padding-right:6vw}
