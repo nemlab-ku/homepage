@@ -691,8 +691,10 @@ html[data-theme=w] footer{border-top:4px solid var(--deep)}
 </div>
 
 <div id="lb" onclick="if(event.target===this)this.classList.remove('on')"><button class="x" onclick="$('#lb').classList.remove('on')" aria-label="Close">×</button><button class="pv" onclick="stepLB(-1)" aria-label="Previous">‹</button><img alt=""><p></p><button class="nx" onclick="stepLB(1)" aria-label="Next">›</button></div>
-<script src="data/site_data.js"></script>
-<script src="data/papers_openalex.js"></script>
+<script>
+// GitHub Pages lets browsers keep files for 10 minutes; a changing address makes saved edits show on the next load
+document.write('<script src="data/site_data.js?t=' + Date.now() + '"><\/script><script src="data/papers_openalex.js?t=' + Math.floor(Date.now() / 36e5) + '"><\/script>');
+</script>
 <script src="data/papers_archive.js"></script>
 <script src="data/ga_map.js"></script>
 <script src="data/ga_doi.js"></script>
