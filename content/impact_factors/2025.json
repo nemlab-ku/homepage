@@ -3,17 +3,17 @@
   "journals": [
     {
       "journal": "CHINESE JOURNAL OF CATALYSIS (CHINESE VERSION)",
-      "if": "",
+      "if": "17.2",
       "rank": ""
     },
     {
       "journal": "eLife",
-      "if": "",
+      "if": "6.4",
       "rank": ""
     },
     {
       "journal": "Nano-Micro Letters",
-      "if": "",
+      "if": "38.5",
       "rank": ""
     }
   ]
