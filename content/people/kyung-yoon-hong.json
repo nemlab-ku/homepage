@@ -1,7 +1,7 @@
 {
-  "name": "Kyung Yoon Hong",
-  "status": "current",
-  "position": "M.S. candidate",
+  "name": "Hong, Kyung Yoon",
+  "status": "alumni",
+  "position": "M.S.",
   "photo": "/assets/photos/members/2744694835_v0FtQVK5_ECA69DEBAA85EC82ACECA784_ED998DEAB2BDEC9.jpg",
   "research": "Nanostructured Materials for Electrochemical Applications",
   "email": "hkyggang@gmail.com",
@@ -12,8 +12,9 @@
       "detail": "Department of Materials Science and Engineering, Seoul National University (2022. 02)"
     },
     {
-      "degree": "M.S. course",
-      "detail": "Department of Battery-Smart Factory, Korea University (Current)"
+      "degree": "M.S.",
+      "detail": "Department of Battery-Smart Factory, Korea University"
     }
-  ]
+  ],
+  "now": "LG Energy Solution"
 }

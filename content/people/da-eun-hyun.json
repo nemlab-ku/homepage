@@ -1,7 +1,7 @@
 {
-  "name": "Da Eun Hyun",
-  "status": "current",
-  "position": "Ph.D. candidate",
+  "name": "Hyun, Da Eun",
+  "status": "alumni",
+  "position": "Ph.D.",
   "photo": "/assets/photos/members/2744694835_NkhaSY0G_ECA69DEBAA85EC82ACECA784_ED9884EB8BA4EC9.jpg",
   "research": "Nanostructured Materials for Electrochemical Applications",
   "email": "daeun369456@naver.com",
@@ -16,8 +16,9 @@
       "detail": "Department of Electronic Materials Engineering, KwangWoon University (2023. 02.)"
     },
     {
-      "degree": "Ph.D. course",
-      "detail": "Department of Materials Science and Engineering, Korea University (Current)"
+      "degree": "Ph.D.",
+      "detail": "Department of Materials Science and Engineering, Korea University"
     }
-  ]
+  ],
+  "now": ""
 }

@@ -1,7 +1,7 @@
 {
-  "name": "Yeong Beom Kim",
-  "status": "current",
-  "position": "Ph.D. candidate",
+  "name": "Kim, Yeong Beom",
+  "status": "alumni",
+  "position": "Ph.D.",
   "photo": "/assets/photos/members/2744694835_n7vTZPrh_ECA69DEBAA85EC82ACECA784_EAB980EC9881EBB.jpg",
   "research": "Nanostructured Materials for Electrochemical Applications",
   "email": "youngbeom321@gmail.com",
@@ -16,8 +16,9 @@
       "detail": "Department of Urban/Energy/Environment Convergence, Chungbuk National University (2023. 02.)"
     },
     {
-      "degree": "Ph.D. course",
-      "detail": "Department of Materials Science and Engineering, Korea University (Current)"
+      "degree": "Ph.D.",
+      "detail": "Department of Materials Science and Engineering, Korea University"
     }
-  ]
+  ],
+  "now": "SK On"
 }
