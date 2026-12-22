@@ -1,0 +1,26 @@
+# Publishes the homepage on GitHub Pages after every save (admin page or push)
+# and after the weekly paper refresh. No Netlify credits are used for this.
+name: publish-homepage
+on:
+  push: { branches: [main] }
+  workflow_run: { workflows: [prepare-admin-blanks], types: [completed] }   # its own commit does not trigger "push"
+  workflow_dispatch: {}
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: false }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: { name: github-pages, url: "${{ steps.deploy.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: main }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: npm install --no-audit --no-fund     # sharp: shrinks large uploaded photos
+      - run: node tools/build_site.mjs
+      - run: mkdir _site && cp -r index.html assets data admin _site/
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: _site }
+      - id: deploy
+        uses: actions/deploy-pages@v5

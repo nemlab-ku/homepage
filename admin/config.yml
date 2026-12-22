@@ -5,6 +5,7 @@ backend:
   name: github
   repo: nemlab-ku/homepage
   branch: main
+  site_domain: nemlab-ku.netlify.app   # 로그인 확인만 Netlify를 거침 (홈페이지 화면은 GitHub Pages)
   commit_messages:
     create: "추가: {{collection}} {{slug}}"
     update: "수정: {{collection}} {{slug}}"
