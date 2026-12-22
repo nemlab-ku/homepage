@@ -941,7 +941,7 @@ const PAGES = {
 function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]); }
 function highlights(){ const h=[1,2,3,4,5,6,7].map(i=>`<img src="assets/photos/site/00${i}.jpg" alt="Research highlight ${i}">`).join(""); return h+h; }
 function latestPapers(){
-  let c = null; try { c = JSON.parse(store("nemPapers") || "null"); } catch(e) {}
+  let c = null; try { c = JSON.parse(store("nemPapers2") || "null"); } catch(e) {}
   const l = (c && c.list) || (window.PAPERS_SNAPSHOT && PAPERS_SNAPSHOT.list) || [];
   return mine(l).filter(p => p.d).slice().sort((a,b) => b.d.localeCompare(a.d));
 }
@@ -1099,21 +1099,28 @@ const chem = (() => {
 const JFIX = { "Battery energy":"Battery Energy", "Carbon letters":"Carbon Letters", "Journal of Material Science and Technology":"Journal of Materials Science & Technology" };
 const jn = j => esc(JFIX[j] || j || "");
 function clean(t){ return chem(esc(t||"").replace(/&lt;(\/?)(sub|sup|i|b)&gt;/gi, "<$1$2>")); }
+// OpenAlex files some papers of other people (Y. C. Kang, Yun Kang, Yong Soo Kang ...) under the professor's ORCID.
+// Keep a paper when the printed name is "Yun Chan Kang", or when it is only initials and the affiliation is one of the professor's own.
+// The same function is in index.html and tools/build_site.mjs; change both together.
+const isProf = (w, orcid) => { const A = w.authorships.filter(a => String(a.author.orcid || "").endsWith(orcid));
+  return !A.length || A.some(a => { const n = a.raw_author_name || a.author.display_name || "", f = (a.raw_affiliation_strings || []).concat((a.institutions || []).map(i => i.display_name)).join(" ");
+    if (/yun[\s.\-‐–]*chang?\b|강윤찬/i.test(n)) return true;
+    return /^\s*y[\s.\-‐–]*(c[\s.]*)?kang\s*$/i.test(n) && (!f.trim() || /korea univ|kon[\s-]?kuk|kaist|korea advanced institute|hiroshima|krict|research institute of chemical/i.test(f)); }); };
 async function fetchOpenAlex(){
-  const hit = JSON.parse(store("nemPapers") || "null");
+  const hit = JSON.parse(store("nemPapers2") || "null");
   if (hit && Date.now() - hit.t < 6*3600e3) return hit;   // cache 6 h
   let out = [];
   for (let k = 1; k <= 10; k++){                       // page=N works without an API key
     const r = await fetch(`${OA}&page=${k}`); if (!r.ok) throw new Error(r.status);
     const j = await r.json();
-    out.push(...j.results.map(w => ({ y:w.publication_year, d:w.publication_date, t:w.title, doi:w.doi,
+    out.push(...j.results.filter(w => isProf(w, ORCID)).map(w => ({ y:w.publication_year, d:w.publication_date, t:w.title, doi:w.doi,
       j:(w.primary_location && w.primary_location.source || {}).display_name || "",
       a:w.authorships.map(a => a.author.display_name), c:w.cited_by_count })));
     if (j.results.length < 200) break;
   }
   const seen = new Set(); out = out.filter(p => { const k = (p.t||"").toLowerCase().replace(/\W/g,""); if (!k || seen.has(k)) return false; seen.add(k); return true; });
   const pack = {t: Date.now(), list: out};
-  try { store("nemPapers", JSON.stringify(pack)); } catch(e) {}
+  try { store("nemPapers2", JSON.stringify(pack)); } catch(e) {}
   return pack;
 }
 function archivePapers(){
@@ -1454,7 +1461,7 @@ function route(){
   onScroll();
   observe();
   if (AFTER[key]) AFTER[key]();
-  if (!key) { initHome(); if (!store("nemPapers")) fetchOpenAlex().catch(()=>{}); } else $("#pop").classList.remove("on");
+  if (!key) { initHome(); if (!store("nemPapers2")) fetchOpenAlex().catch(()=>{}); } else $("#pop").classList.remove("on");
 }
 addEventListener("hashchange", route);
 

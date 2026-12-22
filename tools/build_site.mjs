@@ -50,6 +50,14 @@ const SITE = { ifs, ga,
   news: list("news").sort(byDate).map(n => ({ date: day(n.date), title: n.title, category: n.category || "Notice", body: n.body || "", link: n.link || "" })),
 };
 
+// OpenAlex files some papers of other people (Y. C. Kang, Yun Kang, Yong Soo Kang ...) under the professor's ORCID.
+// Keep a paper when the printed name is "Yun Chan Kang", or when it is only initials and the affiliation is one of the professor's own.
+// The same function is in index.html and tools/build_site.mjs; change both together.
+const isProf = (w, orcid) => { const A = w.authorships.filter(a => String(a.author.orcid || "").endsWith(orcid));
+  return !A.length || A.some(a => { const n = a.raw_author_name || a.author.display_name || "", f = (a.raw_affiliation_strings || []).concat((a.institutions || []).map(i => i.display_name)).join(" ");
+    if (/yun[\s.\-‐–]*chang?\b|강윤찬/i.test(n)) return true;
+    return /^\s*y[\s.\-‐–]*(c[\s.]*)?kang\s*$/i.test(n) && (!f.trim() || /korea univ|kon[\s-]?kuk|kaist|korea advanced institute|hiroshima|krict|research institute of chemical/i.test(f)); }); };
+
 // Refresh the paper snapshot from OpenAlex (keeps the old one if the request fails).
 try {
   const orcid = (SITE.settings.orcid || "0000-0001-5769-5761").trim(), out = [];
@@ -57,7 +65,7 @@ try {
     const u = `https://api.openalex.org/works?filter=author.orcid:${orcid},type:article|review|letter&sort=publication_date:desc&per-page=200&select=doi,title,publication_year,publication_date,primary_location,authorships,cited_by_count&page=${k}`;
     const r = await fetch(u); if (!r.ok) throw new Error("HTTP " + r.status);
     const j = await r.json();
-    for (const w of j.results) out.push({ y: w.publication_year, d: w.publication_date, t: w.title, doi: w.doi,
+    for (const w of j.results) if (isProf(w, orcid)) out.push({ y: w.publication_year, d: w.publication_date, t: w.title, doi: w.doi,
       j: ((w.primary_location || {}).source || {}).display_name || "", a: w.authorships.map(a => a.author.display_name), c: w.cited_by_count });
     if (j.results.length < 200) break;
   }
