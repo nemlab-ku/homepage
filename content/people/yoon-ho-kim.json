@@ -2,10 +2,10 @@
   "name": "Yoon Ho Kim",
   "status": "current",
   "position": "Ph.D. candidate",
+  "joined": "2027-02",
   "photo": "/assets/photos/members/2744694835_i0JNFVka_ECA69DEBAA85EC82ACECA784_EAB980EC9CA4ED9.jpg",
   "research": "Nanostructured Materials for Electrochemical Applications",
   "email": "yuno2137@naver.com",
-  "order": 90,
   "education": [
     {
       "degree": "B.S.",
@@ -15,5 +15,6 @@
       "degree": "Integrated M.S.–Ph.D. course",
       "detail": "Department of Materials Science and Engineering, Korea University (Current)"
     }
-  ]
+  ],
+  "order": 90
 }
