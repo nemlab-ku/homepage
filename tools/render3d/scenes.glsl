@@ -127,5 +127,30 @@ vec2 map(vec3 p){vec2 r=vec2(1e3,0.);
   U(r,length(b-vec3(-.25,-.25,.43))-.07,DARK); U(r,length(b-vec3(.02,-.25,.43))-.07,CRIM); U(r,cy((b-vec3(.29,-.25,.43)).xzy,.09,.04,.01),STEE); U(r,box(b-vec3(0,.62,0),vec3(.55,.02,.42),.01),CRIM);
   for(int k=0;k<2;k++){vec3 s0=k==0?vec3(-.85,1.92,0):vec3(-.25,1.92,0),s1=k==0?vec3(1.0,.37,.35):vec3(1.27,.37,.35);vec3 m=vec3(mix(s0.x,s1.x,.5),k==0?2.65:2.35,.15);vec3 pr=s0;
    for(int i=1;i<=9;i++){float t=float(i)/9.;vec3 q=mix(mix(s0,m,t),mix(m,s1,t),t);U(r,cap(p,pr,q,.02),k==0?DARK:CRIM);pr=q;}}}
+#elif SCENE==16      // battery cell in cross-section: Cu | yolk-shell anode | separator | cathode | Al, lighting a bulb
+ {U(r,box(p-vec3(-2.12,1.12,-.32),vec3(.035,1.12,.62),.01),COPP); U(r,box(p-vec3(2.12,1.12,-.32),vec3(.035,1.12,.62),.01),STEE);
+  U(r,box(p-vec3(-2.12,2.34,-.32),vec3(.035,.14,.16),.01),COPP); U(r,box(p-vec3(2.12,2.34,-.32),vec3(.035,.14,.16),.01),STEE);
+  U(r,box(p-vec3(.22,1.12,-.36),vec3(.055,1.12,.62),.02),WHIT);
+  // anode: yolk-shell particles, front row cut open
+  if(p.x<.4){float b=1e3;vec4 c=vec4(0);bool fr=false;for(int k=0;k<2;k++)for(int j=0;j<3;j++)for(int i=0;i<3;i++){vec3 h=h33(vec3(i,j,k)+2.3);
+    vec3 o=vec3(-1.72+.70*float(i)+(h.x-.5)*.05,.37+.72*float(j)+(h.y-.5)*.05,-.72*float(k)); if(k==1)o.xy+=vec2(.02,.02);
+    float R=.335-.03*h.z,d=length(p-o)-R;if(d<b){b=d;c=vec4(o,R);fr=k==0;}}
+   vec3 q=p-c.xyz;float L=length(q),n=(vn(q*46.+c.xyz*9.)-.5)*.010; if(b>.05)U(r,b-.02,CRIM);
+   else{float d=max(L-c.w-n,c.w*.84-L); if(fr)d=max(d,q.z-.02); U(r,d*.8,(fr&&abs(q.z-.02)<.004&&L<c.w-.003&&L>c.w*.84+.002)?FACE:CRIM); U(r,(L-c.w*.52-n)*.8,ROSE);}
+   // conductive carbon between the particles
+   {vec3 g=vec3(p.x+1.72,p.y-.37,p.z+.05)-vec3(.35,.36,0.);vec2 id=clamp(floor(g.xy/vec2(.70,.72)+.5),vec2(0.),vec2(1.,1.));vec3 e=g-vec3(id*vec2(.70,.72),0.);vec3 h=h33(vec3(id,5.));
+    float m=length(e-vec3((h.xy-.5)*.06,0.))-.062;m=min(m,length(e-vec3(.075,.05,-.05))-.05);m=min(m,length(e-vec3(-.06,-.07,-.03))-.047);U(r,m*.8,CARB);}}
+  // cathode: dense particles
+  if(p.x>.1){float b=1e3;for(int k=0;k<2;k++)for(int j=0;j<5;j++)for(int i=0;i<4;i++){vec3 h=h33(vec3(i,j,k)+9.1);
+    vec3 o=vec3(.54+.43*float(i)+(h.x-.5)*.07,.23+.44*float(j)+(h.y-.5)*.07,-.12-.42*float(k)+(h.z-.5)*.08);b=min(b,length(p-o)-(.185+.03*h.y));}
+   U(r,(b-(vn(p*34.)-.5)*.016)*.8,SLAT);}
+  // lithium ions on the way to the cathode
+  for(int i=0;i<9;i++){vec3 h=h33(vec3(i,4.,8.));vec3 o=vec3(.23+.17*(float((i*2)%3)-1.)+(h.x-.5)*.05,.24+.215*float(i)+(h.y-.5)*.04,.36);U(r,length(p-o)-.052,GOLD);}
+  // wires and bulb
+  U(r,cap(p,vec3(-2.12,2.45,-.32),vec3(-2.12,3.0,-.32),.028),DARK);U(r,cap(p,vec3(-2.12,3.0,-.32),vec3(-.16,3.0,-.32),.028),DARK);
+  U(r,cap(p,vec3(2.12,2.45,-.32),vec3(2.12,3.0,-.32),.028),CRIM);U(r,cap(p,vec3(2.12,3.0,-.32),vec3(.16,3.0,-.32),.028),CRIM);
+  vec3 a=p-vec3(0,3.0,-.32);U(r,cy(a,.15,.15,.03),STEE);U(r,cy(a-vec3(0,-.13,0),.16,.03,.01),DARK);
+  U(r,abs(length((a-vec3(0,.52,0))*vec3(1,.94,1))-.36)-.005,GLAS);U(r,cap(a,vec3(-.07,.1,0),vec3(-.1,.5,0),.010),STEE);U(r,cap(a,vec3(.07,.1,0),vec3(.1,.5,0),.010),STEE);
+  U(r,cap(a,vec3(-.1,.5,0),vec3(0,.6,0),.022),GLOW);U(r,cap(a,vec3(.1,.5,0),vec3(0,.6,0),.022),GLOW);}
 #endif
  return r;}

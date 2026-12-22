@@ -4,7 +4,8 @@
 const V={ // scene, size, camera from, look at, field of view, floor y
  hollow:[1,640,640],yolk_shell:[2,640,640],multi_shell:[3,640,640],macroporous:[4,640,640],composite:[5,640,640],droplet:[6,640,640],drying:[7,640,640],
  spray_pyrolysis:[11,1500,660,[1.9,3.2,9.2],[.05,1.22,0],.185,0],spray_dryer:[12,900,900,[2.6,3.3,8.8],[.22,1.62,0],.215,0],flame_spray:[13,900,900,[1.6,2.9,9.2],[-.06,1.68,0],.215,0],
- electrospinning:[14,900,900,[1.6,3.2,7.6],[.06,.82,0],.30,0],electrodeposition:[15,900,900,[1.5,3.0,7.4],[.28,1.02,0],.245,0]};
+ electrospinning:[14,900,900,[1.6,3.2,7.6],[.06,.82,0],.30,0],electrodeposition:[15,900,900,[1.5,3.0,7.4],[.28,1.02,0],.245,0],
+ battery:[16,1200,960,[1.7,2.9,10.6],[0,1.82,-.2],.215,0]};
 const FS=`#version 300 es
 precision highp float; precision highp int; uniform vec2 R; uniform float N; uniform sampler2D P; uniform vec3 ro,ta; uniform float fov,fl; out vec4 O;
 //SCENES

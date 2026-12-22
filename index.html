@@ -577,6 +577,19 @@ html[data-theme=w] footer{border-top:4px solid var(--deep)}
 .arch .cap{display:block;margin-top:28px;font-size:.78rem;color:#6f6a70}
 .isec{margin-top:100px}
 .isec>.h2{margin-top:0;margin-bottom:28px}
+.bat-g{display:grid;grid-template-columns:1.25fr 1fr;gap:52px;align-items:center}
+.bat .im{border-radius:26px;background:var(--tint,var(--soft));padding:10px 14px 0}
+.bat .im img{display:block;width:100%;height:auto}
+.bat .lab{position:relative;height:36px;font-size:.92rem}.bat .lab b{position:absolute;top:12px;transform:translateX(-50%)}
+.why h3{font-size:1.15rem;font-weight:700;letter-spacing:-.01em;margin-bottom:4px}.why p{color:var(--body)}.why>div+div{margin-top:22px}
+.why .ex{margin-top:28px;padding-top:22px;border-top:1px solid var(--line);color:var(--ink);font-weight:500}.bat :is(sub,sup){line-height:0;font-size:.7em}
+.nw{white-space:nowrap}
+.sys-h{font-size:1.25rem;font-weight:700;letter-spacing:-.01em;margin:52px 0 18px}
+.sys{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.sys a{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff;transition:border-color .2s}
+.sys a:hover{border-color:var(--c1)}.sys a:hover b{color:var(--c1)}
+.sys i{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--deep,var(--c1));color:#fff;font-style:normal;font-weight:700;font-size:.95rem}
+.sys b{display:block;font-size:.96rem;line-height:1.3}.sys small{display:block;font-size:.8rem;line-height:1.4;color:var(--body);margin-top:2px}
 .equip{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 24px}
 .equip a:first-child{grid-column:span 2}
 .equip .im{display:block;height:320px;border-radius:18px;background:var(--tint,var(--soft));overflow:hidden}
@@ -603,9 +616,11 @@ html[data-theme=w] footer{border-top:4px solid var(--deep)}
 @media (max-width:900px){
   .arch{padding:32px 24px 24px}.arch-g{display:flex;flex-wrap:wrap;justify-content:center}.arch-g figure{width:calc(33.33% - 19px)}
   .equip{grid-template-columns:repeat(2,1fr)}.equip a:first-child{grid-column:1/-1}.equip .im{height:260px}
-  .uses,.team{grid-template-columns:1fr}.team{gap:28px}
+  .uses,.team,.bat-g{grid-template-columns:1fr}.team,.bat-g{gap:28px}.sys{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:600px){
+  .bat .lab{font-size:.78rem}
+  .sys{gap:10px}.sys a{padding:12px;gap:10px}.sys i{width:36px;height:36px;font-size:.82rem}.sys b{font-size:.86rem}.sys small{display:none}
   .isec{margin-top:72px}.arch-g{display:grid;grid-template-columns:1fr;gap:18px}
   .arch-g figure{width:auto;text-align:left;display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:center}.arch-g img{margin:0}
   .equip{gap:22px 12px}.equip .im{height:170px;border-radius:14px}.equip b{font-size:.92rem;line-height:1.3;margin-top:10px}.equip small{font-size:.8rem}
@@ -769,11 +784,11 @@ function subPage(k, i, title, desc, body){
 
 /* Introduction page: drawn cross-sections of the particle architectures the lab makes */
 const ARCH = [   // 3D pictures made with tools/render3d
-  ["Hollow","A single shell around an empty core.","hollow"],
-  ["Yolk–shell","A core that sits free inside its shell.","yolk_shell"],
-  ["Multi-shell","Several shells nested in one particle.","multi_shell"],
-  ["Macroporous","Open, connected pores through the sphere.","macroporous"],
-  ["Composite","Nanocrystals dispersed in a carbon matrix.","composite"]
+  ["Hollow","One shell around an empty core that leaves room to expand.","hollow"],
+  ["Yolk–shell","A core that sits free inside its shell, with space to swell.","yolk_shell"],
+  ["Multi-shell","Nested shells that fill more of the volume than one shell.","multi_shell"],
+  ["Macroporous","Open, connected pores that let the electrolyte in.","macroporous"],
+  ["Composite","Nanocrystals in a carbon matrix that conducts electrons.","composite"]
 ];
 const R3 = f => `assets/photos/intro/3d/${f}.webp`;
 
@@ -781,9 +796,24 @@ const R3 = f => `assets/photos/intro/3d/${f}.webp`;
 const PAGES = {
   "about/intro": () => subPage("about","intro","Introduction","Nano Energy Materials Lab, Department of Materials Science and Engineering, Korea University.",`
     <div class="two">
-      <div class="rv"><span class="kicker">Who we are</span><h2 class="h2 idt">One droplet becomes<br>one particle.</h2></div>
-      <div class="rv"><p class="lead">In spray pyrolysis, each droplet of a precursor solution dries and decomposes in a hot furnace within seconds, typically leaving a single powder particle. What happens inside that droplet shapes the architecture of the particle.</p>
-      <p class="lead" style="margin-top:16px">Led by Prof. Yun Chan Kang, we design that architecture and study how it affects performance in batteries, catalysts and sensors.</p></div>
+      <div class="rv"><span class="kicker">Who we are</span><h2 class="h2 idt">Energy materials,<br>built from droplets.</h2></div>
+      <div class="rv"><p class="lead">We develop materials for rechargeable batteries, and for catalysts and sensors. Our starting point is the particle: what it is made of, and how it is built inside.</p>
+      <p class="lead" style="margin-top:16px">Led by Prof. Yun Chan Kang, we make these particles mainly by spray pyrolysis, where each droplet dries and decomposes within seconds, typically leaving a single particle. Many of them then go into battery cells, where we test how they perform.</p></div>
+    </div>
+    <div class="isec bat">
+      <h2 class="h2 rv">Inside a battery, structure matters</h2>
+      <div class="bat-g rv">
+        <figure><div class="im"><img src="${R3("battery")}" width="1200" height="960" alt="Cut-open lithium-ion cell with yolk–shell anode particles, a separator and cathode particles, lighting a bulb"></div><div class="lab"><b style="left:34%">Anode</b><b style="left:53.7%">Separator</b><b style="left:71%">Cathode</b></div></figure>
+        <div class="why">
+          <div><h3>Room to expand</h3><p>Many high-capacity anodes swell as they take up lithium. The empty space in a yolk–shell or hollow particle helps absorb that change.</p></div>
+          <div><h3>Short paths for ions</h3><p>Thin shells and open pores bring the electrolyte close to the active material, so ions travel a shorter way through the solid.</p></div>
+          <div><h3>A route for electrons</h3><p>Carbon built into the particle conducts electrons to the active nanocrystals.</p></div>
+          <p class="ex">In one of our studies, a yolk–shell ZnFe<sub>2</sub>O<sub>4</sub> anode still delivered <span class="nw">862 mAh g<sup>−1</sup></span> after 200 cycles. Filled particles of the same oxide delivered <span class="nw">332 mAh g<sup>−1</sup></span>.</p>
+        </div>
+      </div>
+      <p class="refs">A lithium-ion cell while it powers a bulb: lithium ions (gold) cross the separator to the cathode as electrons flow through the wire. Simplified and not to scale; the electrolyte is not drawn. How structure helps: Jo et al., <a href="https://doi.org/10.1007/s40820-018-0234-0" target="_blank" rel="noopener">Nano-Micro Lett. 11, 3 (2019)</a>. ZnFe<sub>2</sub>O<sub>4</sub> example: Won et al., <a href="https://doi.org/10.1038/srep05857" target="_blank" rel="noopener">Sci. Rep. 4, 5857 (2014)</a>, measured at 500 mA g<sup>−1</sup>.</p>
+      <h3 class="sys-h rv">Batteries we work on</h3>
+      <div class="sys rv">${["lib","nib","lim","air","zib","lis","sse","kib"].map(k=>`<a href="#/research/t/${k}"><i>${TOPICS[k].i}</i><span><b>${TOPICS[k].t}</b><small>${TOPICS[k].s}</small></span></a>`).join("")}</div>
     </div>
     <div class="isec mix">
       <div class="two rv"><h2 class="h2">Mixed at the molecular level</h2>
