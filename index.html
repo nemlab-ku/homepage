@@ -161,8 +161,14 @@ main{min-height:100vh}
 .fcard{position:relative;border-radius:26px;overflow:hidden;min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;padding:36px;color:#fff;
   background:linear-gradient(180deg,rgba(13,15,23,0) 25%,rgba(13,15,23,.92)),url("assets/photos/site/002.jpg") center/cover;transition:.5s}
 .fcard:hover{transform:translateY(-6px)}
-.fcard.withga{background:#0d0f17;padding-top:0}
-.fcard.withga::before{content:"";display:block;margin:0 -36px 26px;flex:1 1 auto;min-height:230px;background:#fff var(--ga) center/contain no-repeat;border-bottom:1px solid rgba(255,255,255,.08)}
+.featured{align-items:start}
+.fcard.withga{background:#fff;padding-top:0;min-height:0}
+/* picture keeps its own shape: the white panel (and the card) grows or shrinks with it */
+.fcard.withga>*{position:relative;z-index:1}
+.fcard .fig::after{content:"";position:absolute;left:0;right:0;top:100%;height:2000px;background:#0d0f17}
+.fcard.withga>.fig{z-index:0}
+.fcard .fig{display:block;margin:0 -36px 28px;padding:32px 36px;background:#fff;border-radius:26px 26px 0 0;box-shadow:inset 0 0 0 1px var(--line)}
+.fcard .fig img{display:block;margin:auto;width:auto;height:auto;max-width:100%;max-height:440px}
 .fcard .pill{align-self:flex-start;padding:5px 12px;border-radius:999px;background:var(--grad);font-weight:700;font-size:.7rem;letter-spacing:.1em;margin-bottom:16px}
 .fcard h3{font-family:var(--display);font-weight:600;font-size:1.9rem;line-height:1.08;letter-spacing:-.02em;margin-bottom:10px}
 .fcard p{font-size:.9rem;color:rgba(255,255,255,.75)}
@@ -279,7 +285,7 @@ a.app:hover .go{opacity:1;right:14px}
 .covers{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;perspective:1300px}
 .cover{border-radius:14px;overflow:hidden;transition:.6s var(--ease);box-shadow:0 30px 60px -28px rgba(13,15,23,.5);background:#fff}
 .cover:hover{transform:translateY(-10px) rotateX(4deg)}
-.cover img{aspect-ratio:3/4;object-fit:cover;width:100%}
+.cover img{width:100%;height:auto;padding:16px 16px 0}
 .cover figcaption{font-weight:700;padding:14px 18px;font-size:.92rem}
 /* contact / recruit */
 .info-card{border:1px solid var(--line);border-radius:26px;padding:34px}
@@ -457,11 +463,11 @@ a.m{display:flex;align-items:center;gap:18px;padding:14px;color:inherit}
 .plist .role.f{background:var(--c1);color:#fff}
 .if{font-weight:700;color:var(--c1)}
 .jcr{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.04em;padding:2px 7px;border-radius:5px;background:var(--grad);color:#fff;vertical-align:1px}
-.plist li.hasga{grid-template-columns:64px minmax(0,1fr) 168px}
-.gath{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;padding:0;cursor:zoom-in;align-self:start;aspect-ratio:16/10}
-.gath img{width:100%;height:100%;object-fit:contain;display:block;transition:.3s}
+.plist li.hasga{grid-template-columns:64px minmax(0,1fr) 190px}
+.gath{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;padding:12px;cursor:zoom-in;align-self:start}
+.gath img{display:block;margin:auto;width:auto;height:auto;max-width:100%;max-height:240px;transition:.3s}
 .gath:hover img{transform:scale(1.04)}
-@media (max-width:700px){.plist li.hasga{grid-template-columns:52px minmax(0,1fr)}.plist li.hasga .gath{grid-column:2;max-width:280px}}
+@media (max-width:700px){.plist li.hasga{grid-template-columns:minmax(0,1fr)}.plist li.hasga .gath{justify-self:start;max-width:300px;margin-top:10px}}
 .pnote{font-size:.8rem;color:var(--muted);margin-top:24px;line-height:1.55}
 @media (max-width:900px){.prof2{grid-template-columns:1fr}.pcard{position:static;max-width:420px}.pnums{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pinfo{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-top:18px;font-size:.88rem;text-align:left}.pinfo dt{color:var(--muted);font-weight:600}.pinfo dd{color:var(--body)}
@@ -551,7 +557,7 @@ html[data-theme=w] footer{border-top:4px solid var(--deep)}
   .m{border-radius:16px}
   .m .info b{font-size:.9rem;line-height:1.3}
   .m .info small{font-size:.72rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-  .ybar{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px;margin-right:-6vw;padding-right:6vw}
+  .ybar{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px;margin-right:-4vw;padding-right:4vw}
   .ybar::-webkit-scrollbar{display:none}
   .ybar button{flex:0 0 auto;min-width:58px;padding:8px 10px}
 }
@@ -932,7 +938,7 @@ function featured(){
   const p = latestPapers()[0]; if (!p) return "";
   FEAT_T = `<span class="chip-j">PAPER</span>New publication in <em>${esc(p.j)}</em> — ${clean(p.t)}`;
   const g = gaOf(p, true);
-  return `<a class="fcard rv${g ? " withga" : ""}" ${g ? `style="--ga:url('${esc(g)}')"` : ""} href="${p.doi ? esc(p.doi) : "#/publications/all"}" ${p.doi ? 'target="_blank" rel="noopener"' : ""}><span class="pill">LATEST · ${pdot(p.d)}</span><h3>New publication in ${esc(p.j)}</h3><p>${p.a.map(esc).join(", ")} — “${clean(p.t)}”.</p></a>`;
+  return `<a class="fcard rv${g ? " withga" : ""}" href="${p.doi ? esc(p.doi) : "#/publications/all"}" ${p.doi ? 'target="_blank" rel="noopener"' : ""}>${g ? `<span class="fig"><img src="${esc(g)}" alt="Graphical abstract"></span>` : ""}<span class="pill">LATEST · ${pdot(p.d)}</span><h3>New publication in ${esc(p.j)}</h3><p>${p.a.map(esc).join(", ")} — “${clean(p.t)}”.</p></a>`;
 }
 const SLIDES = [
   ["KOREA UNIVERSITY","Nano Energy<br>Materials Lab","Nanostructured materials for batteries, catalysts and sensors, made by spray pyrolysis and related processes.","#/about/intro"],
