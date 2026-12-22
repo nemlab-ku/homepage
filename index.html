@@ -755,10 +755,10 @@ const ICON = {
 };
 const STEPS = [
   ["Atomization","Precursor solution is broken into micron-sized droplets.",`<svg viewBox="0 0 42 42" fill="none" stroke="#5aa9ff" stroke-width="1.8"><circle cx="14" cy="16" r="6"/><circle cx="28" cy="26" r="8"/></svg>`],
-  ["Evaporation","Solvent leaves; the droplet shrinks in flight.",`<svg viewBox="0 0 42 42" fill="none" stroke="#7a93ff" stroke-width="1.8"><circle cx="21" cy="21" r="10"/><path d="M21 5v4M21 33v4M5 21h4M33 21h4"/></svg>`],
+  ["Evaporation","The solvent evaporates and the droplet shrinks in flight.",`<svg viewBox="0 0 42 42" fill="none" stroke="#7a93ff" stroke-width="1.8"><circle cx="21" cy="21" r="10"/><path d="M21 5v4M21 33v4M5 21h4M33 21h4"/></svg>`],
   ["Precipitation","Solutes precipitate, often first at the droplet surface.",`<svg viewBox="0 0 42 42" fill="none" stroke="#c14bd0" stroke-width="1.8"><circle cx="21" cy="21" r="12" stroke-dasharray="2 3"/><circle cx="21" cy="21" r="5"/></svg>`],
   ["Decomposition","Heat converts the dried salts into the target phases.",`<svg viewBox="0 0 42 42" fill="none" stroke="#ff4d6d" stroke-width="1.8"><circle cx="21" cy="21" r="12"/><path d="M15 21h12M21 15v12"/></svg>`],
-  ["Architecture","Hollow, yolk–shell and porous particles emerge.",`<svg viewBox="0 0 42 42" fill="none" stroke="#ff7a59" stroke-width="2"><circle cx="21" cy="21" r="13"/><circle cx="23" cy="19" r="6" fill="#ff7a59"/></svg>`]
+  ["Architecture","Hollow, yolk–shell or porous particles can form.",`<svg viewBox="0 0 42 42" fill="none" stroke="#ff7a59" stroke-width="2"><circle cx="21" cy="21" r="13"/><circle cx="23" cy="19" r="6" fill="#ff7a59"/></svg>`]
 ];
 
 /* =================== HELPERS =================== */
@@ -787,7 +787,7 @@ const ARCH = [   // 3D pictures made with tools/render3d
   ["Hollow","One shell around an empty core that leaves room to expand.","hollow"],
   ["Yolk–shell","A core that sits free inside its shell, with space to swell.","yolk_shell"],
   ["Multi-shell","Nested shells that fill more of the volume than one shell.","multi_shell"],
-  ["Macroporous","Open, connected pores that let the electrolyte in.","macroporous"],
+  ["Macroporous","Open, connected pores that give the electrolyte access.","macroporous"],
   ["Composite","Nanocrystals in a carbon matrix that conducts electrons.","composite"]
 ];
 const R3 = f => `assets/photos/intro/3d/${f}.webp`;
@@ -805,13 +805,13 @@ const PAGES = {
       <div class="bat-g rv">
         <figure><div class="im"><img src="${R3("battery")}" width="1200" height="960" alt="Cut-open lithium-ion cell with yolk–shell anode particles, a separator and cathode particles, lighting a bulb"></div><div class="lab"><b style="left:34%">Anode</b><b style="left:53.7%">Separator</b><b style="left:71%">Cathode</b></div></figure>
         <div class="why">
-          <div><h3>Room to expand</h3><p>Many high-capacity anodes swell as they take up lithium. The empty space in a yolk–shell or hollow particle helps absorb that change.</p></div>
-          <div><h3>Short paths for ions</h3><p>Thin shells and open pores bring the electrolyte close to the active material, so ions travel a shorter way through the solid.</p></div>
-          <div><h3>A route for electrons</h3><p>Carbon built into the particle conducts electrons to the active nanocrystals.</p></div>
-          <p class="ex">In one of our studies, a yolk–shell ZnFe<sub>2</sub>O<sub>4</sub> anode still delivered <span class="nw">862 mAh g<sup>−1</sup></span> after 200 cycles. Filled particles of the same oxide delivered <span class="nw">332 mAh g<sup>−1</sup></span>.</p>
+          <div><h3>Room to expand</h3><p>Many high-capacity anodes swell as they take up lithium. The empty space in a yolk–shell or hollow particle can help accommodate that change.</p></div>
+          <div><h3>Short paths for ions</h3><p>Thin shells and open pores bring the electrolyte close to the active material, which shortens the ion diffusion distance in the solid.</p></div>
+          <div><h3>A route for electrons</h3><p>Carbon in the particle can improve electron transport to the active nanocrystals.</p></div>
+          <p class="ex">In one of our studies, a yolk–shell ZnFe<sub>2</sub>O<sub>4</sub> anode delivered <span class="nw">862 mAh g<sup>−1</sup></span> after 200 cycles. Filled particles of the same oxide delivered <span class="nw">332 mAh g<sup>−1</sup></span>.</p>
         </div>
       </div>
-      <p class="refs">A lithium-ion cell while it powers a bulb: lithium ions (gold) cross the separator to the cathode as electrons flow through the wire. Simplified and not to scale; the electrolyte is not drawn. How structure helps: Jo et al., <a href="https://doi.org/10.1007/s40820-018-0234-0" target="_blank" rel="noopener">Nano-Micro Lett. 11, 3 (2019)</a>. ZnFe<sub>2</sub>O<sub>4</sub> example: Won et al., <a href="https://doi.org/10.1038/srep05857" target="_blank" rel="noopener">Sci. Rep. 4, 5857 (2014)</a>, measured at 500 mA g<sup>−1</sup>.</p>
+      <p class="refs">A lithium-ion cell while it powers a bulb: lithium ions (gold) cross the separator to the cathode as electrons flow through the wire. Simplified and not to scale; the electrolyte is not drawn. How structure helps: Jo et al., <a href="https://doi.org/10.1007/s40820-018-0234-0" target="_blank" rel="noopener">Nano-Micro Lett. 11, 3 (2019)</a>. ZnFe<sub>2</sub>O<sub>4</sub> example: Won et al., <a href="https://doi.org/10.1038/srep05857" target="_blank" rel="noopener">Sci. Rep. 4, 5857 (2014)</a>, measured at 500 mA g<sup>−1</sup> with both powders post-treated at 450 °C.</p>
       <h3 class="sys-h rv">Batteries we work on</h3>
       <div class="sys rv">${["lib","nib","lim","air","zib","lis","sse","kib"].map(k=>`<a href="#/research/t/${k}"><i>${TOPICS[k].i}</i><span><b>${TOPICS[k].t}</b><small>${TOPICS[k].s}</small></span></a>`).join("")}</div>
     </div>
@@ -828,11 +828,11 @@ const PAGES = {
       <small class="cap">3D illustrations with one corner cut away, not to scale.</small>
     </div>
     <div class="isec"><h2 class="h2 rv">How we make them</h2>
-      <div class="equip rv">${[["spray_pyrolysis","Spray pyrolysis","Droplets turn into particles in a tube furnace.","sp"],["spray_dryer","Spray drying","Hot air dries droplets into composite powders.","sd"],["flame_spray","Flame spray pyrolysis","A flame gives nanometer-sized powders.","fsp"],["electrodeposition","Electrodeposition","A current grows a layer on metal foil.","ed"],["electrospinning","Electrospinning","An electric field draws nanofibers.","es"]].map(([f,t,d,k])=>`<a href="#/research/t/${k}"><span class="im"><img loading="lazy" src="${R3(f)}" alt="3D illustration of ${t.toLowerCase()}"></span><b>${t}</b><small>${d}</small></a>`).join("")}</div>
+      <div class="equip rv">${[["spray_pyrolysis","Spray pyrolysis","Droplets turn into particles in a tube furnace.","sp"],["spray_dryer","Spray drying","Hot air dries droplets into composite powders.","sd"],["flame_spray","Flame spray pyrolysis","A flame typically gives nanometer-sized powders.","fsp"],["electrodeposition","Electrodeposition","A current grows a layer on metal foil.","ed"],["electrospinning","Electrospinning","An electric field draws nanofibers.","es"]].map(([f,t,d,k])=>`<a href="#/research/t/${k}"><span class="im"><img loading="lazy" src="${R3(f)}" alt="3D illustration of ${t.toLowerCase()}"></span><b>${t}</b><small>${d}</small></a>`).join("")}</div>
       <p class="refs">Simplified 3D illustrations. Photos of our spray and electrospinning equipment are on their process pages.</p>
     </div>
     <div class="isec"><h2 class="h2 rv">Put to work in devices</h2>
-      <div class="uses">${[["assets/photos/intro/yolk_shell_li_s.jpg","Batteries","Yolk–shell microspheres that hold sulfur and trap polysulfides in Li–S cells.","#/research/energy","fit"],["assets/research/her.jpg","Catalysts","Macroporous MoSe<sub>2</sub>–rGO microspheres for the hydrogen evolution reaction.","#/research/t/her",""],["assets/ga/2744694835_7HlIvP4o_2023-EAB980EAB8B0EBB2942C_EBACB8EC9881EAB5AD-Sensors_and_Act.webp","Sensors","Oxide gas sensors for the selective detection of benzene.","#/research/t/gas",""]].map(([f,t,d,h,c])=>`<a class="use rv" href="${h}"><div class="im ${c}"><img loading="lazy" src="${f}" alt=""></div><h4>${t}</h4><p>${d}</p></a>`).join("")}</div>
+      <div class="uses">${[["assets/photos/intro/yolk_shell_li_s.jpg","Batteries","Yolk–shell microspheres designed to hold sulfur and trap polysulfides in Li–S cells.","#/research/energy","fit"],["assets/research/her.jpg","Catalysts","Macroporous MoSe<sub>2</sub>–rGO microspheres for the hydrogen evolution reaction.","#/research/t/her",""],["assets/ga/2744694835_7HlIvP4o_2023-EAB980EAB8B0EBB2942C_EBACB8EC9881EAB5AD-Sensors_and_Act.webp","Sensors","Oxide gas sensors for the selective detection of benzene.","#/research/t/gas",""]].map(([f,t,d,h,c])=>`<a class="use rv" href="${h}"><div class="im ${c}"><img loading="lazy" src="${f}" alt=""></div><h4>${t}</h4><p>${d}</p></a>`).join("")}</div>
     </div>
     <div class="isec team rv"><img loading="lazy" src="assets/photos/gallery3/2744692148_Z2kQK0B1_1.jpg" alt="Lab members at the 2026 spring meeting of the Korean Electrochemical Society">
       <div><h2 class="h2">The people behind the particles</h2><p class="lead">Lab members at the 2026 spring meeting of the Korean Electrochemical Society.</p><p class="tl"><a class="more" href="#/people/phd">Meet the members →</a><a class="more" href="#/community/gallery">Gallery →</a></p></div>
@@ -900,7 +900,7 @@ const PAGES = {
   "publications/selected": () => subPage("publications","selected","Selected Papers","Selected publications of Prof. Yun Chan Kang.",`<ol class="papers">${SELECTED.map(p=>`<li class="rv"><span>${p}</span></li>`).join("")}</ol>`),
   "publications/covers": () => subPage("publications","covers","Cover Art",`${SITE.covers.length} journal covers featuring the lab's work.`,
     `<div class="covers">${SITE.covers.map(([d,t,p])=>`<figure class="cover rv" data-lb="${p}" data-cap="${esc(t)}"><img loading="lazy" src="${p}" alt="${esc(t)}"><figcaption>${t}<br><small style="color:var(--muted);font-weight:500">${d.slice(0,4)}</small></figcaption></figure>`).join("")}</div>`),
-  "publications/all": () => subPage("publications","all","All Papers","Every journal paper of Prof. Yun Chan Kang.",`
+  "publications/all": () => subPage("publications","all","All Papers","Journal papers of Prof. Yun Chan Kang.",`
     <div class="psum" id="psum"><span>Loading…</span></div>
     <div class="ybar" id="pyears"></div>
     <div class="ptools"><input id="pq" type="search" placeholder="Search title, author or journal"></div>
@@ -1189,15 +1189,15 @@ const gaThumb = p => { const g = gaOf(p); return g ? `<button class="gath" data-
 const TOPICS = {
   sp:   {p:"process", i:"SP", t:"Spray pyrolysis", s:"Aerosol synthesis", img:["sp","sp2"], q:"spray pyrolysis",
          k:/spray pyrolysis/i,
-         d:["Droplets of a precursor solution are carried through a tubular furnace, where drying, decomposition and crystallization take place within seconds typically giving one powder particle per droplet.",
-            "By tuning the solution (polymers, templates, gas-evolving additives) and the reactor conditions, the lab prepares core–shell, yolk–shell, hollow, macroporous and multicomponent microspheres continuously."]},
+         d:["Droplets of a precursor solution are carried through a tubular furnace, where drying, decomposition and crystallization take place within seconds, typically giving one powder particle per droplet.",
+            "By tuning the solution (polymers, templates, gas-evolving additives) and the reactor conditions, the lab prepares core–shell, yolk–shell, hollow, macroporous and multicomponent microspheres in a continuous process."]},
   sd:   {p:"process", i:"SD", t:"Spray drying", s:"Aerosol synthesis", img:["sd","sd2"], q:"spray drying",
          k:/spray[- ]dr(y|ied)/i,
          d:["A spray dryer turns precursor droplets into microspheres at much lower temperatures than pyrolysis; the structure is then completed by post-treatment such as calcination, sulfidation or selenization.",
-            "The process is easily scaled up and is used for yolk–shell, multi-shell and carbon-composite powders."]},
+            "The process is suited to scale-up and is used for yolk–shell, multi-shell and carbon-composite powders."]},
   fsp:  {p:"process", i:"FSP", t:"Flame spray pyrolysis", s:"Aerosol synthesis", img:["fsp","fsp2"], q:"flame spray",
          k:/flame spray/i,
-         d:["Precursor droplets are burned in a high-temperature flame; evaporation, nucleation and growth from the vapor give ultrafine, nanometer-sized powders.",
+         d:["Precursor droplets are burned in a high-temperature flame; evaporation, nucleation and growth from the vapor typically give nanometer-sized powders.",
             "Rapid quenching can give nanocomposites and metastable phases that are hard to obtain by slower routes."]},
   ed:   {p:"process", i:"ED", t:"Electrodeposition", s:"Surface and interface layers", img:["ed"], q:"electrodeposit",
          k:/electrodeposit|electro-?sulfidation|electrochemical sulfidation/i,
@@ -1206,62 +1206,62 @@ const TOPICS = {
   es:   {p:"process", i:"ES", t:"Electrospinning", s:"Fiber synthesis", img:["es"], q:"electrospun",
          k:/electrospin|electrospun|nanofib/i,
          d:["An electric field draws a polymer–precursor solution into continuous one-dimensional nanofibers, which are converted into oxide, sulfide or carbon composite fibers by heat treatment.",
-            "Fiber-in-tube and tube-in-tube structures are used as electrode materials for rechargeable batteries."]},
+            "Fiber-in-tube and tube-in-tube structures have been studied as electrode materials for rechargeable batteries."]},
   lib:  {p:"energy", i:"Li", t:"Lithium-ion batteries", s:"Anode and cathode materials", img:["lib"], q:"lithium",
          k:/lithium[- ]ion|\bli[- ]ion|\blibs?\b|lithium storage|li\+? storage/i,
-         d:["Nanostructured electrode materials shorten Li-ion diffusion paths and enlarge the electrode/electrolyte interface, improving rate capability and cycle life.",
+         d:["Nanostructured electrode materials shorten Li-ion diffusion paths and enlarge the electrode/electrolyte interface, which can improve rate capability. Void space inside the structure can also help accommodate volume changes during cycling.",
             "The lab designs yolk–shell, 3D ordered macroporous (3DOM), hollow and Janus structures of oxides, sulfides, selenides and their carbon or graphene composites as electrode materials. Recent work covers Ni-rich layered and LiMn<sub>0.6</sub>Fe<sub>0.4</sub>PO<sub>4</sub> cathodes."]},
   nib:  {p:"energy", i:"Na", t:"Sodium-ion batteries", s:"Anode and cathode materials", img:[], q:"sodium",
          k:/sodium|\bna[- ]ion|\bsibs?\b|\bnibs?\b/i,
-         d:["Sodium-ion batteries are attractive for large-scale energy storage because sodium is abundant. The larger Na⁺ ion, however, causes large volume changes and slow kinetics.",
-            "The lab develops nanostructured oxide, sulfide and selenide composites with carbon and graphene that tolerate these changes and give high rate performance and long cycle life."]},
-  lim:  {p:"energy", i:"Li⁰", t:"Lithium metal anodes", s:"3D hosts and stable interfaces", img:["lim"], q:"lithium metal",
+         d:["Sodium-ion batteries are attractive for large-scale energy storage because sodium is abundant. The larger Na⁺ ion, however, often leads to large volume changes and slow kinetics in electrode materials.",
+            "The lab develops nanostructured oxide, sulfide and selenide composites with carbon and graphene that are designed to accommodate these changes, with the aim of improving rate performance and cycle life."]},
+  lim:  {p:"energy", i:"Li⁰", t:"Lithium metal anodes", s:"3D hosts and interface layers", img:["lim"], q:"lithium metal",
          k:/lithium[- ]metal|\bli[- ]metal|(\bli|lithium) (deposition|plating)|dendrite-free li/i,
-         d:["Lithium metal has a very high theoretical capacity (3,860 mAh g⁻¹) and a very low electrochemical potential (−3.04 V vs. SHE). Uneven deposition, however, causes dendrites, large volume changes and an unstable solid electrolyte interphase.",
-            "The lab designs 3D hosts, such as porous carbon, CNT and oxide microspheres and freestanding nanofiber sheets, together with lithiophilic current collectors and interface layers that guide uniform lithium deposition."]},
+         d:["Lithium metal has a very high theoretical capacity (3,860 mAh g⁻¹) and a very low electrochemical potential (−3.04 V vs. SHE). However, uneven deposition can lead to dendrite growth, and large volume changes and an unstable solid electrolyte interphase shorten its cycle life.",
+            "The lab designs 3D hosts, such as porous carbon, CNT and oxide microspheres and freestanding nanofiber sheets, together with lithiophilic current collectors and interface layers that are intended to promote more uniform lithium deposition."]},
   air:  {p:"energy", i:"O₂", t:"Metal–air batteries", s:"Oxygen electrodes", img:["metalair"], q:"oxygen",
          k:/li[- ]o2|lithium[- ]oxygen|lithium[- ]air|metal[- ]air|zinc[- ]air|zn[- ]air/i,
-         d:["Metal–air batteries such as Li–O₂ and Zn–air have a much higher theoretical energy density than Li-ion batteries, but suffer from slow oxygen reduction and evolution. In Li–O₂ cells, the space for solid Li₂O₂ is also limited.",
-            "The lab designs porous carbon composites with embedded catalytic nanoparticles as bifunctional oxygen electrodes that combine activity, conductivity and open space."]},
+         d:["Metal–air batteries such as Li–O₂ and Zn–air have a higher theoretical energy density than Li-ion batteries, but suffer from slow oxygen reduction and evolution. In Li–O₂ cells, the space for solid Li₂O₂ is also limited.",
+            "The lab designs porous carbon composites with embedded catalytic nanoparticles as bifunctional oxygen electrodes, aiming to combine catalytic activity, conductivity and open pore space."]},
   zib:  {p:"energy", i:"Zn", t:"Aqueous zinc batteries", s:"Zn metal anodes and vanadium cathodes", img:["zib"], q:"zinc",
          k:/zinc[- ]ion|zn[- ]ion|(zinc|zn) metal|zincophilic/i,
          d:["Aqueous zinc batteries use a non-flammable, water-based electrolyte with a zinc metal anode. Dendrite growth, corrosion and hydrogen evolution at the anode limit their life.",
-            "The lab develops zincophilic layers and 3D copper current collectors for uniform zinc deposition, and porous vanadium oxide and nitride microspheres as cathodes."]},
+            "The lab develops zincophilic layers and 3D copper current collectors to promote more uniform zinc deposition, and porous vanadium oxide and nitride microspheres as cathodes."]},
   lis:  {p:"energy", i:"S", t:"Metal–sulfur batteries", s:"Sulfur hosts", img:["lis"], q:"sulfur",
          k:/sulfur batter|li[- ]s batter|lithium[- ]sulfur|polysulfide|\bli[- ]s\b/i,
-         d:["Sulfur is cheap, abundant and offers high capacity, but its low conductivity and the dissolution of polysulfides limit cycling and rate performance.",
+         d:["Sulfur is inexpensive and abundant and has a high theoretical capacity, but its low conductivity and the dissolution of polysulfides limit cycling and rate performance.",
             "Conductive carbon hosts such as CNTs, graphene and heteroatom-doped carbons, combined with catalytic sites, are designed to trap polysulfides and speed up their conversion."]},
   sse:  {p:"energy", i:"SS", t:"Solid-state batteries", s:"Solid electrolytes and sintering", img:["sse"], q:"solid",
          k:/solid[- ]state (lithium|li\b|sodium|na\b|batter)|solid electrolyte(?! interphase)|\blatp\b|nasicon|plastic crystal electrolyte|\bllzo\b/i,
-         d:["Solid electrolytes replace the flammable liquid electrolyte and could allow the use of metal anodes, but high interfacial resistance, metal penetration and high sintering temperatures remain challenges.",
+         d:["Solid electrolytes could replace flammable liquid electrolytes and allow the use of metal anodes, but high interfacial resistance, dendrite penetration and high sintering temperatures remain challenges.",
             "The lab works on LATP and NASICON-type electrolytes, glass additives made by spray pyrolysis that lower the sintering temperature, and polymer-based electrolytes."]},
   kib:  {p:"energy", i:"K", t:"Potassium-ion batteries", s:"Anode materials", img:["kib"], q:"potassium",
          k:/potassium|\bk[- ]ion|\bkibs?\b/i,
-         d:["Potassium-ion batteries offer a low redox potential and abundant resources, but the large K⁺ ion (1.38 Å) causes severe volume expansion and mechanical stress during cycling.",
-            "Porous and hollow electrode structures that provide room for potassium storage while keeping their integrity are a main focus."]},
+         d:["Potassium is abundant and the K⁺/K couple has a low redox potential, but the large K⁺ ion (1.38 Å) can cause large volume expansion and mechanical stress in electrodes during cycling.",
+            "The lab focuses on porous and hollow electrode structures that provide room for this expansion and help maintain structural integrity."]},
   lise: {p:"energy", i:"Se", t:"Metal–selenium batteries", s:"Selenium hosts", img:["lise"], q:"selenium",
          k:/selenium batter|li[- ]se\b|lithium[- ]selenium|\bse\b.*batter|selenium cathode/i,
-         d:["Selenium offers a volumetric capacity comparable to sulfur and a much higher electronic conductivity, but bulk Se is poorly utilized.",
-            "Porous carbon hosts that confine Se and support fast electron and ion transport are developed for high-performance metal–Se batteries."]},
+         d:["Selenium offers a volumetric capacity comparable to sulfur and a much higher electronic conductivity, but bulk Se tends to show poor utilization.",
+            "Porous carbon hosts that confine Se and support fast electron and ion transport are developed for metal–Se batteries."]},
   sc:   {p:"energy", i:"SC", t:"Supercapacitors", s:"Porous carbon electrodes", img:["supercap"], q:"supercapacitor",
          k:/supercapacitor|electrochemical capacitor|\bedlc|pseudocapacit/i,
-         d:["Electrical double-layer capacitors offer high power and long life but low energy density. Their capacitance depends strongly on the ion-accessible surface area of the electrode.",
-            "Hierarchically porous carbon microspheres with both micropores and mesopores are prepared to raise capacitance while keeping fast ion transport."]},
+         d:["Electrical double-layer capacitors offer high power and long cycle life, but a lower energy density than batteries. Their capacitance depends strongly on the ion-accessible surface area of the electrode.",
+            "Hierarchically porous carbon microspheres with both micropores and mesopores are prepared with the aim of raising capacitance while maintaining fast ion transport."]},
   gas:  {p:"beyond", i:"G", t:"Gas sensors", s:"Chemiresistive sensing", img:["gas"], q:"sensor",
          k:/gas sens|sensor|sensing|detection of/i,
-         d:["Hierarchical and hollow oxide nanostructures combine a high surface area with easy gas diffusion, giving high response and fast response speed in chemiresistive gas sensors.",
+         d:["Hierarchical and hollow oxide nanostructures combine a high surface area with accessible gas diffusion paths, which can improve the response and response speed of chemiresistive gas sensors.",
             "This work is carried out together with Prof. Jong-Heun Lee's group."]},
   oer:  {p:"beyond", i:"O", t:"Oxygen electrocatalysts (OER · ORR)", s:"Electrocatalysis", img:[], q:"oxygen evolution",
          k:/oxygen evolution|oxygen reduction|\boer\b|\borr\b|bifunctional (oxygen|electrocatal)|zinc[- ]air|zn[- ]air|water oxidation/i,
          d:["The oxygen evolution (OER) and oxygen reduction (ORR) reactions limit the efficiency of devices such as water electrolyzers (OER), fuel cells (ORR) and rechargeable metal–air batteries (both), because of their sluggish multi-electron kinetics.",
-            "The lab designs nanostructured metal oxide, alloy and carbon composite microspheres with many accessible active sites as efficient and durable oxygen electrocatalysts."]},
+            "The lab designs nanostructured metal oxide, alloy and carbon composite microspheres with accessible active sites as oxygen electrocatalysts, aiming for high activity and durability."]},
   her:  {p:"beyond", i:"H₂", t:"Hydrogen evolution reaction", s:"Electrocatalysis", img:["her"], q:"hydrogen evolution",
          k:/hydrogen evolution|\bher\b|water splitting/i,
          d:["Layered transition metal dichalcogenides (MX₂, M = Mo, W; X = S, Se) are promising noble-metal-free catalysts for the hydrogen evolution reaction.",
-            "Composites with carbon nanotubes and graphene increase the number of active edge sites and the conductivity, improving HER activity."]},
+            "Compositing them with carbon nanotubes or graphene can expose more active edge sites and increase conductivity, which can improve HER activity."]},
   mlcc: {p:"beyond", i:"C", t:"MLCCs", s:"Electronic ceramics", img:["mlcc"], q:"glass",
          k:/mlcc|multilayer ceramic|glass[- ]coated|glass frit|batio3|dielectric/i,
-         d:["Spray pyrolysis and flame spray pyrolysis produce oxide, metal (Ag, Pd, Ni, Cu), glass and glass-coated metal nanopowders for multilayer ceramic capacitors (MLCCs).",
+         d:["Spray pyrolysis and flame spray pyrolysis can produce oxide, metal (Ag, Pd, Ni, Cu), glass and glass-coated metal nanopowders for multilayer ceramic capacitors (MLCCs).",
             "Glass-coated copper and silver particles and glass nanopowders for BaTiO₃ dielectrics are examples."]},
   enz:  {p:"beyond", i:"E", t:"Enzyme immobilization", s:"Bio-applications", img:["enzyme"], q:"enzyme",
          k:/enzyme|immobiliz/i,
