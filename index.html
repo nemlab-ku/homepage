@@ -69,6 +69,7 @@ header.open .gnb>li>a{color:var(--ink)}
 .gnb>li.hover>a::after,.gnb>li.cur>a::after{left:28%;right:28%}
 .gnb>li.cur>a{color:var(--c1)!important}
 .hd-right{display:flex;align-items:center;gap:10px;flex:none}
+.join.here{visibility:hidden}
 .join{padding:9px 18px;border-radius:999px;background:var(--grad);color:#fff;font-weight:700;font-size:.82rem}
 .burger{display:none;width:44px;height:44px;border-radius:50%;border:1px solid currentColor;opacity:.8;place-items:center}
 .mega{position:absolute;left:0;right:0;top:var(--hh);background:#fff;color:var(--ink);border-bottom:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(13,15,23,.25);
@@ -113,13 +114,14 @@ main{min-height:100vh}
 .sub-hero::after{content:"";position:absolute;right:-120px;top:40px;width:420px;height:420px;border-radius:50%;border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 0 0 60px rgba(255,255,255,.02)}
 .crumb{font-size:.8rem;color:rgba(255,255,255,.55);letter-spacing:.06em}
 .crumb b{color:#fff;font-weight:500}
+.crumb a:hover{color:var(--c1);text-decoration:underline;text-underline-offset:3px}
 .sub-hero h1{font-family:var(--display);font-weight:700;font-size:clamp(2.2rem,4.4vw,3.4rem);letter-spacing:-.02em;line-height:1.15;margin:16px 0 12px}
 .sub-hero p{color:rgba(255,255,255,.7);max-width:620px}
 .lnb{position:sticky;top:var(--hh);z-index:20;background:#fff;border-bottom:1px solid var(--line)}
 .lnb .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 .lnb a{flex:none;padding:18px 18px;font-size:.92rem;font-weight:500;color:var(--muted);border-bottom:2px solid transparent;transition:.2s}
 .lnb a:hover{color:var(--ink)}
-.lnb a.cur{color:var(--ink);border-color:var(--c1)}
+.lnb a.cur{cursor:default;color:var(--ink);border-color:var(--c1)}
 .body{padding:80px 0 110px}
 .next{display:flex;justify-content:space-between;align-items:center;margin-top:90px;padding:30px 0;border-top:1px solid var(--line)}
 .next small{display:block;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
@@ -177,8 +179,8 @@ main{min-height:100vh}
 .fcard h3{font-family:var(--display);font-weight:600;font-size:1.9rem;line-height:1.08;letter-spacing:-.02em;margin-bottom:10px}
 .fcard p{font-size:.9rem;color:rgba(255,255,255,.75)}
 .nl{list-style:none}
-.nl li a{display:grid;grid-template-columns:86px 1fr 20px;gap:14px;align-items:center;padding:19px 0;border-bottom:1px solid var(--line);transition:.3s}
-.nl li:first-child a{border-top:1px solid var(--ink)}
+.nl .nr{display:grid;grid-template-columns:86px 1fr 20px;gap:14px;align-items:center;padding:19px 0;border-bottom:1px solid var(--line);transition:.3s}
+.nl li:first-child .nr{border-top:1px solid var(--ink)}
 .nl li a:hover{padding-left:8px;color:var(--c1)}
 .nl .d{font-family:var(--display);font-weight:500;font-size:.88rem;color:var(--muted)}
 .nl .t{font-size:.95rem;font-weight:500}
@@ -202,11 +204,12 @@ main{min-height:100vh}
 .marquee{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);padding:10px 0}
 .track{display:flex;gap:16px;width:max-content;animation:mq 70s linear infinite}
 .marquee:hover .track{animation-play-state:paused}
-.track img{height:200px;width:auto;border-radius:16px;border:1px solid var(--line)}
+.track img{cursor:zoom-in;height:200px;width:auto;border-radius:16px;border:1px solid var(--line)}
 @keyframes mq{to{transform:translateX(-50%)}}
 .cta-band{margin:0 auto 110px;border-radius:30px;overflow:hidden;position:relative;color:#fff;padding:64px 60px;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;
   background:radial-gradient(600px 400px at 90% 0%,rgba(255,158,107,.5),transparent 60%),linear-gradient(120deg,#2a0711,#b3123b)}
 .cta-band h3{font-family:var(--display);font-weight:700;font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.25;letter-spacing:-.02em}
+.cta-band .btn::after{content:"";position:absolute;inset:0}
 .cta-band p{color:rgba(255,255,255,.8);margin-top:10px}
 
 /* ================= CONTENT BLOCKS ================= */
@@ -368,7 +371,7 @@ footer .bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wra
   .sec{padding:80px 0}
   .pubs li{grid-template-columns:1fr;gap:4px}
   .row,.info-card dl,.recruit-card dl{grid-template-columns:1fr;gap:2px}
-  .nl li a{grid-template-columns:1fr;gap:2px}
+  .nl .nr{grid-template-columns:1fr;gap:2px}
   .nl .go{display:none}
   .covers{grid-template-columns:1fr}
 }
@@ -401,20 +404,24 @@ a.m{display:flex;align-items:center;gap:18px;padding:14px;color:inherit}
 .alum p.now{color:var(--ink);font-weight:600}
 .alum p.now::before{content:"Now · ";color:var(--muted);font-weight:500}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:26px}
-.gal figure{cursor:zoom-in}
+.gal figure[data-lb]{cursor:zoom-in}
 .gal .im{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:var(--soft)}
 .gal .im img{width:100%;height:100%;object-fit:cover;transition:.6s var(--ease)}
-.gal figure:hover img{transform:scale(1.04)}
+.gal figure[data-lb]:hover img{transform:scale(1.04)}
 .gal .im i{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font:600 .72rem var(--sans);font-style:normal;padding:4px 9px;border-radius:999px}
 .gal figcaption{padding:12px 2px 0;font-weight:600;font-size:.95rem;line-height:1.4}
 .gal figcaption small{display:block;color:var(--muted);font-weight:500;font-size:.8rem;margin-bottom:3px}
 .gal.contain .im{background:#fff;border:1px solid var(--line)}
 .gal.contain .im img{object-fit:contain}
 .rec{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
-.rec div{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;cursor:zoom-in}
+.rec div{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.rec div[data-lb]{cursor:zoom-in}
 .rec img{width:100%;aspect-ratio:16/10;object-fit:cover}
 .rec b{display:block;padding:16px 20px 4px;font-size:1rem}
 .rec p{padding:0 20px 20px;font-size:.88rem;color:var(--body)}
+#toast{position:fixed;left:50%;bottom:32px;z-index:210;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;font-size:.9rem;font-weight:600;padding:13px 22px;border-radius:12px;max-width:calc(100vw - 32px);text-align:center;transition:.25s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.ml{text-decoration:underline;text-underline-offset:3px}
 #lb{position:fixed;inset:0;z-index:200;background:rgba(8,9,14,.92);display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px}
 #lb.on{display:flex}
 #lb img{max-width:92vw;max-height:80vh;border-radius:6px}
@@ -695,6 +702,7 @@ html[data-theme=w] footer{border-top:4px solid var(--deep)}
   </div>
 </div>
 
+<div id="toast" role="status"></div>
 <div id="lb" onclick="if(event.target===this)this.classList.remove('on')"><button class="x" onclick="$('#lb').classList.remove('on')" aria-label="Close">×</button><button class="pv" onclick="stepLB(-1)" aria-label="Previous">‹</button><img alt=""><p></p><button class="nx" onclick="stepLB(1)" aria-label="Next">›</button></div>
 <script>
 // GitHub Pages lets browsers keep files for 10 minutes; a changing address makes saved edits show on the next load
@@ -781,7 +789,7 @@ function subPage(k, i, title, desc, body){
   const s = section(k), cur = s.items.find(x=>x[0]===i);
   return `
   <section class="sub-hero"><div class="wrap">
-    <div class="crumb">Home &nbsp;/&nbsp; ${s.t} &nbsp;/&nbsp; <b>${cur[1]}</b></div>
+    <div class="crumb"><a href="#/">Home</a> &nbsp;/&nbsp; <a href="${href(k,s.items[0][0])}">${s.t}</a> &nbsp;/&nbsp; <b>${cur[1]}</b></div>
     <h1>${title}</h1><p>${desc}</p>
   </div></section>
   <nav class="lnb"><div class="wrap">${s.items.map(([id,t])=>`<a href="${href(k,id)}" class="${id===i?'cur':''}">${t}</a>`).join("")}</div></nav>
@@ -864,7 +872,7 @@ const PAGES = {
         <div class="crop"><img src="assets/photos/site/new_001.jpg" alt="Prof. Yun Chan Kang"></div>
         <h3>Yun Chan Kang</h3><p>Professor, Department of Materials Science and Engineering, Korea University</p>
         <a class="btn btn-dark" href="mailto:${esc(MAIL)}">✉ ${esc(MAIL)}</a>
-        <dl class="pinfo">${CON.prof_office ? `<dt>Office</dt><dd>${esc(CON.prof_office)}</dd>` : ""}${CON.phone ? `<dt>Tel.</dt><dd>${esc(CON.phone)}</dd>` : ""}</dl>
+        <dl class="pinfo">${CON.prof_office ? `<dt>Office</dt><dd>${esc(CON.prof_office)}</dd>` : ""}${CON.phone ? `<dt>Tel.</dt><dd><a href="tel:${esc(CON.phone.replace(/[^+\d]/g,""))}">${esc(CON.phone)}</a></dd>` : ""}</dl>
       </div>
       <div>
         <div class="cv rv"><h4>Research interests</h4>
@@ -917,20 +925,20 @@ const PAGES = {
     <div class="seg" id="aseg"><button class="on" data-f="">All · ${AL.length}</button><button data-f="Ph.D.">Ph.D. · ${n("Ph.D.")}</button><button data-f="M.S.">M.S. · ${n("M.S.")}</button><button data-f="Post-doc">Post-doc · ${n("Post-doc")}</button></div>
     <div class="alum" id="alum">${AL.map(a=>`<div data-d="${esc(a.position)}"><b>${esc(a.name)}</b><small>${esc(a.position)}${a.graduated?` · ${a.graduated.replace("-",".")}`:""}</small>${a.career && a.career!==a.position?`<p>${esc(a.career)}</p>`:""}${a.now?`<p class="now">${esc(a.now)}</p>`:""}</div>`).join("")}</div>`); },
   "community/records": () => subPage("community","records","Lab Records","GuiNEMss Lab Records — the lab's own record book.",`
-    <div class="rec">${SITE.records.map(([t,x,ph])=>`<div class="rv" data-lb="${ph[0]||""}" data-cap="${esc(t)}">${ph[0]?`<img loading="lazy" src="${ph[0]}" alt="">`:""}<b>${esc(t)}</b><p>${esc(x)}</p></div>`).join("")}</div>`),
+    <div class="rec">${SITE.records.map(([t,x,ph])=>`<div class="rv"${ph[0] ? ` data-lb="${ph[0]}" data-cap="${esc(t)}"` : ""}>${ph[0]?`<img loading="lazy" src="${ph[0]}" alt="">`:""}<b>${esc(t)}</b><p>${esc(x)}</p></div>`).join("")}</div>`),
   "community/gallery": () => subPage("community","gallery","Gallery",`Workshops, conferences and lab events — ${SITE.events.reduce((n,e)=>n+e[2].length,0)} photos.`,`
     <div class="seg" id="gseg"><button class="on" data-f="">All</button>${[...new Set(SITE.events.map(e=>e[0].slice(0,4)))].map(y=>`<button data-f="${y}">${y}</button>`).join("")}</div>
     <div class="gal" id="gal">${SITE.events.map(([d,t,ph])=>`<figure data-y="${d.slice(0,4)}" data-lb="${ph.join("|")}" data-cap="${esc(t)}"><div class="im"><img loading="lazy" src="${ph[0]}" alt="">${ph.length>1?`<i>+${ph.length-1}</i>`:""}</div><figcaption><small>${d}</small>${esc(t)}</figcaption></figure>`).join("")}</div>`),
   "community/news": () => subPage("community","news","News","Publications, awards and new members.",`
     <ul class="nl">${newsAll().map(newsLi).join("")}</ul>`),
   "community/awards": () => subPage("community","awards","Honors & Awards",`${SITE.honors.length} honors received by the professor and lab members.`,`
-    <div class="gal contain">${SITE.honors.map(([d,t,ph])=>`<figure class="rv" data-lb="${ph.join("|")}" data-cap="${esc(t)}"><div class="im">${ph[0]?`<img loading="lazy" src="${ph[0]}" alt="">`:""}</div><figcaption><small>${d}</small>${esc(t)}</figcaption></figure>`).join("")}</div>`),
+    <div class="gal contain">${SITE.honors.map(([d,t,ph])=>`<figure class="rv"${ph[0] ? ` data-lb="${ph.join("|")}" data-cap="${esc(t)}"` : ""}><div class="im">${ph[0]?`<img loading="lazy" src="${ph[0]}" alt="">`:""}</div><figcaption><small>${d}</small>${esc(t)}</figcaption></figure>`).join("")}</div>`),
   "community/recruit": () => subPage("community","recruit","Join Us","Graduate student recruitment.",`
     <div class="two">
       <div class="recruit-card rv ko">
         <small style="letter-spacing:.18em;font-size:.74rem">${REC.open===false ? "RECRUITING · CLOSED" : '<span class="live"></span>NOW RECRUITING'}</small>
         <h3>${esc(REC.title || "대학원생 모집")}</h3>
-        <dl><dt>모집분야</dt><dd>${esc(REC.program||"")}</dd><dt>연구내용</dt><dd>${esc(REC.topic||"")}</dd><dt>입학시기</dt><dd>${esc(REC.start||"")}</dd><dt>지원방법</dt><dd>${esc(REC.how||"")}</dd></dl>
+        <dl><dt>모집분야</dt><dd>${esc(REC.program||"")}</dd><dt>연구내용</dt><dd>${esc(REC.topic||"")}</dd><dt>입학시기</dt><dd>${esc(REC.start||"")}</dd><dt>지원방법</dt><dd>${mailLink(REC.how||"")}</dd></dl>
         <a class="btn btn-white" style="margin-top:30px" href="mailto:yckang@korea.ac.kr?subject=%5BNEM%20Lab%5D%20Graduate%20application">CV 보내기 →</a>
       </div>
       <div class="rv"><span class="kicker">Contact</span><h2 class="h2">How to apply</h2>
@@ -940,7 +948,8 @@ const PAGES = {
     </div>`)
 };
 function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]); }
-function highlights(){ const h=[1,2,3,4,5,6,7].map(i=>`<img src="assets/photos/site/00${i}.jpg" alt="Research highlight ${i}">`).join(""); return h+h; }
+const mailLink = s => esc(s).replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, m => `<a class="ml" href="mailto:${m}">${m}</a>`);
+function highlights(){ const h=[1,2,3,4,5,6,7].map(i=>`<img src="assets/photos/site/00${i}.jpg" alt="Research highlight ${i}" data-lb="assets/photos/site/00${i}.jpg" data-cap="Research highlight">`).join(""); return h+h; }
 function latestPapers(){
   let c = null; try { c = JSON.parse(store("nemPapers2") || "null"); } catch(e) {}
   const l = (c && c.list) || (window.PAPERS_SNAPSHOT && PAPERS_SNAPSHOT.list) || [];
@@ -963,11 +972,18 @@ function newsAll(){
   const dot = pdot;
   return [...latestPapers().slice(0,10).map(p => [dot(p.d), `<span class="chip-j">PAPER</span>New publication in <em>${jn(p.j)}</em> — ${clean(p.t)}`, p.doi || "#/publications/all"]),
           ...RAW.honors.filter(h => h.news).map(h => [dot(h.date), `<span class="chip-a">HONOR</span>${esc(h.title)}`, "#/community/awards"]),
-          ...RAW.news.map(n => [dot(n.date), `<span class="chip-n">${esc(n.category).toUpperCase()}</span>${esc(n.title)}${n.body?`<small class="nb">${esc(n.body)}</small>`:""}`, n.link || ""]),
+          ...RAW.news.map(n => [dot(n.date), `<span class="chip-n">${esc(n.category).toUpperCase()}</span>${esc(n.title)}${n.body?`<small class="nb">${esc(n.body)}</small>`:""}`, n.link || (/member/i.test(n.category) ? newsMember(n.title) : "")]),
           ...welcomeNews().map(w => [dot(w.d), `<span class="chip-n">MEMBERS</span>${esc(w.n)} joins our lab. Welcome!`, w.id ? `#/people/m/${w.id}` : ""])]
     .sort((a,b) => (b[0]==="NEW") - (a[0]==="NEW") || b[0].localeCompare(a[0]));
 }
-const newsLi = ([d,t,l]) => `<li><a ${l ? `href="${esc(l)}"${/^https?:/.test(l)?' target="_blank" rel="noopener"':''}` : ""}><span class="d">${d}</span><span class="t">${t}</span><span class="go">${l?"→":""}</span></a></li>`;
+const listOf = p => p.status === "alumni" ? "alumni" : /post/i.test(p.position) ? "postdoc" : /m\.?s|master/i.test(p.position) ? "ms" : "phd";
+function newsMember(title){   // current members named in a news title: one -> own page, several -> their list
+  const t = nk(title), ps = (RAW.people || []).filter(p => p.status !== "alumni" && [...nameKeys(p)].some(k => k.length > 6 && t.includes(k)));
+  if (!ps.length) return "";
+  return ps.length === 1 ? `#/people/m/${encodeURIComponent(ps[0].id)}` : `#/people/${listOf(ps[0])}`;
+}
+const newsLi = ([d,t,l]) => { const w = l ? "a" : "div";   // no link: plain row, no hover effect
+  return `<li><${w} class="nr"${l ? ` href="${esc(l)}"${/^https?:/.test(l)?' target="_blank" rel="noopener"':''}` : ""}><span class="d">${d}</span><span class="t">${t}</span><span class="go">${l?"→":""}</span></${w}></li>`; };
 
 /* ---------- HOME ---------- */
 let FEAT_T = "";
@@ -1013,7 +1029,7 @@ PAGES[""] = () => `
     </div>
   </div></section>
   <section class="sec" style="padding-bottom:60px"><div class="wrap"><div class="sec-head"><div><span class="kicker rv">Gallery</span><h2 class="h2 rv">Cover art</h2></div><a class="more rv" href="#/publications/covers">All covers →</a></div></div>
-    <div class="marquee rv"><div class="track">${[...SITE.covers,...SITE.covers].map(([d,t,p])=>`<img src="${p}" alt="${esc(t)}" style="height:300px">`).join("")}</div></div>
+    <div class="marquee rv"><div class="track">${[...SITE.covers,...SITE.covers].map(([d,t,p])=>`<img src="${p}" alt="${esc(t)}" data-lb="${p}" data-cap="${esc(t)}" style="height:300px">`).join("")}</div></div>
   </section>
   <section class="sec" style="padding-top:40px"><div class="wrap">
     <div class="sec-head"><div><span class="kicker rv">Lab life</span><h2 class="h2 rv">Gallery</h2></div><a class="more rv" href="#/community/gallery">All photos →</a></div>
@@ -1382,7 +1398,7 @@ function memberPage(id){
   const back = alum ? "alumni" : (GROUP[p.position] || "ms");
   return `
   <section class="sub-hero"><div class="wrap">
-    <div class="crumb">Home &nbsp;/&nbsp; People &nbsp;/&nbsp; <b>${esc(p.name)}</b></div>
+    <div class="crumb"><a href="#/">Home</a> &nbsp;/&nbsp; <a href="#/people/${listOf(p)}">People</a> &nbsp;/&nbsp; <b>${esc(p.name)}</b></div>
     <h1>${esc(p.name)}</h1><p>${esc([p.position, p.research].filter(Boolean).join(" · "))}</p>
   </div></section>
   <nav class="lnb"><div class="wrap">${s.items.map(([i,t])=>`<a href="${href("people",i)}" class="${i===back?'cur':''}">${t}</a>`).join("")}</div></nav>
@@ -1457,6 +1473,7 @@ function route(){
   const [k] = key.split("/");
   document.querySelectorAll(".gnb>li").forEach(li => li.classList.toggle("cur", li.dataset.k===k));
   document.querySelectorAll(".mega-col a").forEach(a => a.classList.toggle("cur", a.dataset.r===key));
+  $(".join").classList.toggle("here", key === "community/recruit");
   hd.classList.remove("open"); scrim.classList.remove("on");
   document.title = (tm && TOPICS[tm[1]] ? TOPICS[tm[1]].t + " · " : pm ? (RAW.people.find(x => x.id === decodeURIComponent(pm[1]))||{name:"People"}).name + " · " : key ? (section(k).items.find(x=>x[0]===key.split("/")[1])||[,""])[1] + " · " : "") + "NEM Lab · Korea University";
   onScroll();
@@ -1465,6 +1482,19 @@ function route(){
   if (!key) { initHome(); if (!store("nemPapers2")) fetchOpenAlex().catch(()=>{}); } else $("#pop").classList.remove("on");
 }
 addEventListener("hashchange", route);
+/* a link to the page already open goes back to the top; mail and phone links also copy the address,
+   because nothing opens on a PC without a mail program */
+let toastT;
+function toast(m){ const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 3200); }
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[href]"); if (!a) return;
+  const h = a.getAttribute("href");
+  if (h.startsWith("#") && (h === location.hash || (h === "#/" && !location.hash))) {
+    e.preventDefault(); hd.classList.remove("open"); scrim.classList.remove("on"); window.scrollTo({top:0, behavior:"smooth"}); }
+  else if (/^(mailto|tel):/.test(h)) {
+    const v = /^mailto/.test(h) ? decodeURIComponent(h.slice(7).split("?")[0]) : a.textContent.trim();
+    if (navigator.clipboard) navigator.clipboard.writeText(v).then(() => toast(`Copied · 복사했습니다: ${v}`), () => toast(v)); else toast(v); }
+});
 
 /* header tone over dark heroes */
 function onScroll(){
@@ -1558,7 +1588,7 @@ function popGo(i){ PI = (i + POPS.length) % POPS.length; $("#popTrack").style.tr
 function popAuto(){ clearInterval(PT); if (POPS.length > 1) PT = setInterval(() => popGo(PI+1), 6000); }
 if (POPS.length) {
   $("#popTrack").innerHTML = POPS.map(x => `<section class="ps"><div class="top"><small style="letter-spacing:.18em;font-size:.72rem">${x.kind==="recruit" ? '<span class="live"></span>' : ""}${esc(x.label || "NOTICE")}</small><h3>${esc(x.title || "")}</h3></div>
-    <div class="mid">${x.image ? `<img class="pimg" src="${esc(x.image)}" alt="">` : ""}${x.rows ? `<dl>${x.rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : x.body ? `<p>${esc(x.body)}</p>` : ""}</div>
+    <div class="mid">${x.image ? `<img class="pimg" src="${esc(x.image)}" alt="">` : ""}${x.rows ? `<dl>${x.rows.map(([k,v])=>`<dt>${k}</dt><dd>${mailLink(v)}</dd>`).join("")}</dl>` : x.body ? `<p>${mailLink(x.body)}</p>` : ""}</div>
     ${x.link ? `<div class="pgo"><a class="btn btn-dark pgl" style="padding:10px 18px" href="${esc(x.link)}" ${/^https?:/.test(x.link) ? 'target="_blank" rel="noopener"' : ""}>${esc(x.link_text || "자세히 →")}</a></div>` : ""}</section>`).join("");
   if (POPS.length > 1) { $("#popNav").hidden = false; $("#popDots").innerHTML = POPS.map((_,k) => `<i data-k="${k}"></i>`).join("");
     $("#popDots").onclick = e => { if (e.target.dataset.k) { popGo(+e.target.dataset.k); popAuto(); } };
