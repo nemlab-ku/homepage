@@ -47,6 +47,8 @@ const SITE = { ifs, ga,
   popups: (fs.existsSync(path.join(C, "popups.json")) ? read(path.join(C, "popups.json")).slides || [] : [])
     .filter(x => x && x.show).slice(0, 5).map(x => ({ kind: x.kind === "recruit" ? "recruit" : "custom", label: x.label || "", title: x.title || "",
       body: x.body || "", image: img(x.image), link: x.link || "", link_text: x.link_text || "" })),
+  patents: list("patents").sort(byDate).map(p => ({ ko: p.title_ko || "", en: p.title_en || "", c: p.country || "KR", n: p.number || "", date: day(p.date), filed: day(p.filed),
+    inv: p.inventors || "", asg: p.assignees || "", role: p.role || "", url: /^https?:\/\//.test(p.url || "") ? p.url : "" })),
   news: list("news").sort(byDate).map(n => ({ date: day(n.date), title: n.title, category: n.category || "Notice", body: n.body || "", link: n.link || "" })),
 };
 

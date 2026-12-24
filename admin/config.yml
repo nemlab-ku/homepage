@@ -219,6 +219,37 @@ collections:
           - { label: "저널 (자동으로 채워짐)", name: journal, widget: string }
           - { label: "IF", name: if, widget: string, required: false, pattern: ['^$|^\d+(\.\d+)?$', "숫자만 적어 주세요. 예: 9.2"] }
           - { label: "JCR 순위 (선택)", name: rank, widget: string, required: false, pattern: ['^$|^\d+\s*/\s*\d+$|^\d+(\.\d+)?%?$', "7/180처럼 '순위/저널 수'로 적어 주세요"], hint: "JCR에 나온 그대로 '순위/분야 저널 수'를 적으면 됩니다 (예: 7/180). 상위 10% 안이면 논문 옆에 'JCR Top x%'가 자동으로 붙습니다." }
+  - name: patents
+    label: "특허 (Patents)"
+    label_singular: "특허"
+    description: "등록된 특허만 올립니다. 저장하면 홈페이지 Publications > Patents와 실적 정리 Excel에 함께 나옵니다."
+    folder: content/patents
+    format: json
+    extension: json
+    editor: { preview: false }
+    create: true
+    delete: true
+    slug: "{{year}}-{{month}}-{{day}}-{{fields.country}}-{{fields.number}}"
+    identifier_field: title_ko
+    summary: "{{date}} · {{country}} {{number}} · {{title_ko}}"
+    sortable_fields: [date, country, role]
+    view_filters:
+      - { label: "국내만", field: country, pattern: "KR" }
+      - { label: "해외만", field: country, pattern: "^(?!KR)" }
+      - { label: "역할 확인 필요", field: role, pattern: "^$" }
+    view_groups:
+      - { label: "연도별로 묶기", field: date, pattern: "\\d{4}" }
+    fields:
+      - { label: "발명의 명칭 (국문)", name: title_ko, widget: string, required: false }
+      - { label: "발명의 명칭 (영문)", name: title_en, widget: string, hint: "홈페이지에 크게 나오는 제목입니다." }
+      - { label: "국가", name: country, widget: select, default: KR, options: [{ label: "한국", value: KR }, { label: "미국", value: US }, { label: "유럽", value: EP }, { label: "중국", value: CN }, { label: "일본", value: JP }] }
+      - { label: "등록번호", name: number, widget: string, hint: "출원번호가 아니라 등록번호입니다. 예: 10-2588019" }
+      - { label: "등록일", name: date, widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD" }
+      - { label: "출원일 (선택)", name: filed, widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD", required: false, default: "" }
+      - { label: "발명자", name: inventors, widget: string, hint: "특허증 순서대로 쉼표로 적습니다. 예: 강윤찬, 홍길동" }
+      - { label: "권리자", name: assignees, widget: string, hint: "예: 고려대학교 산학협력단" }
+      - { label: "교수님 역할", name: role, widget: select, required: false, options: ["대표발명자", "공동연구원"], hint: "모르면 비워 두세요. Excel에 '미확인'으로 나옵니다." }
+      - { label: "원문 주소 (선택)", name: url, widget: string, required: false, hint: "예: https://patents.google.com/patent/KR102588019B1" }
   - name: covers
     label: "표지 논문 (Cover Art)"
     label_singular: "표지"

@@ -442,6 +442,7 @@ a.m{display:flex;align-items:center;gap:18px;padding:14px;color:inherit}
 .plist .t a:hover{color:var(--c1)}
 .plist .a{font-size:.86rem;color:var(--body);margin-top:6px;line-height:1.5}
 .plist .a b{color:var(--ink)}
+.plist .ptko{font-size:.9rem;color:var(--body);margin-top:4px;line-height:1.5}
 .plist .j{font-size:.86rem;margin-top:4px;color:var(--muted)}
 .plist .j em{font-style:normal;font-weight:700;color:var(--c1)}
 .ybar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
@@ -727,13 +728,13 @@ const MENU = [
   {k:"professor", t:"Professor", d:"Principal investigator.", items:[["profile","Prof. Yun Chan Kang"]]},
   {k:"people", t:"People", d:"Current members and alumni.", items:[["postdoc","Post-doc"],["phd","Ph.D. Candidates"],["ms","M.S. Candidates"],["alumni","Alumni"]]},
   {k:"research", t:"Research", d:"Research topics.", items:[["overview","Overview"],["process","Synthesis Processes"],["energy","Energy Storage"],["beyond","Catalysis, Sensors & Others"]]},
-  {k:"publications", t:"Publications", d:"Journal publications.", items:[["all","All Papers"],["selected","Selected Papers"],["covers","Cover Art"]]},
+  {k:"publications", t:"Publications", d:"Journal publications and patents.", items:[["all","All Papers"],["selected","Selected Papers"],["patents","Patents"],["covers","Cover Art"]]},
   {k:"community", t:"Community", d:"News, honors, lab life and recruitment.", items:[["news","News"],["awards","Honors & Awards"],["records","Lab Records"],["gallery","Gallery"],["recruit","Join Us"]]}
 ];
 
 /* =================== DATA (from the current lab website) =================== */
 const OLD = "http://spray.korea.ac.kr/data/file/";
-const RAW = Object.assign({people:[],honors:[],records:[],events:[],covers:[],news:[],settings:{}}, window.SITE || {});
+const RAW = Object.assign({people:[],honors:[],records:[],events:[],covers:[],news:[],patents:[],settings:{}}, window.SITE || {});
 const SET = Object.assign({recruit:{}, contact:{}}, RAW.settings);
 const REC = SET.recruit, CON = SET.contact, MAIL = CON.email || "yckang@korea.ac.kr";
 const GROUP = {"Post-doc":"postdoc","Researcher":"postdoc","Ph.D. candidate":"phd","Integrated M.S.–Ph.D. candidate":"phd","M.S. candidate":"ms","Undergraduate researcher":"ms"};
@@ -913,6 +914,11 @@ const PAGES = {
   "research/beyond": () => subPage("research","beyond","Catalysis, Sensors & Others","Gas sensors, electrocatalysts and electronic ceramics.",`
     ${topicCards("beyond")}`),
   "publications/selected": () => subPage("publications","selected","Selected Papers","Selected publications of Prof. Yun Chan Kang.",`<ol class="papers">${SELECTED.map(p=>`<li class="rv"><span>${p}</span></li>`).join("")}</ol>`),
+  "publications/patents": () => subPage("publications","patents","Patents","Registered patents of Prof. Yun Chan Kang.",`
+    <div class="psum" id="ptsum"></div>
+    <div class="seg" id="ptseg"></div>
+    <div class="ptools"><input id="ptq" type="search" placeholder="Search title, inventor, number or owner"></div>
+    <ol class="plist" id="ptlist"></ol>`),
   "publications/covers": () => subPage("publications","covers","Cover Art",`${SITE.covers.length} journal covers featuring the lab's work.`,
     `<div class="covers">${SITE.covers.map(([d,t,p])=>`<figure class="cover rv" data-lb="${p}" data-cap="${esc(t)}"><img loading="lazy" src="${p}" alt="${esc(t)}"><figcaption>${t}<br><small style="color:var(--muted);font-weight:500">${d.slice(0,4)}</small></figcaption></figure>`).join("")}</div>`),
   "publications/all": () => subPage("publications","all","All Papers","Journal papers of Prof. Yun Chan Kang.",`
@@ -1079,8 +1085,40 @@ function segFilter(seg, box, attr){
 const AFTER = {
   "people/alumni": () => segFilter("#aseg", "#alum", "data-d"),
   "community/gallery": () => segFilter("#gseg", "#gal", "data-y"),
-  "publications/all": () => loadPapers()
+  "publications/all": () => loadPapers(),
+  "publications/patents": () => loadPatents(),
+  "report": () => loadReport()
 };
+
+/* ---- patents (content/patents, edited on the admin page) ---- */
+const PCOUNTRY = {KR:"Korea", US:"United States", EP:"Europe", CN:"China", JP:"Japan", PCT:"PCT"};
+const PNUM = {KR:"KR", US:"US", EP:"EP", CN:"CN", JP:"JP", PCT:"WO"};
+const OWNER = {"고려대학교 산학협력단":"Korea University","건국대학교 산학협력단":"Konkuk University","한국화학연구원":"KRICT","한국과학기술원":"KAIST","(주)센텍코리아":"Sentech Korea","한국기계연구원":"KIMM","연세대학교 산학협력단":"Yonsei University","국방과학연구소":"Agency for Defense Development","삼성전기주식회사":"Samsung Electro-Mechanics"};
+const owners = s => String(s || "").split(/,\s*/).filter(Boolean).map(a => OWNER[a] || a).join(", ");
+function loadPatents(){
+  const P = RAW.patents, codes = [...new Set(P.map(p => p.c))].sort((a,b) => P.filter(p => p.c === b).length - P.filter(p => p.c === a).length);
+  let c = "";
+  $("#ptsum").innerHTML = `<span><b>${P.length}</b> patents</span><span><b>${P.filter(p => p.c === "KR").length}</b> Korea</span><span><b>${P.filter(p => p.c !== "KR").length}</b> international</span>`;
+  $("#ptseg").innerHTML = `<button class="on" data-c="">All · ${P.length}</button>` + codes.map(k => `<button data-c="${k}">${PCOUNTRY[k] || k} · ${P.filter(p => p.c === k).length}</button>`).join("");
+  const draw = () => {
+    const q = $("#ptq").value.trim().toLowerCase(), L = P.filter(p => (!c || p.c === c) && (!q || [p.en, p.ko, p.inv, p.n, p.asg, owners(p.asg)].join(" ").toLowerCase().includes(q)));
+    let last = null;
+    $("#ptlist").innerHTML = L.map(p => { const y = p.date.slice(0,4), n = L.filter(x => x.date.slice(0,4) === y).length;
+      const head = y !== last ? `<li class="yhead"><h3>${last = y}</h3><span>${n} patent${n > 1 ? "s" : ""}</span></li>` : "";
+      const t = clean(p.en || p.ko), inv = p.inv.split(/,\s*/).map(x => /강윤찬|yun-?\s?chan\s+kang/i.test(x) ? `<b>${esc(x)}</b>` : esc(x)).join(", ");
+      return head + `<li><span class="y">${y}</span><div><div class="t">${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${t}</a>` : t}</div>${p.en && p.ko ? `<div class="ptko ko">${esc(p.ko)}</div>` : ""}<div class="a">${inv}</div><div class="j"><em>${PNUM[p.c] || esc(p.c)} ${esc(p.n)}</em> · ${pdot(p.date)} · ${esc(owners(p.asg))}</div></div></li>`; }).join("") || `<li><span></span><div>No patents match.</div></li>`;
+  };
+  $("#ptseg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; c = b.dataset.c; $("#ptseg").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); draw(); });
+  $("#ptq").addEventListener("input", draw); draw();
+}
+/* ---- achievement report (#/report): not in the menu, opened from the admin page ---- */
+PAGES.report = () => `<section class="sub-hero"><div class="wrap"><h1 class="ko">실적 정리 내려받기</h1><p class="ko">기간을 고르고 버튼을 누르면 논문·특허 실적이 Excel 파일로 만들어집니다.</p></div></section>
+  <section class="body"><div class="wrap ko" id="rep">불러오는 중…</div></section>`;
+function loadScript(u){ return new Promise((ok, no) => { const s = document.createElement("script"); s.src = u; s.onload = ok; s.onerror = () => no(new Error(u)); document.head.append(s); }); }
+async function loadReport(){
+  try { if (!window.REPORT_REF) await loadScript("data/report_ref.js"); if (!window.openReport) await loadScript("assets/js/report.js?t=" + Math.floor(Date.now() / 36e5)); await window.openReport($("#rep")); }
+  catch(e) { console.warn(e); if ($("#rep")) $("#rep").textContent = "불러오지 못했습니다. 인터넷 연결을 확인하고 새로고침해 주세요."; }
+}
 
 /* ---- all papers: OpenAlex (live, by ORCID) with the lab's own archive as fallback ---- */
 const ORCID = "0000-0001-5769-5761";            // Prof. Yun Chan Kang
@@ -1386,14 +1424,14 @@ function mergedPapers(){
   if (!OAP) OAP = mine((window.PAPERS_SNAPSHOT || {}).list);
   const map = new Map();
   (OAP || []).forEach(p => { if (p.t) { const ak = akOf(p); map.set(ak || "oa:" + tk(p.t), {...p, ak, la: null, cf: new Set()}); } });
-  (window.ARCHIVE || []).forEach(([c]) => {
+  (window.ARCHIVE || []).forEach(([c, , link]) => {
     const m = c.match(/[“"](.+?)[”"]/); if (!m) return;
     const names = c.slice(0, m.index).split(/,\s*(?:and\s+)?/).map(x => x.trim()).filter(Boolean);
     const la = names.map(x => x.replace(/[+*†\s]+$/,"").replace(/[+*]/g,"").trim()), cf = new Set(names.filter(x => /\+/.test(x)).map(x => nk(x.replace(/[+*]/g,""))));
     const key = tk(m[1]), hit = map.get(key);
     if (hit) { hit.la = la; hit.cf = cf; }
     else { const ym = c.match(/\((\d{4})\)/) || c.match(/\b((?:19|20)\d\d)\b/);
-      map.set(key, { t: m[1], ak: key, a: la, la, cf, y: ym ? +ym[1] : null, d: "", doi: "", c: null,
+      map.set(key, { t: m[1], ak: key, a: la, la, cf, y: ym ? +ym[1] : null, d: "", doi: link || "", c: null,
         j: c.slice(m.index + m[0].length).replace(/^[,\s]+/, "").replace(/\s*<IF.*$|\s*\(\+:.*$/,"").replace(/\s*\(\d{4}\).*$/,"") }); }
   });
   return MERGED = [...map.values()].sort((a,b) => (b.y||0) - (a.y||0) || (b.d||"").localeCompare(a.d||""));
@@ -1486,7 +1524,7 @@ function route(){
   document.querySelectorAll(".mega-col a").forEach(a => a.classList.toggle("cur", a.dataset.r===key));
   $(".join").classList.toggle("here", key === "community/recruit");
   hd.classList.remove("open"); scrim.classList.remove("on");
-  document.title = (tm && TOPICS[tm[1]] ? TOPICS[tm[1]].t + " · " : pm ? (RAW.people.find(x => x.id === decodeURIComponent(pm[1]))||{name:"People"}).name + " · " : key ? (section(k).items.find(x=>x[0]===key.split("/")[1])||[,""])[1] + " · " : "") + "NEM Lab · Korea University";
+  document.title = (tm && TOPICS[tm[1]] ? TOPICS[tm[1]].t + " · " : pm ? (RAW.people.find(x => x.id === decodeURIComponent(pm[1]))||{name:"People"}).name + " · " : key === "report" ? "실적 정리 · " : key ? (section(k).items.find(x=>x[0]===key.split("/")[1])||[,""])[1] + " · " : "") + "NEM Lab · Korea University";
   onScroll();
   observe();
   if (AFTER[key]) AFTER[key]();
