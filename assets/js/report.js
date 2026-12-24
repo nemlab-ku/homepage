@@ -25,8 +25,10 @@ async function base(){
   const star = new Map();                                  // "*" marks on the lab's old publication board
   (window.ARCHIVE || []).forEach(([c]) => { const m = c.match(/[“"](.+?)[”"]/); if (!m) return; const a = c.slice(0, m.index);
     if (/[*∗]/.test(a)) star.set(tk(m[1]), /kang[\s+†]*[*∗]/i.test(a.replace(/[^,]*\bkang\b[^,]*/gi, s => /yun|y\.?\s*-?\s*c/i.test(s) ? s : "-"))); });
-  const J = new Map(Object.entries(REF.jcr).map(([n, v]) => [jk(n), { if: v[0], pct: v[1], src: v[2] || "JCR 2023 (연구실 실적 파일)" }]));
-  (RAW.ifs || []).slice().sort((a, b) => a.year - b.year).forEach(r => { const k = jk(r.journal), o = J.get(k); if (!o || (r.rank && r.if)) J.set(k, { if: r.if ? +r.if : (o || {}).if ?? "", pct: r.rank ? +r.rank : (o || {}).pct ?? "", src: `관리 페이지 입력 (${r.year}년 논문)` }); });
+  const H = new Map(), put = (n, y, v) => { const k = jk(n); if (!H.has(k)) H.set(k, {}); const o = H.get(k); if (!o[y] || v.over) o[y] = { ...(o[y] || {}), ...v }; };
+  Object.entries(REF.hist || {}).forEach(([n, o]) => Object.entries(o).forEach(([y, v]) => put(n, y, { if: v[0], pct: Math.round(1e4 * v[1] / v[2]) / 100, rank: v[1] + "/" + v[2], cat: v[3] || "", src: "공식 JCR " + y })));
+  Object.entries(REF.jcr).forEach(([n, v]) => put(n, 2023, { if: v[0], pct: v[1], src: "JCR 2023 (연구실 실적 파일)" }));
+  (RAW.ifs || []).forEach(r => { if (r.if || r.rank) put(r.journal, r.year, { ...(r.if ? { if: +r.if } : {}), ...(r.rank ? { pct: +r.rank, rank: "", cat: "" } : {}), src: "관리 페이지 입력", over: !!r.rank }); });
   const P = mergedPapers().map(p => {
     const keys = [tk(p.t), p.ak].filter(Boolean), r = keys.map(k => REF.papers[k]).find(Boolean), s = keys.map(k => star.get(k)).find(v => v !== undefined), o = X.get(p.doi ? doiKey(p.doi) : tk(p.t)) || {};
     let role = "미확인", rs = "근거 없음 · 직접 확인";
@@ -41,14 +43,20 @@ async function base(){
     const j = (JFIX[p.j] || p.j || "").replace(/,?\s*\d+\s*(\(\d+\))?\s*$/, "").replace(/[,.\s]+$/, m => /\./.test(m) ? "." : "").trim();
     return { ym, t: plain(p.t), a: (p.la || p.a || []).join(", "), j, jk: jk(j), vol: (r && r[2]) || o.vol || "", role, rs, ds, c: p.c, doi: p.doi ? "https://doi.org/" + doiKey(p.doi) : "", url: p.doi || "", ifp: impact(p), sci: r ? "SCI" : "미확인" };
   }).filter(p => p.ym > 190000).sort((a, b) => b.ym - a.ym || a.t.localeCompare(b.t));
-  // journals without a table value: use the IF written next to the newest paper (rank stays unknown)
-  P.forEach(p => { const o = J.get(p.jk) || {}; if (p.ifp && !o.if) J.set(p.jk, { if: +p.ifp, pct: o.pct ?? "", src: `논문에 적힌 IF (${Math.floor(p.ym / 100)}년)` }); });
+  // journals without any value: use the IF written next to the paper (rank stays unknown)
+  const none = new Set(P.map(p => p.jk).filter(k => !H.has(k)));
+  P.forEach(p => { if (p.ifp && none.has(p.jk)) put(p.j, Math.floor(p.ym / 100), { if: +p.ifp, pct: "", src: "논문에 적힌 IF" }); });
+  // an IF typed in without a rank must not hide a ranked year of the same journal
+  H.forEach(o => { const ok = v => v.pct !== "" && v.pct !== undefined; if (Object.values(o).some(ok)) Object.keys(o).forEach(y => { if (!ok(o[y])) delete o[y]; }); });
   const cs = P.map(p => p.c || 0).sort((a, b) => b - a), h = cs.filter((c, i) => c >= i + 1).length;
-  return BASE = { P, J, cy, h, cites: cs.reduce((a, b) => a + b, 0), live, when: new Date() };
+  return BASE = { P, H, cy, h, cites: cs.reduce((a, b) => a + b, 0), live, when: new Date() };
 }
 const add = (ym, m) => { const n = Math.floor(ym / 100) * 12 + ym % 100 - 1 + m; return Math.floor(n / 12) * 100 + n % 12 + 1; };
 const now = () => { const d = new Date(); return d.getFullYear() * 100 + d.getMonth() + 1; };
-const pct = (b, p) => { const v = (b.J.get(p.jk) || {}).pct; return v === "" || v === undefined ? null : v; };
+// JCR year used for a paper: "pub" = the year it came out (first later year if there is none yet for that journal, else the newest one), "new" = the newest JCR
+function pick(b, basis){ b.basis = basis; b.P.forEach(p => { const o = b.H.get(p.jk), ys = o ? Object.keys(o).map(Number).sort((x, y) => x - y) : [], y = Math.floor(p.ym / 100);
+  p.jy = !ys.length ? "" : basis === "new" ? ys[ys.length - 1] : ys.find(v => v >= y) ?? ys[ys.length - 1]; p.q = p.jy ? o[p.jy] : { if: "", pct: "" }; p.off = basis === "pub" && p.jy !== "" && p.jy !== y; }); }
+const pct = (b, p) => { const v = p.q.pct; return v === "" || v === undefined ? null : v; };
 const band = v => v === null ? "미확인" : v <= 5 ? "상위 5%" : v <= 10 ? "상위 10%" : v <= 20 ? "상위 20%" : v <= 30 ? "상위 30%" : v <= 50 ? "상위 50%" : "50% 초과";
 function stat(b, L){ const C = L.filter(p => p.role === "교신"), v = C.map(p => pct(b, p));
   return { n: L.length, c: C.length, t10: v.filter(z => z !== null && z <= 10).length, t5: v.filter(z => z !== null && z <= 5).length, u: v.filter(z => z === null).length, r: L.filter(p => /확인/.test(p.role + p.rs)).length }; }
@@ -61,7 +69,7 @@ const order = p => { const a = p.inv.split(/,\s*/), i = a.findIndex(n => /강윤
 window.openReport = async el => {
   const b = await base(); if (!el || !el.isConnected) return;
   const end = now(), first = b.P[b.P.length - 1].ym, last = Math.max(end, b.P[0].ym);
-  const S = { from: add(end, -59), to: last, all: true, pre: "5" };
+  const S = { from: add(end, -59), to: last, all: true, pre: "5", basis: "pub" }; pick(b, S.basis);
   el.innerHTML = `<style>
     #rep .rbox{border:1px solid var(--line);border-radius:18px;padding:26px 28px;margin-bottom:26px;background:#fff}
     #rep h3{font-size:1.1rem;font-weight:800;margin:0 0 14px;color:var(--ink)}
@@ -81,6 +89,7 @@ window.openReport = async el => {
   <div class="rbox"><h3>1. 기간 고르기</h3>
     <div class="seg" id="rpre">${[["3","최근 3년"],["5","최근 5년"],["10","최근 10년"],["0","전체"]].map(([k, t]) => `<button data-k="${k}">${t}</button>`).join("")}</div>
     <div class="rrow"><input type="month" id="rfrom" aria-label="시작 월"> <span>부터</span> <input type="month" id="rto" aria-label="끝 월"> <span>까지</span></div>
+    <p class="nt" style="margin-bottom:8px"><b>JCR 기준</b></p><div class="seg" id="rbas" style="margin:0"><button data-k="pub">논문이 나온 해의 JCR</button><button data-k="new">최신 JCR로 통일</button></div>
     <p class="nt"><label><input type="checkbox" id="rall" checked> 특허는 기간과 관계없이 모두 넣기</label></p></div>
   <div class="rbox"><h3>2. 미리 보기</h3><div class="tw" id="rtab"></div><p class="nt" id="rnote"></p></div>
   <div class="rbox"><h3>3. 내려받기</h3><button class="go" id="rgo">Excel 파일 받기</button>
@@ -89,11 +98,13 @@ window.openReport = async el => {
   const draw = () => {
     q("#rfrom").value = f7(S.from); q("#rto").value = f7(S.to);
     q("#rpre").querySelectorAll("button").forEach(z => z.classList.toggle("on", z.dataset.k === S.pre));
-    const L = inside(b.P, S.from, S.to), bad = !L.length;
+    if (b.basis !== S.basis) pick(b, S.basis);
+    q("#rbas").querySelectorAll("button").forEach(z => z.classList.toggle("on", z.dataset.k === S.basis));
+    const L = inside(b.P, S.from, S.to), bad = !L.length, off = L.filter(p => p.off).length;
     q("#rtab").innerHTML = bad ? "이 기간에 해당하는 논문이 없습니다." : `<table><tr><th>기간</th><th>총 논문</th><th>교신저자</th><th>교신 상위 10%</th><th>교신 상위 5%</th></tr>${spans(S).map(([t, a, z]) => { const s = stat(b, inside(L, a, z)), r = n => s.c ? ` (${Math.round(100 * n / s.c)}%)` : "";
       return `<tr><td>${t}<br><small style="font-weight:500;color:var(--muted)">${f7(a)} ~ ${f7(z)}</small></td><td>${nf(s.n)}</td><td>${nf(s.c)}</td><td>${s.t10}${r(s.t10)}</td><td>${s.t5}${r(s.t5)}</td></tr>`; }).join("")}</table>`;
     const s = stat(b, L), pt = pats(S);
-    q("#rnote").innerHTML = `특허 ${pt.length}건 · 총 피인용 ${nf(b.cites)}회 · H-index ${b.h} (OpenAlex 기준, Google Scholar보다 작게 나옵니다)<br>확인이 필요한 것: 역할 ${s.r}편, 교신 논문 중 JCR 순위를 모르는 것 ${s.u}편. JCR 순위를 모르는 논문은 상위 10%·5% 편수에 들어가지 않습니다.${b.live ? "" : "<br>OpenAlex에 연결하지 못해 교신 여부와 피인용 일부가 빠져 있습니다. 잠시 뒤 새로고침해 주세요."}`;
+    q("#rnote").innerHTML = `특허 ${pt.length}건 · 총 피인용 ${nf(b.cites)}회 · H-index ${b.h} (OpenAlex 기준, Google Scholar보다 작게 나옵니다)<br>확인이 필요한 것: 역할 ${s.r}편, 교신 논문 중 JCR 순위를 모르는 것 ${s.u}편. JCR 순위를 모르는 논문은 상위 10%·5% 편수에 들어가지 않습니다.${off ? `<br>논문이 나온 해의 JCR이 아직 없거나 자료가 없어 가장 가까운 해의 값을 쓴 논문: ${off}편 (Excel에 노란 칸으로 표시)` : ""}${b.live ? "" : "<br>OpenAlex에 연결하지 못해 교신 여부와 피인용 일부가 빠져 있습니다. 잠시 뒤 새로고침해 주세요."}`;
     q("#rgo").disabled = bad;
   };
   const spans = S => [["선택 기간", S.from, S.to], ...[[5, "최근 5년"], [3, "최근 3년"]].map(([n, t]) => [t, add(Math.min(S.to, end), 1 - 12 * n), S.to]).filter(v => v[1] > S.from)];
@@ -101,13 +112,14 @@ window.openReport = async el => {
   q("#rpre").addEventListener("click", e => { const z = e.target.closest("button"); if (!z) return; S.pre = z.dataset.k; S.to = last; S.from = +S.pre ? add(end, 1 - 12 * S.pre) : first; draw(); });
   const own = () => { const a = +q("#rfrom").value.replace("-", ""), z = +q("#rto").value.replace("-", ""); if (a > 190000 && z > 190000) { S.pre = ""; S.from = Math.min(a, z); S.to = Math.max(a, z); draw(); } };
   q("#rfrom").addEventListener("change", own); q("#rto").addEventListener("change", own);
+  q("#rbas").addEventListener("click", e => { const z = e.target.closest("button"); if (z) { S.basis = z.dataset.k; draw(); } });
   q("#rall").addEventListener("change", e => { S.all = e.target.checked; draw(); });
   q("#rgo").addEventListener("click", () => {
     const blob = new Blob([book(b, S, spans(S), pats(S))], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }), a = document.createElement("a");
-    a.href = URL.createObjectURL(blob); a.download = `강윤찬_연구실적_${f7(S.from)}_${f7(S.to)}.xlsx`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    a.href = URL.createObjectURL(blob); a.download = `강윤찬_연구실적_${f7(S.from)}_${f7(S.to)}_${S.basis === "pub" ? "게재연도JCR" : "최신JCR"}.xlsx`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
     toast("Excel 파일을 만들었습니다. 다운로드 폴더를 확인해 주세요.");
   });
-  window.REPORT_TEST = (o = {}) => { Object.assign(S, o); return book(b, S, spans(S), pats(S)); };
+  window.REPORT_TEST = (o = {}) => { Object.assign(S, o); draw(); return book(b, S, spans(S), pats(S)); };
   draw();
 };
 
@@ -124,14 +136,17 @@ function book(b, S, spans, pats){
   // --- papers
   const R0 = 5, R1 = R0 + N + 199;                              // spare rows so that papers added by hand are counted too
   const rg = k => `'논문 목록'!$${k}$${R0}:$${k}$${R1}`;
-  const JL = [...new Map(L.map(p => [p.jk, p])).values()].map(p => ({ k: p.jk, j: p.j, ...(b.J.get(p.jk) || { if: "", pct: "", src: "미확인" }) })).sort((a, z) => (z.if || 0) - (a.if || 0) || a.j.localeCompare(z.j));
+  const BN = S.basis === "pub" ? "논문이 나온 해의 JCR 기준" : "최신 JCR로 통일한 기준";
+  const JL = [...new Map(L.map(p => [p.jk, p])).values()].map(p => { const o = b.H.get(p.jk) || {}, y = Math.max(0, ...Object.keys(o).map(Number)); return { k: p.jk, j: p.j, y: y || "", if: "", pct: "", ...(o[y] || {}) }; }).sort((a, z) => (z.if || 0) - (a.if || 0) || a.j.localeCompare(z.j));
   const jname = new Map(JL.map(r => [r.k, r.j]));
-  const jr = k => `'저널 IF·JCR'!$${k}$5:$${k}$${5 + JL.length + 99}`;
-  const rowsP = [[c("논문 목록", "title")], [c(`${f7(S.from)} ~ ${f7(S.to)} · 역할은 교신 / 참여 · IF와 JCR은 ‘저널 IF·JCR’ 시트에서 가져옵니다`, "sub")], [],
-    h(["번호", "게재년월", "논문 제목", "저자", "학술지", "권", "역할", "IF", "JCR 상위 %", "구간", "피인용", "DOI", "게재 당시 IF", "등재", "역할 근거", "날짜 근거"]),
-    ...L.map((p, i) => { const r = R0 + i, j = b.J.get(p.jk) || {}, v = pct(b, p), look = k => `IFERROR(IF(INDEX(${jr(k)},MATCH(E${r},${jr("A")},0))="","",INDEX(${jr(k)},MATCH(E${r},${jr("A")},0))),"")`;
-      return [c(i + 1, "c"), c(p.ym, "ym"), c(p.t, "l"), c(p.a, "l"), c(jname.get(p.jk), "l"), c(p.vol, "c"), c(p.role, /확인/.test(p.role + p.rs) ? "yel" : "c"), fx(look("B"), j.if ?? "", "d1"), fx(look("C"), v ?? "", "d1"),
-        fx(`IF(I${r}="","미확인",IF(I${r}<=5,"상위 5%",IF(I${r}<=10,"상위 10%",IF(I${r}<=20,"상위 20%",IF(I${r}<=30,"상위 30%",IF(I${r}<=50,"상위 50%","50% 초과"))))))`, band(v), "c"),
+  const used = new Set(L.map(p => p.jk + "|" + p.jy)), y0 = Math.floor(S.from / 100);
+  const IL = JL.flatMap(r => Object.entries(b.H.get(r.k) || {}).filter(([y]) => +y >= y0 || used.has(r.k + "|" + y)).sort((a, z) => z[0] - a[0]).map(([y, v]) => ({ j: r.j, y: +y, ...v }))), I1 = 5 + IL.length + 79;
+  const jr = k => `'저널 IF·JCR'!$${k}$5:$${k}$${I1}`, get = (k, a, y) => { const f = `INDEX(${jr(k)},MATCH(${a}&"|"&${y},${jr("H")},0))`; return `IFERROR(IF(${f}="","",${f}),"")`; };
+  const rowsP = [[c("논문 목록", "title")], [c(`${f7(S.from)} ~ ${f7(S.to)} · ${BN} · IF와 JCR은 K열(JCR 연도)에 맞춰 ‘저널 IF·JCR’ 시트에서 가져옵니다`, "sub")], [],
+    h(["번호", "게재년월", "논문 제목", "저자", "학술지", "권", "역할", "IF", "JCR 상위 %", "구간", "JCR 연도", "피인용", "DOI", "게재 당시 IF", "등재", "역할 근거", "날짜 근거"]),
+    ...L.map((p, i) => { const r = R0 + i, v = pct(b, p), look = k => get(k, "E" + r, "K" + r);
+      return [c(i + 1, "c"), c(p.ym, "ym"), c(p.t, "l"), c(p.a, "l"), c(jname.get(p.jk), "l"), c(p.vol, "c"), c(p.role, /확인/.test(p.role + p.rs) ? "yel" : "c"), fx(look("C"), p.q.if ?? "", "d1"), fx(look("D"), v ?? "", "d1"),
+        fx(`IF(I${r}="","미확인",IF(I${r}<=5,"상위 5%",IF(I${r}<=10,"상위 10%",IF(I${r}<=20,"상위 20%",IF(I${r}<=30,"상위 30%",IF(I${r}<=50,"상위 50%","50% 초과"))))))`, band(v), "c"), c(p.jy, p.off || p.jy === "" ? "yel" : "c"),
         c(p.c ?? "", "n"), p.url ? c(p.doi, "link", { link: p.url }) : c("", "l"), c(p.ifp ? +p.ifp : "", "d1"), c(p.sci, "c"), c(p.rs, "c"), c(p.ds, "c")]; })];
   // --- patents
   const Q0 = 5, Q1 = Q0 + pats.length + 49;
@@ -148,37 +163,38 @@ function book(b, S, spans, pats){
         fx(`SUMPRODUCT(--(LEFT('특허 목록'!$F$${Q0}:$F$${Q1},4)=A${r}&""))`, pats.filter(p => +p.date.slice(0, 4) === y).length, "n")]; }),
     [c("합계", "k"), ...["B", "C", "D"].map((k, i) => fx(`SUM(${k}${Y0}:${k}${YE})`, [N, stat(b, L).c, stat(b, L).t10][i], "big")), c("", "k"), fx(`SUM(F${Y0}:F${YE})`, ys.reduce((a, y) => a + (b.cy[y] || 0), 0), "big"), fx(`SUM(G${Y0}:G${YE})`, pats.filter(p => ys.includes(+p.date.slice(0, 4))).length, "big")]];
   // --- by journal
-  const cnt = (k, only) => L.filter(p => p.jk === k && (!only || p.role === "교신")).length;
-  const rowsJ = [[c("저널별 실적", "title")], [c("IF가 높은 순서", "sub")], [], h(["학술지", "IF", "JCR 상위 %", "총 논문", "교신저자"]),
-    ...JL.map((r, i) => { const n = 5 + i; return [c(r.j, "l"), fx(`IF('저널 IF·JCR'!B${n}="","",'저널 IF·JCR'!B${n})`, r.if, "d1"), fx(`IF('저널 IF·JCR'!C${n}="","",'저널 IF·JCR'!C${n})`, r.pct ?? "", "d1"), fx(`COUNTIFS(${rg("E")},A${n})`, cnt(r.k), "n"), fx(`COUNTIFS(${rg("E")},A${n},${rg("G")},"교신")`, cnt(r.k, 1), "n")]; })];
-  const rowsI = [[c("저널 IF·JCR", "title")], [c("여기 숫자를 고치면 모든 시트가 함께 바뀝니다. 새 JCR이 나오면 이 표만 고치세요. 노란 칸은 아직 값이 없습니다.", "sub")], [], h(["학술지", "IF", "JCR 상위 %", "출처"]),
-    ...JL.map(r => [c(r.j, "l"), c(r.if, r.if === "" ? "yel" : "d1"), c(r.pct ?? "", r.pct === "" || r.pct === undefined ? "yel" : "d1"), c(r.src, "c")])];
+  const cnt = (k, only, f) => L.filter(p => p.jk === k && (!only || p.role === "교신") && (!f || f(p))).length;
+  const rowsJ = [[c("저널별 실적", "title")], [c(`최신 IF가 높은 순서 · 상위 10% 편수는 ${BN}`, "sub")], [], h(["학술지", "최신 IF", "최신 JCR 상위 %", "JCR 연도", "총 논문", "교신저자", "교신 상위 10%"]),
+    ...JL.map((r, i) => { const n = 5 + i, B = `${rg("E")},A${n}`; return [c(r.j, "l"), fx(get("C", "A" + n, "D" + n), r.if, "d1"), fx(get("D", "A" + n, "D" + n), r.pct ?? "", "d1"), c(r.y, "c"), fx(`COUNTIFS(${B})`, cnt(r.k), "n"), fx(`COUNTIFS(${B},${rg("G")},"교신")`, cnt(r.k, 1), "n"), fx(`COUNTIFS(${B},${rg("G")},"교신",${rg("I")},"<=10")`, cnt(r.k, 1, p => pct(b, p) !== null && pct(b, p) <= 10), "n")]; })];
+  const rowsI = [[c("저널 IF·JCR", "title")], [c("여기 숫자를 고치면 모든 시트가 함께 바뀝니다. 새 JCR은 맨 아래 빈 줄에 학술지·연도·IF·순위를 적고, 논문 목록의 JCR 연도를 바꾸면 됩니다. 노란 칸은 값이 없습니다.", "sub")], [], h(["학술지", "JCR 연도", "IF", "JCR 상위 %", "순위", "가장 높은 분야", "출처", "찾기용 (자동)"]),
+    ...Array.from({ length: I1 - 4 }, (_, i) => { const r = IL[i] || { j: "", y: "", if: "", pct: "", src: "" }, n = 5 + i, o = !!IL[i], em = v => v === "" || v === undefined || v === null;
+      return [c(r.j, "l"), c(r.y, "c"), c(r.if, o && em(r.if) ? "yel" : "d1"), c(r.pct ?? "", o && em(r.pct) ? "yel" : "d1"), c(r.rank || "", "c"), c(r.cat || "", "l"), c(r.src, "c"), fx(`IF(A${n}="","",A${n}&"|"&B${n})`, o ? r.j + "|" + r.y : "", "sub")]; })];
   // --- summary
-  const top = JL.filter(r => r.if >= 10 && cnt(r.k, 1)).slice(0, 15), s0 = stat(b, L), kr = pats.filter(p => p.c === "KR").length;
+  const hi = r => L.filter(p => p.jk === r.k && p.role === "교신" && p.q.if >= 10), top = JL.map(r => ({ r, a: hi(r) })).filter(t => t.a.length).map(t => ({ ...t, m: t.a.reduce((s, p) => s + p.q.if, 0) / t.a.length })).sort((a, z) => z.m - a.m).slice(0, 15), s0 = stat(b, L), kr = pats.filter(p => p.c === "KR").length;
   const rowsS = [[c("강윤찬 교수 연구실적 요약", "title")], [c(`고려대학교 신소재공학부 · Nano Energy Materials Lab · 만든 날 ${b.when.toLocaleDateString("ko-KR")}`, "sub")], [],
-    [c("1. 논문 실적", "h2")], h(["기간", "시작", "끝", "총 논문", "교신저자 편수", "교신 상위 10% 편수", "비율", "교신 상위 5% 편수", "비율", "교신 중 JCR 미확인"]),
+    [c(`1. 논문 실적 (${BN})`, "h2")], h(["기간", "시작", "끝", "총 논문", "교신저자 편수", "교신 상위 10% 편수", "비율", "교신 상위 5% 편수", "비율", "교신 중 JCR 미확인"]),
     ...spans.map(([t, a, z], i) => { const r = 6 + i, s = stat(b, inside(L, a, z)), B = `${rg("B")},">="&B${r},${rg("B")},"<="&C${r}`, C = `${B},${rg("G")},"교신"`;
       return [c(t, "k"), c(a, "ym"), c(z, "ym"), fx(`COUNTIFS(${B})`, s.n, "big"), fx(`COUNTIFS(${C})`, s.c, "big"), fx(`COUNTIFS(${C},${rg("I")},"<=10")`, s.t10, "big"), fx(`IF(E${r}=0,"",F${r}/E${r})`, s.c ? s.t10 / s.c : "", "p"), fx(`COUNTIFS(${C},${rg("I")},"<=5")`, s.t5, "big"), fx(`IF(E${r}=0,"",H${r}/E${r})`, s.c ? s.t5 / s.c : "", "p"), fx(`COUNTIFS(${C},${rg("J")},"미확인")`, s.u, s.u ? "yel" : "n")]; }), []];
   const r2 = rowsS.length + 1;
   rowsS.push([c("2. 전체 지표", "h2")], h(["전체 논문", "총 피인용", "H-index", "등록 특허", "국내", "해외"]), [c(b.P.length, "big"), c(b.cites, "big"), c(b.h, "big"), fx(`COUNTA('특허 목록'!$D$${Q0}:$D$${Q1})`, pats.length, "big"), fx(`COUNTIFS('특허 목록'!$E$${Q0}:$E$${Q1},"한국")`, kr, "big"), fx(`D${r2 + 2}-E${r2 + 2}`, pats.length - kr, "big")],
-    [c("전체 논문·피인용·H-index는 고른 기간과 관계없는 전체 값이며 OpenAlex 기준입니다. Google Scholar 값과 다릅니다.", "sub")], [], [c("3. IF 10 이상 학술지 (교신저자)", "h2")], h(["학술지", "IF", "편수"]));
+    [c("전체 논문·피인용·H-index는 고른 기간과 관계없는 전체 값이며 OpenAlex 기준입니다. Google Scholar 값과 다릅니다.", "sub")], [], [c("3. IF 10 이상으로 실린 교신저자 논문", "h2")], h(["학술지", "평균 IF", "편수"]));
   const r3 = rowsS.length + 1;
-  top.forEach((r, i) => { const n = 5 + JL.indexOf(r); rowsS.push([fx(`'저널별'!A${n}`, r.j, "l"), fx(`'저널별'!B${n}`, r.if, "d1"), fx(`'저널별'!E${n}`, cnt(r.k, 1), "n")]); });
+  top.forEach(({ r, a, m }) => { const n = 5 + JL.indexOf(r), w = rowsS.length + 1, B = `${rg("E")},A${w},${rg("G")},"교신",${rg("H")},">=10"`; rowsS.push([fx(`'저널별'!A${n}`, r.j, "l"), fx(`IFERROR(AVERAGEIFS(${rg("H")},${B}),"")`, m, "d1"), fx(`COUNTIFS(${B})`, a.length, "n")]); });
   if (!top.length) rowsS.push([c("해당 없음", "l"), c("", "c"), c("", "c")]);
   // --- notes
   const note = [["자료 출처", ""], ["논문", "OpenAlex(교수님 ORCID와 이름), 연구실 옛 홈페이지 논문 게시판, 연구업적_SCI 논문 파일(2024년)"], ["역할(교신/참여)", "2024년 실적 파일 두 개(SCI 논문 목록, 2018~2024 최종)와 옛 홈페이지 저자의 * 표시를 비교해 많은 쪽을 따랐습니다. 자료가 서로 다르거나 OpenAlex 자동 판정만 있는 논문은 노란 칸으로 표시했습니다."],
-    ["게재년월", "2024년 실적 파일에 있는 논문은 그 값, 나머지는 OpenAlex 출판일입니다. 온라인 게재일이라 호가 나온 달과 다를 수 있습니다."], ["IF · JCR", "JCR 상위 %는 순위 ÷ 분야 저널 수이고, 여러 분야 중 가장 높은 것입니다. 2024년 실적 파일의 저널별 표(JCR 2023), 공식 JCR 사이트에서 읽은 JCR 2023, 관리 페이지에 입력한 값입니다. 한 저널에 한 값만 쓰며, 모르는 저널은 비워 두었습니다. 출처가 '논문에 적힌 IF'이면 게재 당시 값입니다."], ["게재 당시 IF", "옛 홈페이지에 적힌 값 또는 관리 페이지에 입력한 값입니다."],
+    ["게재년월", "2024년 실적 파일에 있는 논문은 그 값, 나머지는 OpenAlex 출판일입니다. 온라인 게재일이라 호가 나온 달과 다를 수 있습니다."], ["IF · JCR", (S.basis === "pub" ? "논문마다 나온 해의 JCR을 썼습니다(2022년 논문은 JCR 2022). 그 해 JCR이 아직 없거나 자료가 없으면 가장 가까운 해의 값을 쓰고 JCR 연도를 노란 칸으로 표시했습니다. " : "저널마다 가장 최근 JCR 하나로 통일했습니다. ") + "상위 %는 순위 ÷ 분야 저널 수이고, 여러 분야 중 가장 높은 것입니다. 공식 JCR 사이트에서 읽은 값을 먼저 쓰고, 없으면 2024년 실적 파일의 JCR 2023 값, 관리 페이지 값, 논문에 적힌 IF를 썼습니다. 저널이 JCR에 처음 실린 해의 순위 중 최하위권인 9건은 뺐습니다."], ["게재 당시 IF", "옛 홈페이지에 적힌 값 또는 관리 페이지에 입력한 값입니다."],
     ["등재", "2024년 SCI 논문 실적 파일에 있으면 SCI, 없으면 미확인입니다."], ["특허", "연구업적_특허 파일과 Google Patents 공개 자료를 대조했습니다. 역할은 특허 파일의 표기를 따랐습니다."], ["피인용 · H-index", "OpenAlex 기준입니다. 제출처가 Google Scholar나 Web of Science 값을 요구하면 직접 확인해 바꿔 주세요."],
     ["제출 전 확인", `역할 확인 ${s0.r}편 · 교신 논문 중 JCR 미확인 ${s0.u}편 · 특허 역할 미확인 ${pats.filter(p => !p.role).length}건`]];
   const rowsN = [[c("안내", "title")], [], ...note.map(([k, v]) => [c(k, "k"), c(v, "l")])];
   W.sheet("요약", rowsS, { w: [30, 12, 12, 12, 14, 18, 10, 18, 10, 18], charts: [
     { at: [4, r3 - 2, 10, r3 + 14], title: "연도별 및 누적 논문 편수", cat: `'연도별'!$A$${Y0}:$A$${YE}`, bar: ["논문 편수", `'연도별'!$B$${Y0}:$B$${YE}`], line: ["누적 편수", `'연도별'!$E$${Y0}:$E$${YE}`] },
     { at: [4, r3 + 15, 10, r3 + 31], title: "연도별 피인용 횟수", cat: `'연도별'!$A$${Y0}:$A$${YE}`, bar: ["피인용 횟수", `'연도별'!$F$${Y0}:$F$${YE}`] }], fit: 1, one: 1 });
-  W.sheet("논문 목록", rowsP, { w: [6, 10, 60, 44, 28, 8, 8, 7, 10, 11, 8, 34, 10, 9, 24, 24], freeze: 4, filter: `A4:P${R0 + N - 1}`, dv: [`G${R0}:G${R1}`, "교신,참여,미확인"], fit: 1 });
+  W.sheet("논문 목록", rowsP, { w: [6, 10, 60, 44, 28, 8, 8, 7, 10, 11, 9, 8, 34, 10, 9, 24, 24], freeze: 4, filter: `A4:Q${R0 + N - 1}`, dv: [`G${R0}:G${R1}`, "교신,참여,미확인"], fit: 1 });
   W.sheet("특허 목록", rowsT, { w: [6, 48, 48, 20, 8, 12, 12, 30, 28, 12, 11, 8], freeze: 4, filter: `A4:L${Q0 + pats.length - 1}`, dv: [`J${Q0}:J${Q1}`, "대표발명자,공동발명자,미확인"], fit: 1 });
   W.sheet("연도별", rowsY, { w: [10, 12, 14, 18, 20, 18, 20], freeze: 4 });
-  W.sheet("저널별", rowsJ, { w: [54, 9, 12, 10, 10], freeze: 4, filter: `A4:E${4 + JL.length}` });
-  W.sheet("저널 IF·JCR", rowsI, { w: [54, 9, 12, 72], freeze: 4 });
+  W.sheet("저널별", rowsJ, { w: [54, 10, 14, 10, 10, 10, 14], freeze: 4, filter: `A4:G${4 + JL.length}` });
+  W.sheet("저널 IF·JCR", rowsI, { w: [50, 10, 9, 12, 10, 46, 28, 30], freeze: 4, filter: `A4:H${4 + IL.length}` });
   W.sheet("안내", rowsN, { w: [22, 110] });
   return W.done();
 }
