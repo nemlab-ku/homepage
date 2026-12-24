@@ -951,7 +951,7 @@ function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt
 const mailLink = s => esc(s).replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, m => `<a class="ml" href="mailto:${m}">${m}</a>`);
 function highlights(){ const h=[1,2,3,4,5,6,7].map(i=>`<img src="assets/photos/site/00${i}.jpg" alt="Research highlight ${i}" data-lb="assets/photos/site/00${i}.jpg" data-cap="Research highlight">`).join(""); return h+h; }
 function latestPapers(){
-  let c = null; try { c = JSON.parse(store("nemPapers2") || "null"); } catch(e) {}
+  let c = null; try { c = JSON.parse(store("nemPapers3") || "null"); } catch(e) {}
   const l = (c && c.list) || (window.PAPERS_SNAPSHOT && PAPERS_SNAPSHOT.list) || [];
   return mine(l).filter(p => p.d).slice().sort((a,b) => b.d.localeCompare(a.d));
 }
@@ -1113,7 +1113,7 @@ const chem = (() => {
       .replace(/(^|[^A-Za-z0-9])([OHN])2(?![A-Za-z0-9]|-type)/g, "$1$2<sub>2</sub>");
   };
 })();
-const JFIX = { "Battery energy":"Battery Energy", "Carbon letters":"Carbon Letters", "Journal of Material Science and Technology":"Journal of Materials Science & Technology" };
+const JFIX = { "Battery energy":"Battery Energy", "Energy & environment materials":"Energy & Environmental Materials", "Carbon letters":"Carbon Letters", "Journal of Material Science and Technology":"Journal of Materials Science & Technology" };
 const jn = j => esc(JFIX[j] || j || "");
 function clean(t){ return chem(esc(t||"").replace(/&lt;(\/?)(sub|sup|i|b)&gt;/gi, "<$1$2>")); }
 // OpenAlex files some papers of other people (Y. C. Kang, Yun Kang, Yong Soo Kang ...) under the professor's ORCID.
@@ -1123,21 +1123,32 @@ const isProf = (w, orcid) => { const A = w.authorships.filter(a => String(a.auth
   return !A.length || A.some(a => { const n = a.raw_author_name || a.author.display_name || "", f = (a.raw_affiliation_strings || []).concat((a.institutions || []).map(i => i.display_name)).join(" ");
     if (/yun[\s.\-‐–]*chang?\b|강윤찬/i.test(n)) return true;
     return /^\s*y[\s.\-‐–]*(c[\s.]*)?kang\s*$/i.test(n) && (!f.trim() || /korea univ|kon[\s-]?kuk|kaist|korea advanced institute|hiroshima|krict|research institute of chemical/i.test(f)); }); };
+// Some new papers are not linked to the ORCID in OpenAlex at all. They are searched by name and kept only when
+// the printed name is exactly "Yun Chan Kang", the affiliation is the professor's own, and there is a DOI.
+const byName = w => !!w.doi && w.authorships.some(a => /^\s*yun[\s.\-‐–]*chan\s+kang\s*$/i.test(a.raw_author_name || "") &&
+  /korea univ|고려대|kon[\s-]?kuk|건국대/i.test((a.raw_affiliation_strings || []).concat((a.institutions || []).map(i => i.display_name)).join(" ")));
+// OpenAlex sometimes swaps an author for another person ("Gunhee Park" -> "G. D. Park"). When the full name printed on the paper differs, show the printed one.
+const authorName = a => { const r = (a.raw_author_name || "").trim(), d = a.author.display_name || r, n = s => s.toLowerCase().normalize("NFKD").replace(/[^a-z]/g, "");
+  return (n(r) === n(d) || d.replace(/[^A-Za-z]/g, "") === "YunChanKang" || !/^[A-Za-z][A-Za-z.\-‐–' ]+$/.test(r) || r.split(/\s+/).filter(x => /[a-z]{2}/.test(x)).length < 2 ? d : r).replace(/[\u2010\u2011]/g, "-"); };
+const OAN = OA.replace(`author.orcid:${ORCID}`, `raw_author_name.search:"Yun Chan Kang",author.orcid:!${ORCID}`);
 async function fetchOpenAlex(){
-  const hit = JSON.parse(store("nemPapers2") || "null");
+  const hit = JSON.parse(store("nemPapers3") || "null");
   if (hit && Date.now() - hit.t < 6*3600e3) return hit;   // cache 6 h
   let out = [];
+  const row = w => ({ y:w.publication_year, d:w.publication_date, t:w.title, doi:w.doi,
+      j:(w.primary_location && w.primary_location.source || {}).display_name || "",
+      a:w.authorships.map(authorName), c:w.cited_by_count });
   for (let k = 1; k <= 10; k++){                       // page=N works without an API key
     const r = await fetch(`${OA}&page=${k}`); if (!r.ok) throw new Error(r.status);
     const j = await r.json();
-    out.push(...j.results.filter(w => isProf(w, ORCID)).map(w => ({ y:w.publication_year, d:w.publication_date, t:w.title, doi:w.doi,
-      j:(w.primary_location && w.primary_location.source || {}).display_name || "",
-      a:w.authorships.map(a => a.author.display_name), c:w.cited_by_count })));
+    out.push(...j.results.filter(w => isProf(w, ORCID)).map(row));
     if (j.results.length < 200) break;
   }
+  try { const r = await fetch(OAN); if (!r.ok) throw new Error(r.status); out.push(...(await r.json()).results.filter(byName).map(row)); }
+  catch(e) { console.warn("papers by name not loaded:", e.message); }
   const seen = new Set(); out = out.filter(p => { const k = (p.t||"").toLowerCase().replace(/\W/g,""); if (!k || seen.has(k)) return false; seen.add(k); return true; });
   const pack = {t: Date.now(), list: out};
-  try { store("nemPapers2", JSON.stringify(pack)); } catch(e) {}
+  try { store("nemPapers3", JSON.stringify(pack)); } catch(e) {}
   return pack;
 }
 function archivePapers(){
@@ -1479,7 +1490,7 @@ function route(){
   onScroll();
   observe();
   if (AFTER[key]) AFTER[key]();
-  if (!key) { initHome(); if (!store("nemPapers2")) fetchOpenAlex().catch(()=>{}); } else $("#pop").classList.remove("on");
+  if (!key) { initHome(); if (!store("nemPapers3")) fetchOpenAlex().catch(()=>{}); } else $("#pop").classList.remove("on");
 }
 addEventListener("hashchange", route);
 /* a link to the page already open goes back to the top; mail and phone links also copy the address,
