@@ -25,7 +25,7 @@ async function base(){
   const star = new Map();                                  // "*" marks on the lab's old publication board
   (window.ARCHIVE || []).forEach(([c]) => { const m = c.match(/[“"](.+?)[”"]/); if (!m) return; const a = c.slice(0, m.index);
     if (/[*∗]/.test(a)) star.set(tk(m[1]), /kang[\s+†]*[*∗]/i.test(a.replace(/[^,]*\bkang\b[^,]*/gi, s => /yun|y\.?\s*-?\s*c/i.test(s) ? s : "-"))); });
-  const J = new Map(Object.entries(REF.jcr).map(([n, v]) => [jk(n), { if: v[0], pct: v[1], src: "JCR 2023 (연구실 실적 파일)" }]));
+  const J = new Map(Object.entries(REF.jcr).map(([n, v]) => [jk(n), { if: v[0], pct: v[1], src: v[2] || "JCR 2023 (연구실 실적 파일)" }]));
   (RAW.ifs || []).slice().sort((a, b) => a.year - b.year).forEach(r => { const k = jk(r.journal), o = J.get(k); if (!o || (r.rank && r.if)) J.set(k, { if: r.if ? +r.if : (o || {}).if ?? "", pct: r.rank ? +r.rank : (o || {}).pct ?? "", src: `관리 페이지 입력 (${r.year}년 논문)` }); });
   const P = mergedPapers().map(p => {
     const keys = [tk(p.t), p.ak].filter(Boolean), r = keys.map(k => REF.papers[k]).find(Boolean), s = keys.map(k => star.get(k)).find(v => v !== undefined), o = X.get(p.doi ? doiKey(p.doi) : tk(p.t)) || {};
@@ -167,7 +167,7 @@ function book(b, S, spans, pats){
   if (!top.length) rowsS.push([c("해당 없음", "l"), c("", "c"), c("", "c")]);
   // --- notes
   const note = [["자료 출처", ""], ["논문", "OpenAlex(교수님 ORCID와 이름), 연구실 옛 홈페이지 논문 게시판, 연구업적_SCI 논문 파일(2024년)"], ["역할(교신/참여)", "2024년 실적 파일 두 개(SCI 논문 목록, 2018~2024 최종)와 옛 홈페이지 저자의 * 표시를 비교해 많은 쪽을 따랐습니다. 자료가 서로 다르거나 OpenAlex 자동 판정만 있는 논문은 노란 칸으로 표시했습니다."],
-    ["게재년월", "2024년 실적 파일에 있는 논문은 그 값, 나머지는 OpenAlex 출판일입니다. 온라인 게재일이라 호가 나온 달과 다를 수 있습니다."], ["IF · JCR", "2024년 실적 파일의 저널별 표(JCR 2023)와 관리 페이지에 입력한 값입니다. 한 저널에 한 값만 쓰며, 모르는 저널은 비워 두었습니다. 출처가 '논문에 적힌 IF'이면 게재 당시 값입니다."], ["게재 당시 IF", "옛 홈페이지에 적힌 값 또는 관리 페이지에 입력한 값입니다."],
+    ["게재년월", "2024년 실적 파일에 있는 논문은 그 값, 나머지는 OpenAlex 출판일입니다. 온라인 게재일이라 호가 나온 달과 다를 수 있습니다."], ["IF · JCR", "JCR 상위 %는 순위 ÷ 분야 저널 수이고, 여러 분야 중 가장 높은 것입니다. 2024년 실적 파일의 저널별 표(JCR 2023), 공식 JCR 사이트에서 읽은 JCR 2023, 관리 페이지에 입력한 값입니다. 한 저널에 한 값만 쓰며, 모르는 저널은 비워 두었습니다. 출처가 '논문에 적힌 IF'이면 게재 당시 값입니다."], ["게재 당시 IF", "옛 홈페이지에 적힌 값 또는 관리 페이지에 입력한 값입니다."],
     ["등재", "2024년 SCI 논문 실적 파일에 있으면 SCI, 없으면 미확인입니다."], ["특허", "연구업적_특허 파일과 Google Patents 공개 자료를 대조했습니다. 역할은 특허 파일의 표기를 따랐습니다."], ["피인용 · H-index", "OpenAlex 기준입니다. 제출처가 Google Scholar나 Web of Science 값을 요구하면 직접 확인해 바꿔 주세요."],
     ["제출 전 확인", `역할 확인 ${s0.r}편 · 교신 논문 중 JCR 미확인 ${s0.u}편 · 특허 역할 미확인 ${pats.filter(p => !p.role).length}건`]];
   const rowsN = [[c("안내", "title")], [], ...note.map(([k, v]) => [c(k, "k"), c(v, "l")])];
@@ -178,7 +178,7 @@ function book(b, S, spans, pats){
   W.sheet("특허 목록", rowsT, { w: [6, 48, 48, 20, 8, 12, 12, 30, 28, 12, 11, 8], freeze: 4, filter: `A4:L${Q0 + pats.length - 1}`, dv: [`J${Q0}:J${Q1}`, "대표발명자,공동발명자,미확인"], fit: 1 });
   W.sheet("연도별", rowsY, { w: [10, 12, 14, 18, 20, 18, 20], freeze: 4 });
   W.sheet("저널별", rowsJ, { w: [54, 9, 12, 10, 10], freeze: 4, filter: `A4:E${4 + JL.length}` });
-  W.sheet("저널 IF·JCR", rowsI, { w: [54, 9, 12, 34], freeze: 4 });
+  W.sheet("저널 IF·JCR", rowsI, { w: [54, 9, 12, 72], freeze: 4 });
   W.sheet("안내", rowsN, { w: [22, 110] });
   return W.done();
 }
